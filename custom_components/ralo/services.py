@@ -422,6 +422,8 @@ async def async_register_services(hass: HomeAssistant) -> None:
 
     def _register(domain: str, name: str, handler: Callable, schema: Any = None, **kw: Any) -> None:
         _register_service(domain, name, handler, schema=_with_recipient(hass, schema) if schema is not None else None, **kw)
+    from .timeline_services import async_register_timeline_services
+    async_register_timeline_services(hass, _api)
     catalog = await hass.async_add_executor_job(_load_catalog)
     for e in catalog:
         _register(

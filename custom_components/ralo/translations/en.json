@@ -58,5 +58,101 @@
       "cannot_connect": "Cannot load contacts from the app",
       "not_loaded": "Integration is not loaded yet"
     }
+  },
+  "services": {
+    "timeline_post": {
+      "name": "Post to timeline",
+      "description": "Publish text or one image; returns fid.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "UID or entry ID; omit to use the default account."
+        },
+        "entry_id": {
+          "name": "Integration entry",
+          "description": "Same selection as existing Ralo services."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Post text."
+        },
+        "privacy": {
+          "name": "Privacy",
+          "description": "Defaults to only me."
+        },
+        "typo_preset": {
+          "name": "Background preset",
+          "description": "ID from a sensor/attribute storing the catalog or ralo.timeline_post_options; text posts only."
+        },
+        "image_path": {
+          "name": "HA image path",
+          "description": "Must be in allowlist_external_dirs. Choose one image source."
+        },
+        "image_url": {
+          "name": "Image URL",
+          "description": "HTTP/HTTPS; HA downloads up to 15 MiB in 30 seconds."
+        },
+        "image_entity": {
+          "name": "Camera",
+          "description": "Take a camera snapshot."
+        },
+        "media_content_id": {
+          "name": "Media source",
+          "description": "Image media-source:// ID."
+        },
+        "tags": {
+          "name": "Tagged UIDs",
+          "description": "List of positive numeric UIDs, maximum 255."
+        },
+        "location": {
+          "name": "Location",
+          "description": "Object with latitude, longitude, name."
+        },
+        "checkin": {
+          "name": "Check-in",
+          "description": "Requires location; text posts only."
+        }
+      }
+    },
+    "timeline_post_options": {
+      "name": "Get timeline post options",
+      "description": "Return the catalog including typo_presets.",
+      "fields": {
+        "account": {
+          "name": "Account",
+          "description": "UID or entry ID; omit to use the default account."
+        },
+        "entry_id": {
+          "name": "Integration entry",
+          "description": "Same selection as existing Ralo services."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timeline_image_url": {
+      "message": "Image URL must use HTTP or HTTPS."
+    },
+    "timeline_image_size": {
+      "message": "Image is empty or exceeds 15 MiB."
+    },
+    "timeline_image_conflict": {
+      "message": "Choose exactly one image source."
+    },
+    "timeline_image_path": {
+      "message": "Image path is outside allowlist_external_dirs."
+    },
+    "timeline_image_camera": {
+      "message": "image_entity must be a camera."
+    },
+    "timeline_image_media": {
+      "message": "A media-source:// ID is required."
+    },
+    "timeline_account": {
+      "message": "Account not found or account selections conflict."
+    },
+    "timeline_photo_options": {
+      "message": "Photos do not support background presets or check-in."
+    }
   }
 }

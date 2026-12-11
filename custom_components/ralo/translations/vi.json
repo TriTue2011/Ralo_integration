@@ -58,5 +58,101 @@
       "cannot_connect": "Không tải được danh bạ từ app",
       "not_loaded": "Tích hợp chưa nạp xong"
     }
+  },
+  "services": {
+    "timeline_post": {
+      "name": "Đăng bài Tường nhà",
+      "description": "Đăng chữ hoặc một ảnh; trả fid.",
+      "fields": {
+        "account": {
+          "name": "Tài khoản",
+          "description": "UID hoặc entry ID; bỏ trống dùng tài khoản mặc định."
+        },
+        "entry_id": {
+          "name": "Mục tích hợp",
+          "description": "Giống các service Ralo hiện có."
+        },
+        "message": {
+          "name": "Nội dung",
+          "description": "Nội dung bài viết."
+        },
+        "privacy": {
+          "name": "Quyền xem",
+          "description": "Mặc định chỉ mình tôi."
+        },
+        "typo_preset": {
+          "name": "Mẫu nền",
+          "description": "ID lấy từ sensor/attribute lưu catalog hoặc service ralo.timeline_post_options; chỉ dùng cho bài chữ."
+        },
+        "image_path": {
+          "name": "Đường dẫn ảnh HA",
+          "description": "Phải thuộc allowlist_external_dirs. Chỉ chọn một nguồn ảnh."
+        },
+        "image_url": {
+          "name": "URL ảnh",
+          "description": "HTTP/HTTPS; HA tải tối đa 15 MiB trong 30 giây."
+        },
+        "image_entity": {
+          "name": "Camera",
+          "description": "Chụp ảnh camera; không gửi video."
+        },
+        "media_content_id": {
+          "name": "Kho phương tiện",
+          "description": "ID media-source:// của ảnh."
+        },
+        "tags": {
+          "name": "UID được gắn thẻ",
+          "description": "Danh sách UID số nguyên dương, tối đa 255."
+        },
+        "location": {
+          "name": "Vị trí",
+          "description": "Object latitude, longitude, name."
+        },
+        "checkin": {
+          "name": "Check-in",
+          "description": "Cần location; chỉ bài chữ."
+        }
+      }
+    },
+    "timeline_post_options": {
+      "name": "Lấy tùy chọn đăng bài",
+      "description": "Trả catalog có typo_presets.",
+      "fields": {
+        "account": {
+          "name": "Tài khoản",
+          "description": "UID hoặc entry ID; bỏ trống dùng tài khoản mặc định."
+        },
+        "entry_id": {
+          "name": "Mục tích hợp",
+          "description": "Giống các service Ralo hiện có."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "timeline_image_url": {
+      "message": "URL ảnh phải dùng HTTP hoặc HTTPS."
+    },
+    "timeline_image_size": {
+      "message": "Ảnh rỗng hoặc vượt 15 MiB."
+    },
+    "timeline_image_conflict": {
+      "message": "Chỉ chọn một nguồn ảnh."
+    },
+    "timeline_image_path": {
+      "message": "Đường dẫn ảnh không thuộc allowlist_external_dirs."
+    },
+    "timeline_image_camera": {
+      "message": "image_entity phải thuộc camera."
+    },
+    "timeline_image_media": {
+      "message": "Cần ID media-source://."
+    },
+    "timeline_account": {
+      "message": "Không tìm thấy tài khoản hoặc lựa chọn bị xung đột."
+    },
+    "timeline_photo_options": {
+      "message": "Ảnh chưa hỗ trợ mẫu nền hoặc check-in."
+    }
   }
 }

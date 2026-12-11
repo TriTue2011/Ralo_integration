@@ -9138,3 +9138,69 @@ apply_call_rule:
           - 'on'
           - duplex
           - 'off'
+
+timeline_post:
+  name: Đăng bài Tường nhà
+  description: "Đăng chữ hoặc một ảnh."
+  fields:
+    account:
+      name: "Tài khoản"
+      description: "UID hoặc entry ID; bỏ trống dùng tài khoản mặc định."
+      selector: {"text": {}}
+    entry_id:
+      name: "Mục tích hợp"
+      description: "Giống các service Ralo hiện có."
+      selector: {"config_entry": {"integration": "ralo"}}
+    message:
+      name: "Nội dung"
+      description: "Nội dung bài viết."
+      selector: {"text": {"multiline": true}}
+    privacy:
+      name: "Quyền xem"
+      description: "Mặc định chỉ mình tôi."
+      default: only_me
+      selector: {"select": {"options": ["only_me", "friends"]}}
+    typo_preset:
+      name: "Mẫu nền"
+      description: "ID lấy từ sensor/attribute lưu catalog hoặc service ralo.timeline_post_options; chỉ dùng cho bài chữ."
+      selector: {"text": {}}
+    image_path:
+      name: "Đường dẫn ảnh HA"
+      description: "Phải thuộc allowlist_external_dirs. Chỉ chọn một nguồn ảnh."
+      selector: {"text": {}}
+    image_url:
+      name: "URL ảnh"
+      description: "HTTP/HTTPS; HA tải tối đa 15 MiB trong 30 giây."
+      selector: {"text": {}}
+    image_entity:
+      name: "Camera"
+      description: "Chụp ảnh camera; không gửi video."
+      selector: {"entity": {"domain": "camera"}}
+    media_content_id:
+      name: "Kho phương tiện"
+      description: "ID media-source:// của ảnh."
+      selector: {"text": {}}
+    tags:
+      name: "UID được gắn thẻ"
+      description: "Danh sách UID số nguyên dương, tối đa 255."
+      selector: {"object": {}}
+    location:
+      name: "Vị trí"
+      description: "Object latitude, longitude, name."
+      selector: {"object": {}}
+    checkin:
+      name: "Check-in"
+      description: "Cần location; chỉ bài chữ."
+      selector: {"boolean": {}}
+timeline_post_options:
+  name: Lấy mẫu nền Tường nhà
+  description: "Trả catalog khả năng và typo_presets đã gặp trong feed."
+  fields:
+    account:
+      name: "Tài khoản"
+      description: "UID hoặc entry ID; bỏ trống dùng tài khoản mặc định."
+      selector: {"text": {}}
+    entry_id:
+      name: "Mục tích hợp"
+      description: "Giống các service Ralo hiện có."
+      selector: {"config_entry": {"integration": "ralo"}}

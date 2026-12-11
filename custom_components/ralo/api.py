@@ -77,6 +77,20 @@ class ZaloCallApi:
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
             raise ZaloCallError("Không gọi được tới app: %s" % err) from err
 
+    async def timeline_post_options(self) -> dict:
+        return await self._request("GET", "/api/timeline/post_options")
+
+    async def timeline_post(self, body: dict, image: bytes | None = None) -> dict:
+        if image is None:
+            return await self._request("POST", "/api/timeline/post", json=body, retry=False)
+        import json
+        form = aiohttp.FormData()
+        for key, value in body.items():
+            form.add_field(key, json.dumps(value) if not isinstance(value, str) else value)
+        form.add_field("file", image, filename="timeline-image", content_type="application/octet-stream")
+        # Multipart cannot be replayed after consumption; never retry a publishing request.
+        return await self._request("POST", "/api/timeline/post", data=form, retry=False)
+
     # -- tai khoan Zalo tren may chu (khong gioi han boi `account`) --------------
     async def accounts(self) -> dict:
         """GET /api/accounts: {accounts:[{uid, phonenum, login, label, default}], default}."""
