@@ -77,7 +77,11 @@ Blueprint mẫu ở kho [Blueprint](https://github.com/TriTue2011/Blueprint) c�
 | `thu_hoi` | Thu hồi tin của mình (người khác thấy «tin đã thu hồi»), trong hạn máy chủ cho phép. | Như nhóm — đây là cách duy nhất để tin biến mất ở cả hai bên. |
 | `phia_toi` | Chỉ xoá phía tôi + khỏi kho Ralo. | Như nhóm. |
 
-Đã thử thật 15/12: tài khoản chỉ là thành viên (không phải trưởng/phó nhóm) gửi tin cảnh báo camera vào nhóm với `ralo_che_do: hai_phia` → tin bị xoá cho mọi người đúng giờ. Cần máy chủ Ralo từ bản 0.2.52-th1215i (bản cũ báo lỗi -219 «Invalid data»).
+Đã thử thật 15/12: tài khoản chỉ là thành viên (không phải trưởng/phó nhóm) gửi tin cảnh báo camera vào nhóm với `ralo_che_do: hai_phia` → tin bị xoá cho mọi người đúng giờ. Cần máy chủ Ralo phát hành từ 15/12/2026 trở đi (bản cũ hơn báo lỗi -219 «Invalid data»).
+
+**Hạn 30 phút:** máy chủ chỉ cho «xoá cho mọi người» trong khoảng **30 phút** kể từ lúc gửi (đã thử `ralo_tu_xoa: 1800` vẫn xoá được). Đặt lâu hơn thì tới giờ máy chủ từ chối và tin được giữ nguyên (`hai_phia`) hoặc chỉ xoá phía tôi (`auto`). Muốn tin tự mất sau hàng giờ/ngày, dùng tự xoá của chính nhóm (cài đặt nhóm → Tin nhắn tự xoá).
+
+**Người khác vẫn thấy dòng «<tên> đã xoá tin nhắn này»:** đó là cách máy chủ hiển thị việc xoá cho mọi người (app gốc cũng vậy), Ralo không tắt được.
 
 `ralo_bao_gio_xoa: true` ghi thêm «🕒 Tự xoá lúc HH:MM» cho người nhận thấy (tin chữ: nối vào cuối; ảnh/video/tệp: gửi thêm một tin báo, tin báo cũng tự xoá cùng lúc).
 
