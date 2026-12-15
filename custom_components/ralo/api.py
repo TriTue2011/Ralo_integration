@@ -106,6 +106,9 @@ class ZaloCallApi:
     async def contacts(self) -> dict:
         return await self._request("GET", "/api/contacts")
 
+    async def mobile_id_map(self) -> dict:
+        return await self._request("GET", "/api/mobile/id-map")
+
     # -- 96 service ---------------------------------------------------------
     async def svc(self, action: str, body: dict) -> Any:
         res = await self._request("POST", "/api/svc/" + action, json=body)
