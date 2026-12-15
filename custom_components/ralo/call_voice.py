@@ -277,7 +277,7 @@ def explicit_devices(connect: dict[str, Any]) -> dict[str, Any]:
 
 
 async def async_connect_devices(rt: Any, call_id: str, connect: dict[str, Any], video: bool = False, already: dict[str, Any] | None = None,
-                                echo_mode: str | None = None) -> bool:
+                                echo_mode: str | None = None, upgrade_voice: bool = True) -> bool:
     """Nối thiết bị nhà vào cuộc gọi đang nói (khi chuyển máy / cảnh báo). Chỉ nối thứ đã cài; connect trống thì KHÔNG nối gì. `already` = thiết bị đã
     nối từ lúc nghe máy (connect_now): không nối lại (khỏi giật). Trả về True nếu sau bước này có thiết bị đang nối."""
     already = already or {}
@@ -296,7 +296,7 @@ async def async_connect_devices(rt: Any, call_id: str, connect: dict[str, Any], 
     res = await rt.api.media_control({"call_id": call_id, "action": "start", "target": "both", **fields})
     if res and res.get("ok") is False:
         raise ZaloCallError("App không nối được thiết bị nhà: %s" % res.get("error", "lỗi"))
-    if camera and not video:
+    if camera and not video and upgrade_voice:
         cam = await rt.bridge.async_call_fields({"camera": camera})
         up = await rt.api.upgrade_video({"call_id": call_id, **({"camera_url": cam["camera_url"]} if cam.get("camera_url") else {})})
         if up and up.get("ok") is False:
@@ -805,7 +805,10 @@ async def _connect_outgoing_by_rule(hass: HomeAssistant, rt: Any, call_id: str, 
     if not connect:
         return
     try:
-        await async_connect_devices(rt, call_id, connect, video=str(payload.get("call_type")) == "video", echo_mode=rule.get("echo_guard"))
+        # Chủ máy chốt 14/12: gọi THOẠI do người dùng tự gọi/nghe trên WebUI không được tự thành xin video. Camera chỉ vào khi người dùng
+        # chọn chuyển video (Ralo đã có camera chờ «tự động HA» qua standby) — đo 15/12 06:42 trace 1797291734: caller=ha upgrade_video.
+        await async_connect_devices(rt, call_id, connect, video=str(payload.get("call_type")) == "video", echo_mode=rule.get("echo_guard"),
+                                    upgrade_voice=False)
     except ZaloCallError as err:
         _LOGGER.warning("Cuộc gọi đi %s: không nối được thiết bị theo quy tắc: %s", call_id, err)
     except Exception:  # noqa: BLE001
