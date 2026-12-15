@@ -1,6 +1,6 @@
-"""Assist (LLM) API «Zalo Call»: gọi điện, nghe/từ chối/cúp máy, nhắn tin, tiếp quản cuộc gọi bằng GIỌNG NÓI.
+"""Assist (LLM) API «Ralo»: gọi điện, nghe/từ chối/cúp máy, nhắn tin, tiếp quản cuộc gọi bằng GIỌNG NÓI.
 
-Đăng ký sẵn khi tích hợp nạp. Người dùng chỉ cần tích chọn «Zalo Call» cạnh «Assist» trong cài đặt của trợ lý hội thoại (OpenAI,
+Đăng ký sẵn khi tích hợp nạp. Người dùng chỉ cần tích chọn «Ralo» cạnh «Assist» trong cài đặt của trợ lý hội thoại (OpenAI,
 Google, Ollama, local OpenAI-compatible…) — KHÔNG cần tự viết automation hay prompt: lời dặn nằm sẵn trong API.
 
 An toàn: trong cuộc gọi do AI giữ (người ngoài đang nói qua điện thoại), trợ lý CHỈ thấy một công cụ ``chuyen_sang_truc_tiep``;
@@ -19,7 +19,7 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import llm
 from homeassistant.util.json import JsonObjectType
 
-from .api import ZaloCallError
+from .api import RaloError
 from .call_voice import async_take_over
 from .const import DOMAIN
 
@@ -28,7 +28,7 @@ API_NAME = "Ralo"
 MAX_MATCHES = 8
 
 API_PROMPT = (
-    "Ralo cho phép gọi điện và nhắn tin Zalo bằng giọng nói. "
+    "Ralo cho phép gọi điện và nhắn tin bằng giọng nói. "
     "Gọi cho ai đó: dùng tim_nguoi nếu chỉ có tên, rồi goi_dien. Nếu có nhiều người trùng tên thì liệt kê đánh số và hỏi người dùng chọn; "
     "nếu người dùng chưa nói rõ họ muốn gọi ai thì hỏi lại trước khi gọi. "
     "Muốn nhờ trợ lý nói trước một câu khi người kia nghe máy (ví dụ báo tin) thì điền thong_bao; muốn trợ lý tiếp tục nói chuyện thì đặt ai=true "
@@ -90,7 +90,7 @@ async def _resolve(rt, who: str) -> tuple[dict[str, Any] | None, dict[str, Any] 
     """(người duy nhất, lỗi/danh sách để hỏi lại)."""
     found = match_people(who, await _people(rt))
     if not found:
-        return None, {"loi": f"Không tìm thấy «{who}» trong danh bạ Zalo."}
+        return None, {"loi": f"Không tìm thấy «{who}» trong danh bạ."}
     if len(found) > 1 and fold(found[0].get("name", "")) != fold(who) and str(found[0].get("id")) != str(who).strip():
         return None, {"nhieu_ket_qua": [{"so": i + 1, "ten": r["name"], "loai": r["loai"], "id": r["id"]} for i, r in enumerate(found)],
                       "huong_dan": "Có nhiều người khớp: hỏi người dùng chọn số rồi gọi lại với id."}
@@ -108,7 +108,7 @@ class _Tool(llm.Tool):
             return _refuse_in_call()
         try:
             return await self.run(hass, rt, tool_input.tool_args, llm_context)
-        except (ZaloCallError, HomeAssistantError) as err:
+        except (RaloError, HomeAssistantError) as err:
             return {"loi": str(err)}
 
     async def run(self, hass, rt, args, llm_context) -> JsonObjectType:  # pragma: no cover - lớp con ghi đè
@@ -117,22 +117,22 @@ class _Tool(llm.Tool):
 
 class FindPersonTool(_Tool):
     name = "tim_nguoi"
-    description = "Tìm người hoặc nhóm trong danh bạ Zalo theo tên (không cần dấu). Trả danh sách đánh số kèm id."
+    description = "Tìm người hoặc nhóm trong danh bạ theo tên (không cần dấu). Trả danh sách đánh số kèm id."
     parameters = vol.Schema({vol.Required("ten", description="Tên cần tìm"): str})
 
     async def run(self, hass, rt, args, llm_context):
         found = match_people(args["ten"], await _people(rt))
         if not found:
-            return {"loi": f"Không thấy «{args['ten']}» trong danh bạ Zalo."}
+            return {"loi": f"Không thấy «{args['ten']}» trong danh bạ."}
         return {"ket_qua": [{"so": i + 1, "ten": r["name"], "loai": r["loai"], "id": r["id"]} for i, r in enumerate(found)]}
 
 
 class CallTool(_Tool):
     name = "goi_dien"
-    description = ("Gọi điện Zalo cho một người (tên hoặc id). thong_bao: câu đọc ngay khi họ nghe máy rồi cúp. "
+    description = ("Gọi điện cho một người (tên hoặc id). thong_bao: câu đọc ngay khi họ nghe máy rồi cúp. "
                    "ai=true: sau đó trợ lý nói chuyện tiếp (cần pipeline hoặc quy tắc cho người đó). chuyen_may_khi: khi nào chuyển sang trực tiếp.")
     parameters = vol.Schema({
-        vol.Required("nguoi", description="Tên hoặc id Zalo"): str,
+        vol.Required("nguoi", description="Tên hoặc mã định danh"): str,
         vol.Optional("loai", description="thoai (mặc định) hoặc video"): vol.In(["thoai", "video"]),
         vol.Optional("thong_bao", description="Câu đọc khi họ nghe máy"): str,
         vol.Optional("ai", description="Trợ lý tiếp tục nói chuyện sau thông báo"): bool,
@@ -200,7 +200,7 @@ class SayTool(_Tool):
 
 class SendTool(_Tool):
     name = "gui_tin"
-    description = "Nhắn tin Zalo cho một người hoặc nhóm (tên hoặc id)."
+    description = "Nhắn tin cho một người hoặc nhóm (tên hoặc id)."
     parameters = vol.Schema({vol.Required("nguoi"): str, vol.Required("noi_dung"): str})
 
     async def run(self, hass, rt, args, llm_context):
@@ -229,7 +229,7 @@ class TransferTool(_Tool):
         return {"da_lam": "se_chuyen_may_ngay_sau_cau_tra_loi_nay"}
 
 
-class ZaloCallAPI(llm.API):
+class RaloLlmApi(llm.API):
     """LLM API: công cụ gọi điện/nhắn tin; trong cuộc gọi do AI giữ chỉ còn công cụ chuyển máy."""
 
     def __init__(self, hass: HomeAssistant) -> None:
@@ -249,6 +249,6 @@ class ZaloCallAPI(llm.API):
 def async_register_llm_api(hass: HomeAssistant):
     """Đăng ký một lần cho cả HA; trả hàm gỡ (hoặc None nếu đã có)."""
     try:
-        return llm.async_register_api(hass, ZaloCallAPI(hass))
+        return llm.async_register_api(hass, RaloLlmApi(hass))
     except HomeAssistantError:
         return None             # đã đăng ký (nạp lại tích hợp)

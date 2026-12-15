@@ -17,7 +17,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
-from .api import ZaloCallApi, ZaloCallAuthError, ZaloCallError
+from .api import RaloApi, RaloAuthError, RaloError
 from .const import (
     CONF_ACCOUNT,
     CONF_ACCOUNT_NAME,
@@ -42,19 +42,19 @@ async def _async_check(hass, url: str, username: str, password: str) -> str | No
 
 
 async def _async_probe(hass, url: str, username: str, password: str) -> tuple[str | None, list[dict]]:
-    """Đăng nhập app và liệt kê các tài khoản Zalo trên máy chủ. (khoá lỗi | None, danh sách tài khoản)."""
+    """Đăng nhập app và liệt kê các tài khoản trên máy chủ. (khoá lỗi | None, danh sách tài khoản)."""
     session = async_create_clientsession(hass, cookie_jar=aiohttp.CookieJar(unsafe=True))
-    api = ZaloCallApi(session, url, username, password)
+    api = RaloApi(session, url, username, password)
     try:
         await api.login()
         await api.status()
-    except ZaloCallAuthError:
+    except RaloAuthError:
         return "invalid_auth", []
-    except ZaloCallError:
+    except RaloError:
         return "cannot_connect", []
     try:
         accounts = [a for a in (await api.accounts()).get("accounts", []) if a.get("uid")]
-    except ZaloCallError:
+    except RaloError:
         accounts = []          # máy chủ cũ chưa có /api/accounts: một tài khoản mặc định
     return None, accounts
 
@@ -64,13 +64,13 @@ def _account_label(acc: dict) -> str:
     return "%s (%s)" % (name, acc["uid"]) if name != acc["uid"] else str(name)
 
 
-class ZaloCallConfigFlow(ConfigFlow, domain=DOMAIN):
+class RaloConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
-        return ZaloCallOptionsFlow()
+        return RaloOptionsFlow()
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None
                               ) -> ConfigFlowResult:
@@ -100,7 +100,7 @@ class ZaloCallConfigFlow(ConfigFlow, domain=DOMAIN):
                                     errors=errors)
 
     async def async_step_account(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Máy chủ có nhiều tài khoản Zalo: mỗi mục cấu hình điều khiển ĐÚNG MỘT tài khoản (thêm mục nữa cho tài khoản khác)."""
+        """Máy chủ có nhiều tài khoản: mỗi mục cấu hình điều khiển ĐÚNG MỘT tài khoản (thêm mục nữa cho tài khoản khác)."""
         url = self._creds[CONF_URL]
         taken = {e.data.get(CONF_ACCOUNT) for e in self._async_current_entries()
                  if e.data.get(CONF_URL) == url and e.data.get(CONF_ACCOUNT)}
@@ -178,7 +178,7 @@ class ZaloCallConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)
 
 
-class ZaloCallOptionsFlow(OptionsFlow):
+class RaloOptionsFlow(OptionsFlow):
     """Chọn người/nhóm từ danh bạ làm người nhận: mỗi người được chọn thành một thực thể ``notify`` (xem notify.py)."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -187,7 +187,7 @@ class ZaloCallOptionsFlow(OptionsFlow):
             return self.async_abort(reason="not_loaded")
         try:
             data = await rt.api.contacts() or {}
-        except ZaloCallError:
+        except RaloError:
             return self.async_abort(reason="cannot_connect")
         options = []
         for part, kind, tag in (("friends", "user", "bạn bè"), ("groups", "group", "nhóm")):

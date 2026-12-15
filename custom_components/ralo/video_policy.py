@@ -3,7 +3,7 @@
 Hai lớp, cả hai phải cho phép thì mới tự đồng ý:
   1. CÔNG TẮC TỔNG trên thiết bị «Cho phép đồng ý chuyển sang video» (mặc định TẮT).
   2. QUY TẮC của chính người/nhóm đó: ``video_request`` = accept | accept_camera (không có quy tắc hoặc ask = chỉ báo).
-Áp cho cả cuộc gọi đến lẫn cuộc gọi đi (quy tắc tìm theo mã Zalo của người kia).
+Áp cho cả cuộc gọi đến lẫn cuộc gọi đi (quy tắc tìm theo mã định danh của người kia).
 """
 from __future__ import annotations
 

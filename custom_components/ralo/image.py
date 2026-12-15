@@ -1,4 +1,4 @@
-"""Ảnh mã QR đăng nhập Zalo (hiện trên bảng điều khiển HA); đổi theo mã mới app lấy từ Zalo."""
+"""Ảnh mã QR đăng nhập (hiện trên bảng điều khiển HA); đổi theo mã mới app lấy từ máy chủ."""
 from __future__ import annotations
 
 import logging
@@ -12,9 +12,9 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from . import qr_login
-from .api import ZaloCallError
+from .api import RaloError
 from .const import DOMAIN
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 _LOGGER = logging.getLogger(__name__)
 SCAN_INTERVAL = timedelta(seconds=4)
@@ -22,7 +22,7 @@ IDLE_RECHECK_SECONDS = 60.0          # đã đăng nhập (không có QR): chỉ
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    ent = ZaloQrImage(hass, entry, hass.data[DOMAIN][entry.entry_id])
+    ent = RaloQrImage(hass, entry, hass.data[DOMAIN][entry.entry_id])
     hass.data.setdefault(DOMAIN + "_qr_entities", {})[entry.entry_id] = ent
 
     def _forget() -> None:                   # PHẢI trả None: HA coi giá trị trả về của hàm tháo là một tác vụ (trả thực thể → FAILED_UNLOAD, không tải lại được)
@@ -32,14 +32,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
     add([ent])
 
 
-class ZaloQrImage(ZaloCallEntity, ImageEntity):
+class RaloQrImage(RaloEntity, ImageEntity):
     _attr_name = "Mã QR đăng nhập"
     _attr_icon = "mdi:qrcode-scan"
     _attr_content_type = "image/png"
     _attr_should_poll = True
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, rt) -> None:
-        ZaloCallEntity.__init__(self, entry, "qr_login")
+        RaloEntity.__init__(self, entry, "qr_login")
         ImageEntity.__init__(self, hass)
         self._rt = rt
         self._png: bytes | None = None
@@ -66,7 +66,7 @@ class ZaloQrImage(ZaloCallEntity, ImageEntity):
             return
         try:
             status = await self._rt.api.qr_status()
-        except ZaloCallError as err:
+        except RaloError as err:
             _LOGGER.debug("Không đọc được trạng thái QR: %s", err)
             return
         self._attrs = qr_login.attributes(status)

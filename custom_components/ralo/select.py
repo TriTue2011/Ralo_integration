@@ -16,7 +16,7 @@ from homeassistant.helpers.event import async_track_time_interval
 
 from .bridge_core import entity_of_label, label
 from .const import (AI_EMPHASIS, AI_FORMATS, CONF_AI_EMPHASIS, CONF_AI_FORMAT, CONF_TEXT_AI_AGENT, DOMAIN, NONE_LABEL, TEXT_STYLE_KEYS)
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 REFRESH = timedelta(minutes=1)
 # Kiểu chữ mặc định cho mọi tin tích hợp gửi (dịch vụ send_message ghi đè từng tin); mỗi ô có «auto» (tự theo nội dung chữ).
@@ -39,11 +39,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
         AiOptionSelect(entry, rt, CONF_AI_FORMAT, "AI: định dạng chữ", "mdi:format-text", AI_FORMATS),
         AiOptionSelect(entry, rt, CONF_AI_EMPHASIS, "AI: nhấn mạnh số", "mdi:palette", AI_EMPHASIS),
         *[AiOptionSelect(entry, rt, key, name, icon, TEXT_STYLE_KEYS[key][1]) for key, name, icon in _TEXT_STYLE_SELECTS],
-        ZaloTtlExpiredSelect(hass, entry, rt),
+        TtlExpiredPolicySelect(hass, entry, rt),
     ])
 
 
-class DeviceSelect(ZaloCallEntity, SelectEntity):
+class DeviceSelect(RaloEntity, SelectEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, hass, entry, rt, key, name, icon, domains, extra=(), push=True) -> None:
@@ -93,7 +93,7 @@ class DeviceSelect(ZaloCallEntity, SelectEntity):
         self.async_on_remove(async_track_time_interval(self.hass, _lam_moi, REFRESH))
 
 
-class AiOptionSelect(ZaloCallEntity, SelectEntity):
+class AiOptionSelect(RaloEntity, SelectEntity):
     """Ô chọn một giá trị cố định cho cách AI định dạng trả lời (chỉ dùng trong HA, không cần báo app)."""
     _attr_entity_category = EntityCategory.CONFIG
 
@@ -116,13 +116,13 @@ class AiOptionSelect(ZaloCallEntity, SelectEntity):
 _TTL_POLICY = {"keep": "Giữ lại (ẩn, xem lại được)", "delete": "Xoá hẳn"}
 
 
-class ZaloTtlExpiredSelect(ZaloCallEntity, SelectEntity):
-    """Tin đã hết hạn tự xoá của Zalo: giữ lại trong kho Ralo (ẩn như app, bật «hiện tin đã hết hạn» để xem) hay xoá hẳn khỏi kho Ralo.
-    Cài đặt THEO TÀI KHOẢN, lưu ở app (/api/settings/zalo_ttl_expired). Chọn «Xoá hẳn» là xoá ngay mọi tin đã hết hạn — không đảo ngược.
+class TtlExpiredPolicySelect(RaloEntity, SelectEntity):
+    """Tin đã hết hạn tự xoá trên máy chủ: giữ lại trong kho Ralo (ẩn như app, bật «hiện tin đã hết hạn» để xem) hay xoá hẳn khỏi kho Ralo.
+    Cài đặt THEO TÀI KHOẢN, lưu ở app. Chọn «Xoá hẳn» là xoá ngay mọi tin đã hết hạn — không đảo ngược.
     Không ảnh hưởng tự xoá riêng của Ralo (ralo_tu_xoa_sau). App cũ chưa có API ⇒ ô này «không khả dụng»."""
     _attr_entity_category = EntityCategory.CONFIG
     _attr_icon = "mdi:timer-sand-complete"
-    _attr_name = "Tin hết hạn tự xoá (Zalo)"
+    _attr_name = "Tin hết hạn tự xoá (máy chủ)"
     _attr_options = list(_TTL_POLICY.values())
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry, rt) -> None:
@@ -140,7 +140,7 @@ class ZaloTtlExpiredSelect(ZaloCallEntity, SelectEntity):
 
     async def _refresh(self, *_: object) -> None:
         try:
-            res = await self._rt.api.zalo_ttl_expired()
+            res = await self._rt.api.ttl_expired_policy()
         except Exception:  # noqa: BLE001 - app cũ (404) hoặc mất kết nối: ô thành «không khả dụng», thử lại sau
             res = None
         policy = (res or {}).get("policy") if isinstance(res, dict) else None
@@ -152,7 +152,7 @@ class ZaloTtlExpiredSelect(ZaloCallEntity, SelectEntity):
         want = next((k for k, v in _TTL_POLICY.items() if v == option), None)
         if want is None:
             return
-        res = await self._rt.api.set_zalo_ttl_expired(want)
+        res = await self._rt.api.set_ttl_expired_policy(want)
         self._policy = (res or {}).get("policy", want) if isinstance(res, dict) else want
         self.async_write_ha_state()
 

@@ -1,7 +1,7 @@
-"""Gửi NHIỀU ẢNH một lúc thành một album (13/11/2026) — đúng cách zalo_bot cũ (zca-js sendMessage {attachments:[…]}).
+"""Gửi NHIỀU ẢNH một lúc thành một album (13/11/2026) — đúng cách tích hợp cũ (bản web sendMessage {attachments:[…]}).
 
-zca-js gửi mỗi ảnh là một tin riêng nhưng cả nhóm mang CHUNG `groupLayoutId`, `isGroupLayout: 1`, `idInGroup` (0..N-1) và `totalItemInGroup` (N);
-Zalo dựa vào đó vẽ thành một album. GIF/HEIC/tệp khác không vào album (zca-js gửi rời). Module thuần (không nhập homeassistant) để kiểm thử được.
+Bản web gửi mỗi ảnh là một tin riêng nhưng cả nhóm mang CHUNG `groupLayoutId`, `isGroupLayout: 1`, `idInGroup` (0..N-1) và `totalItemInGroup` (N);
+máy chủ dựa vào đó vẽ thành một album. GIF/HEIC/tệp khác không vào album (gửi rời). Module thuần (không nhập homeassistant) để kiểm thử được.
 """
 from __future__ import annotations
 

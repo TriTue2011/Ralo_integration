@@ -1,4 +1,4 @@
-"""Giọng nói TRONG cuộc gọi Zalo: thông báo bằng TTS và AI nói chuyện (STT → trợ lý → TTS).
+"""Giọng nói TRONG cuộc gọi Ralo: thông báo bằng TTS và AI nói chuyện (STT → trợ lý → TTS).
 
 Dùng đúng Assist pipeline và TTS của HA nên STT/TTS/trợ lý là thứ người dùng đã cấu hình (không thêm dịch vụ ngoài):
   * ``async_say``: TTS → tệp âm thanh → app (POST /api/call/say) phát lên cuộc gọi qua đường mic.
@@ -25,7 +25,7 @@ from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from . import caller_name, video_policy
-from .api import ZaloCallApi, ZaloCallError
+from .api import RaloApi, RaloError
 from .bridge_core import candidates, entity_of_label
 from .const import CONF_VIDEO_CONSENT
 from .rules import CONNECT_PARTS, SCOPES, get_rules, parse_connect, resolve as resolve_rule
@@ -214,7 +214,7 @@ async def async_tts_audio(hass: HomeAssistant, message: str, engine: str | None 
     return await tts.async_get_media_source_audio(hass, media_id)
 
 
-async def _wait_playback_done(api: ZaloCallApi, call_id: str) -> None:
+async def _wait_playback_done(api: RaloApi, call_id: str) -> None:
     deadline = time.monotonic() + SAY_MAX_WAIT_S
     await asyncio.sleep(POLL_S)
     while time.monotonic() < deadline:
@@ -226,11 +226,11 @@ async def _wait_playback_done(api: ZaloCallApi, call_id: str) -> None:
     _LOGGER.warning("Phát giọng nói trong cuộc gọi %s quá %.0f s, bỏ chờ", call_id, SAY_MAX_WAIT_S)
 
 
-async def _restore_mic(api: ZaloCallApi, call_id: str) -> None:
+async def _restore_mic(api: RaloApi, call_id: str) -> None:
     """Đọc xong thì trả mic về nguồn mặc định (đường mic bị thay bằng tệp TTS trong lúc đọc). Không có mic mặc định thì thôi."""
     try:
         await api.media_control({"call_id": call_id, "action": "start", "target": "mic"})
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.debug("Không trả được mic mặc định cho cuộc gọi %s: %s", call_id, err)
 
 
@@ -295,7 +295,7 @@ async def async_connect_devices(rt: Any, call_id: str, connect: dict[str, Any], 
     fields = await rt.bridge.async_call_fields(override, echo_mode)    # mic_url/mic_format/camera_url/speaker_url/echo_guard; nhóm không nối thêm = "off"
     res = await rt.api.media_control({"call_id": call_id, "action": "start", "target": "both", **fields})
     if res and res.get("ok") is False:
-        raise ZaloCallError("App không nối được thiết bị nhà: %s" % res.get("error", "lỗi"))
+        raise RaloError("App không nối được thiết bị nhà: %s" % res.get("error", "lỗi"))
     if camera and not video and upgrade_voice:
         cam = await rt.bridge.async_call_fields({"camera": camera})
         up = await rt.api.upgrade_video({"call_id": call_id, **({"camera_url": cam["camera_url"]} if cam.get("camera_url") else {})})
@@ -304,7 +304,7 @@ async def async_connect_devices(rt: Any, call_id: str, connect: dict[str, Any], 
     return True
 
 
-async def async_say(hass: HomeAssistant, api: ZaloCallApi, call_id: str, message: str,
+async def async_say(hass: HomeAssistant, api: RaloApi, call_id: str, message: str,
                     engine: str | None = None, language: str | None = None, wait: bool = True,
                     options: dict | None = None, restore_mic: bool = False) -> None:
     """Đọc `message` lên cuộc gọi đang nói. wait: chờ đọc xong mới trả về. restore_mic: rồi trả mic về mặc định."""
@@ -314,7 +314,7 @@ async def async_say(hass: HomeAssistant, api: ZaloCallApi, call_id: str, message
     ext, data = await async_tts_audio(hass, message, engine, language, options)
     res = await api.call_say(call_id, "tts." + (ext or "mp3"), data)
     if not (res or {}).get("ok"):
-        raise ZaloCallError("Không phát được giọng nói: %s" % (res or {}).get("error", "lỗi"))
+        raise RaloError("Không phát được giọng nói: %s" % (res or {}).get("error", "lỗi"))
     if wait:
         await _wait_playback_done(api, call_id)
         await asyncio.sleep(0.3)                 # khung cuối còn trong hàng đợi gửi
@@ -322,7 +322,7 @@ async def async_say(hass: HomeAssistant, api: ZaloCallApi, call_id: str, message
             await _restore_mic(api, call_id)
 
 
-async def _call_status(api: ZaloCallApi, call_id: str) -> str | None:
+async def _call_status(api: RaloApi, call_id: str) -> str | None:
     for c in (await api.calls() or {}).get("calls", []):
         if str(c.get("call_id")) == str(call_id):
             return c.get("status")
@@ -433,7 +433,7 @@ async def _one_turn(hass: HomeAssistant, listener: _Listener, pipeline_id: str |
     return got["text"], got["reply"], got["conv"]
 
 
-async def async_run_ai(hass: HomeAssistant, api: ZaloCallApi, call_id: str, plan: Plan,
+async def async_run_ai(hass: HomeAssistant, api: RaloApi, call_id: str, plan: Plan,
                        voice: CallVoice | None = None) -> dict[str, Any]:
     """Vòng AI nói chuyện cho tới khi cuộc gọi hết / im lặng / quá giới hạn / AI tự chuyển sang trực tiếp.
     -> {"handover": bool, "heard": câu cuối người gọi nói}."""
@@ -447,7 +447,7 @@ async def async_run_ai(hass: HomeAssistant, api: ZaloCallApi, call_id: str, plan
     media = await api.call_media_status(call_id)
     token = (media or {}).get("audio_token")
     if not token:
-        raise ZaloCallError("App chưa có luồng tiếng của cuộc gọi %s" % call_id)
+        raise RaloError("App chưa có luồng tiếng của cuộc gọi %s" % call_id)
     listener = _Listener(hass, "%s/api/call/audio/tap/%s" % (api.url, token))
     listener.start()
     start, conv, idle, turns = time.monotonic(), None, 0, 0
@@ -537,9 +537,9 @@ class _Safe(dict):
 
 
 def announce_text(rule: dict[str, Any], payload: dict[str, Any]) -> str:
-    """Câu thông báo: {loai} = thoại/video, {ten} = tên trong quy tắc, không thì tên Zalo của người gọi, không có thì «người lạ»/«một người»."""
+    """Câu thông báo: {loai} = thoại/video, {ten} = tên trong quy tắc, không thì tên của người gọi, không có thì «người lạ»/«một người»."""
     kind = "video" if str(payload.get("call_type_raw")) == "1" else "thoại"
-    name = caller_name.spoken_name(rule, payload)             # không bao giờ là dãy số (peer là mã Zalo khi sự kiện không có tên)
+    name = caller_name.spoken_name(rule, payload)             # không bao giờ là dãy số (peer là mã định danh khi sự kiện không có tên)
     return str(rule.get("announce_text") or DEFAULT_ANNOUNCE).format_map(_Safe(loai=kind, ten=name))
 
 
@@ -673,14 +673,14 @@ async def async_announce_incoming(hass: HomeAssistant, rt: Any, payload: dict[st
 
 
 async def _run_plan(hass: HomeAssistant, rt: Any, call_id: str, plan: Plan) -> None:
-    api: ZaloCallApi = rt.api
+    api: RaloApi = rt.api
     try:
         if plan.connect_now.get("camera") and not plan.video:       # nối cam ngay mà cuộc gọi đang là thoại: nâng lên video luôn
             try:
                 cam = await rt.bridge.async_call_fields({"camera": plan.connect_now["camera"]})
                 await api.upgrade_video({"call_id": call_id, **({"camera_url": cam["camera_url"]} if cam.get("camera_url") else {})})
-            except ZaloCallError as err:
-                # Zalo từ chối nâng lên video (đo thật 24/11: -100 loi_tin_hieu_zalo trên cuộc THOẠI đến). Cuộc gọi vẫn là thoại: KHÔNG được bỏ cả kế hoạch
+            except RaloError as err:
+                # Máy chủ từ chối nâng lên video (đo thật 24/11: mã -100 lỗi tín hiệu trên cuộc THOẠI đến). Cuộc gọi vẫn là thoại: KHÔNG được bỏ cả kế hoạch
                 # (trước đây ngoại lệ này thoát khỏi _run_plan ⇒ AI/lời chào không bao giờ chạy trên cuộc thoại, chỉ video mới có AI).
                 _LOGGER.warning("Cuộc gọi %s: không nâng lên video được (%s), tiếp tục như cuộc thoại", call_id, err)
         engine, language, options = plan.engine, plan.language, None
@@ -712,7 +712,7 @@ async def _run_plan(hass: HomeAssistant, rt: Any, call_id: str, plan: Plan) -> N
             await _restore_mic(api, call_id)
     except asyncio.CancelledError:
         raise
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.warning("Giọng nói trong cuộc gọi %s: %s", call_id, err)
     except Exception:  # noqa: BLE001 - lỗi TTS/pipeline không được làm sập webhook
         _LOGGER.exception("Giọng nói trong cuộc gọi %s lỗi", call_id)
@@ -729,7 +729,7 @@ async def async_accept_video(rt: Any, call_id: Any, camera: str = "") -> bool:
             body["camera_url"] = fields["camera_url"]
     res = await rt.api.media_control(body)
     if res and res.get("ok") is False:
-        raise ZaloCallError("App không đồng ý được lời xin video: %s" % res.get("error", "lỗi"))
+        raise RaloError("App không đồng ý được lời xin video: %s" % res.get("error", "lỗi"))
     return True
 
 
@@ -742,7 +742,7 @@ async def async_handle_video_request(hass: HomeAssistant, rt: Any, payload: dict
         return False
     try:
         return await async_accept_video(rt, payload.get("call_id"), rule.get("camera") or "" if mode == "accept_camera" else "")
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.warning("Đồng ý chuyển sang video lỗi: %s", err)
         return False
 
@@ -750,11 +750,11 @@ async def async_handle_video_request(hass: HomeAssistant, rt: Any, payload: dict
 async def async_take_over(rt: Any, call_id: str | None = None) -> dict[str, Any]:
     """Người thật tiếp quản cuộc gọi đang do AI/thông báo giữ: dừng kế hoạch giọng nói, trả mic về nguồn mặc định (loa/mic nhà
     đã nối từ lúc nghe máy). call_id trống = cuộc gọi đang nói. Không có AI đang chạy thì cuộc gọi vốn đã trực tiếp."""
-    api: ZaloCallApi = rt.api
+    api: RaloApi = rt.api
     if call_id in (None, ""):
         active = (await api.calls() or {}).get("active")
         if not active or active.get("status") != "answered":
-            raise ZaloCallError("Không có cuộc gọi nào đang nói")
+            raise RaloError("Không có cuộc gọi nào đang nói")
         call_id = active["call_id"]
     cid = str(call_id)
     plan = rt.voice.plans.pop(cid, None)
@@ -809,7 +809,7 @@ async def _connect_outgoing_by_rule(hass: HomeAssistant, rt: Any, call_id: str, 
         # chọn chuyển video (Ralo đã có camera chờ «tự động HA» qua standby) — đo 15/12 06:42 trace 1797291734: caller=ha upgrade_video.
         await async_connect_devices(rt, call_id, connect, video=str(payload.get("call_type")) == "video", echo_mode=rule.get("echo_guard"),
                                     upgrade_voice=False)
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.warning("Cuộc gọi đi %s: không nối được thiết bị theo quy tắc: %s", call_id, err)
     except Exception:  # noqa: BLE001
         _LOGGER.exception("Cuộc gọi đi %s: nối thiết bị theo quy tắc lỗi", call_id)
@@ -868,7 +868,7 @@ async def _standby_fields(rt: Any, rule: dict[str, Any]) -> dict[str, str]:
 
 async def _answer_by_rule(hass: HomeAssistant, rt: Any, call_id: str, rule: dict[str, Any], video: bool = False) -> None:
     """Hết giờ chờ: hỏi lại app xem cuộc gọi còn đang đổ chuông không (người gọi có thể đã cúp), rồi nghe máy theo quy tắc."""
-    api: ZaloCallApi = rt.api
+    api: RaloApi = rt.api
     voice: CallVoice = rt.voice
     try:
         ev = voice.announce_done.get(call_id)
@@ -886,7 +886,7 @@ async def _answer_by_rule(hass: HomeAssistant, rt: Any, call_id: str, rule: dict
             voice.plans[call_id] = plan               # đăng ký TRƯỚC khi nghe: webhook «đã nghe máy» có thể đến ngay
         try:
             res = await api.call_answer(call_id, fields)
-        except ZaloCallError:
+        except RaloError:
             voice.plans.pop(call_id, None)
             raise
         if not (res or {}).get("ok", True):
@@ -894,7 +894,7 @@ async def _answer_by_rule(hass: HomeAssistant, rt: Any, call_id: str, rule: dict
             _LOGGER.warning("Không nghe máy được cuộc gọi %s: %s", call_id, (res or {}).get("error"))
     except asyncio.CancelledError:
         raise
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.warning("Nghe máy theo quy tắc cuộc gọi %s lỗi: %s", call_id, err)
     except Exception:  # noqa: BLE001
         _LOGGER.exception("Nghe máy theo quy tắc cuộc gọi %s lỗi", call_id)
@@ -928,7 +928,7 @@ def schedule_answer(hass: HomeAssistant, rt: Any, payload: dict[str, Any], rule:
     rule = rule if rule is not None else rule_for_call(rt, payload)
     if not rule or not rule.get("answer"):
         return False
-    ctype = "video" if str(payload.get("call_type_raw")) == "1" else "voice"        # 0 thoại / 1 video theo zca-js (chưa kiểm cuộc thật)
+    ctype = "video" if str(payload.get("call_type_raw")) == "1" else "voice"        # 0 thoại / 1 video theo API gốc (chưa kiểm cuộc thật)
     if ctype not in rule.get("call_types", ()):
         return False
     voice: CallVoice = rt.voice

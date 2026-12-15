@@ -183,7 +183,7 @@ def validate_scope(scope: str, thread_id: Any, tag: Any = "") -> str:
     if scope == "thread":
         tid = str(thread_id or "").strip()
         if not tid.isdigit():
-            raise RuleError("scope «thread» cần thread_id là số (ID Zalo của người hoặc nhóm)")
+            raise RuleError("scope «thread» cần thread_id là số (mã người hoặc nhóm)")
         return tid
     if scope == "tag":
         key = norm_tag(tag)

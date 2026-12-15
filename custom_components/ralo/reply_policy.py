@@ -1,8 +1,8 @@
-"""Chính sách TRẢ LỜI tin nhắn nhóm bằng AI (giống tính năng của zalo_bot: tài khoản phụ nhắn vào nhóm thì nhận được câu trả lời).
+"""Chính sách TRẢ LỜI tin nhắn nhóm bằng AI (giống tính năng của tích hợp cũ: tài khoản phụ nhắn vào nhóm thì nhận được câu trả lời).
 
 Không phụ thuộc Home Assistant nên test được riêng. Các trường nằm trong quy tắc (set_rule):
   reply_trigger  Từ khóa gọi trong NHÓM, ví dụ "@Bot" (không phân biệt hoa thường). Để trống = trả lời mọi tin của nhóm (hành vi cũ).
-  reply_senders  Chỉ những người này mới được gọi trong NHÓM: mã Zalo cách nhau dấu phẩy/dấu cách/xuống dòng. Để trống = mọi thành viên.
+  reply_senders  Chỉ những người này mới được gọi trong NHÓM: mã định danh cách nhau dấu phẩy/dấu cách/xuống dòng. Để trống = mọi thành viên.
                  So khớp cả mã dài 19 chữ số (sender_id) lẫn mã số ngắn (uid_from), nên dán loại nào cũng được.
   reply_quote    Trả lời kèm TRÍCH DẪN tin gốc (cần tin chữ có đủ message_id, cli_msg_id, uid_from).
   reply_prefix   Chữ gắn đầu câu trả lời, ví dụ "Bot-Hass: ".

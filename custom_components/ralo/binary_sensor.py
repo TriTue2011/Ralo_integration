@@ -1,4 +1,4 @@
-"""Cảm biến: app đã đăng nhập Zalo chưa."""
+"""Cảm biến: app đã đăng nhập tài khoản chưa."""
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import (
@@ -16,12 +16,12 @@ from .entity import device_info
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
                             add: AddEntitiesCallback) -> None:
-    add([ZaloLoginSensor(hass.data[DOMAIN][entry.entry_id].coordinator, entry)])
+    add([RaloLoginSensor(hass.data[DOMAIN][entry.entry_id].coordinator, entry)])
 
 
-class ZaloLoginSensor(CoordinatorEntity, BinarySensorEntity):
+class RaloLoginSensor(CoordinatorEntity, BinarySensorEntity):
     _attr_has_entity_name = True
-    _attr_name = "Đã đăng nhập Zalo"
+    _attr_name = "Đã đăng nhập"
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
 
     def __init__(self, coordinator, entry: ConfigEntry) -> None:

@@ -1,7 +1,7 @@
-"""Đăng nhập Zalo bằng mã QR từ Home Assistant (thuần Python, không phụ thuộc HA để kiểm thử riêng).
+"""Đăng nhập tài khoản bằng mã QR từ Home Assistant (thuần Python, không phụ thuộc HA để kiểm thử riêng).
 
-App Zalo Call có hai kiểu đăng nhập: «web» (Qua Web) và «pc» (Zalo PC). Mỗi kiểu có QR riêng. Tích hợp chỉ điều khiển app qua
-POST /api/qr/new {client}, GET /api/qr/status và POST /api/zalo/logout; ảnh QR do app trả dạng data:image/png;base64."""
+App Ralo có hai kiểu đăng nhập: «web» (Qua Web) và «pc» (ứng dụng máy tính). Mỗi kiểu có QR riêng. Tích hợp chỉ điều khiển app qua
+POST /api/qr/new {client}, GET /api/qr/status và đường đăng xuất của app; ảnh QR do app trả dạng data:image/png;base64."""
 from __future__ import annotations
 
 import base64
@@ -9,16 +9,16 @@ import binascii
 from typing import Any
 
 CLIENTS = ("web", "pc")
-CLIENT_LABEL = {"web": "Web (Qua Web)", "pc": "PC (Zalo PC)"}
+CLIENT_LABEL = {"web": "Web (Qua Web)", "pc": "PC (ứng dụng máy tính)"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 DATA_URL_PREFIX = "data:image/png;base64,"
 STATE_TEXT = {
     "idle": "Chưa đăng nhập — bấm «Đăng nhập bằng QR»",
-    "waiting": "Đang chờ quét mã QR bằng ứng dụng Zalo trên điện thoại",
+    "waiting": "Đang chờ quét mã QR bằng app điện thoại",
     "scanned": "Đã quét — hãy bấm xác nhận trên điện thoại",
     "done": "Đã đăng nhập",
     "expired": "Mã QR đã hết hạn — bấm «Đăng nhập bằng QR» để lấy mã mới",
-    "rate_limited": "Zalo giới hạn số lần lấy mã — chờ một lúc rồi thử lại",
+    "rate_limited": "Máy chủ giới hạn số lần lấy mã — chờ một lúc rồi thử lại",
     "rejected": "Điện thoại đã từ chối đăng nhập",
     "error": "Lỗi khi đăng nhập",
 }
@@ -65,7 +65,7 @@ def attributes(status: dict[str, Any] | None) -> dict[str, Any]:
     return out
 
 
-# ---- trạng thái Zalo tổng hợp (đã đăng nhập / chưa / đang chờ quét…) và nút nào còn hợp lệ ----
+# ---- trạng thái tài khoản tổng hợp (đã đăng nhập / chưa / đang chờ quét…) và nút nào còn hợp lệ ----
 LOGIN_STATES = ("logged_in", "logged_out", "waiting_qr", "scanned", "expired", "error")
 LOGIN_STATE_TEXT = {"logged_in": "Đã đăng nhập", "logged_out": "Chưa đăng nhập", "waiting_qr": "Đang chờ quét mã QR", "scanned": "Đã quét, chờ xác nhận trên điện thoại",
                     "expired": "Mã QR hết hạn", "error": "Đăng nhập lỗi"}
@@ -73,7 +73,7 @@ _QR_TO_STATE = {"waiting": "waiting_qr", "scanned": "scanned", "expired": "expir
 
 
 def logged_in(coordinator_data: Any) -> bool | None:
-    """Đã đăng nhập Zalo? True/False theo /api/status; None = chưa biết (chưa có dữ liệu, app không trả lời) — khi đó KHÔNG làm mờ thực thể nào."""
+    """Đã đăng nhập? True/False theo /api/status; None = chưa biết (chưa có dữ liệu, app không trả lời) — khi đó KHÔNG làm mờ thực thể nào."""
     st = (coordinator_data or {}).get("status") if isinstance(coordinator_data, dict) else None
     if not isinstance(st, dict) or "login" not in st:
         return None

@@ -1,4 +1,4 @@
-"""Gốc chung của các thực thể Zalo Call: gắn vào MỘT thiết bị trong HA."""
+"""Gốc chung của các thực thể Ralo: gắn vào MỘT thiết bị trong HA."""
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
@@ -12,10 +12,10 @@ def device_info(entry: ConfigEntry) -> DeviceInfo:
     return DeviceInfo(identifiers={(DOMAIN, entry.entry_id)},
                       name="Ralo" + (" · %s" % entry.data["account_name"] if entry.data.get("account_name") else ""),
                       manufacturer="TriTue2011",
-                      model="Zalo PC app")
+                      model="Ralo app")
 
 
-class ZaloCallEntity(Entity):
+class RaloEntity(Entity):
     _attr_has_entity_name = True
 
     def __init__(self, entry: ConfigEntry, key: str) -> None:

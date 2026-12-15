@@ -80,8 +80,8 @@
     "required": false
    },
    {
-    "key": "zalo_emoji",
-    "label": "Emoji của Zalo (bảng emoji trong ô chat Zalo): chọn tên (heart, haha, wow, cry…) để chèn mã tương ứng vào đầu tin; Zalo hiện thành ảnh emoji. Dùng được cùng ô Emoji.",
+    "key": "chat_emoji",
+    "label": "Emoji của ô chat (bảng emoji gốc): chọn tên (heart, haha, wow, cry…) để chèn mã tương ứng vào đầu tin; ứng dụng gốc hiện thành ảnh emoji. Dùng được cùng ô Emoji.",
     "required": false
    },
    {
@@ -96,7 +96,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -128,7 +128,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -160,7 +160,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -337,7 +337,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -364,7 +364,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -396,7 +396,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -423,7 +423,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -761,7 +761,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -1434,7 +1434,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -1485,7 +1485,7 @@
   "fields": [
    {
     "key": "file",
-    "label": "Video: đường dẫn trong HA (thư mục được phép, ví dụ /media/…) hoặc URL. HA đọc nội dung video rồi app TẢI LÊN Zalo như zalo_bot cũ: xem được lâu dài, không phụ thuộc địa chỉ ngoài của HA. Kích thước, thời lượng và ảnh bìa (khung hình đầu của chính video) do app tự lấy",
+    "label": "Video: đường dẫn trong HA (thư mục được phép, ví dụ /media/…) hoặc URL. HA đọc nội dung video rồi app TẢI LÊN máy chủ như tích hợp cũ: xem được lâu dài, không phụ thuộc địa chỉ ngoài của HA. Kích thước, thời lượng và ảnh bìa (khung hình đầu của chính video) do app tự lấy",
     "required": true
    },
    {
@@ -1505,7 +1505,7 @@
    },
    {
     "key": "recall_after",
-    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
+    "label": "Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng hệ thống để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động lại; tối đa 86400 giây (1 ngày)",
     "required": false
    }
   ]
@@ -2207,7 +2207,7 @@
   "fields": [
    {
     "key": "user_ids",
-    "label": "Mã Zalo cần chặn (cách nhau bằng dấu phẩy)",
+    "label": "Mã định danh cần chặn (cách nhau bằng dấu phẩy)",
     "required": true
    }
   ]
@@ -2224,7 +2224,7 @@
   "fields": [
    {
     "key": "user_ids",
-    "label": "Mã Zalo cần bỏ chặn (cách nhau bằng dấu phẩy)",
+    "label": "Mã định danh cần bỏ chặn (cách nhau bằng dấu phẩy)",
     "required": true
    }
   ]
@@ -2279,7 +2279,7 @@
   "kind": "zca",
   "action": "decrypt_gids",
   "group": "zca_auth",
-  "label": "decryptGids — Giải mã danh sách Global ID (g_...) ẩn danh thành User ID thật (tương ứng hàm getUidFromGlobalNoiseId / command 12054 trên Zalo PC) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "decryptGids — Giải mã danh sách Global ID (g_...) ẩn danh thành User ID thật (tương ứng hàm getUidFromGlobalNoiseId / command 12054 trên bản máy tính) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2297,7 +2297,7 @@
   "kind": "zca",
   "action": "encrypt_gids",
   "group": "zca_auth",
-  "label": "encryptGids — Mã hóa danh sách UID thật sang định danh ẩn danh Global Noise ID (OTDAKO...) (command 12053) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "encryptGids — Mã hóa danh sách UID thật sang định danh ẩn danh Global Noise ID (OTDAKO...) (command 12053) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2315,7 +2315,7 @@
   "kind": "zca",
   "action": "export_session",
   "group": "zca_auth",
-  "label": "exportSession — Xuất toàn bộ thông tin phiên đăng nhập hiện tại (uid, imei, userAgent, language, cookie) dưới định dạng chuẩn Credentials để lưu trữ (JSON/Database) và truyền trực tiếp vào zalo.login( (chưa tự động: khong dung dich vu Zalo ",
+  "label": "exportSession — Xuất toàn bộ thông tin phiên đăng nhập hiện tại (uid, imei, userAgent, language, cookie) dưới định dạng chuẩn Credentials để lưu trữ (JSON/Database) và truyền trực tiếp vào login( (chưa tự động: khong dung dich vu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2326,7 +2326,7 @@
   "kind": "zca",
   "action": "get_context",
   "group": "zca_auth",
-  "label": "getContext — API getContext thuộc phân hệ auth. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getContext — API getContext thuộc phân hệ auth. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2337,7 +2337,7 @@
   "kind": "zca",
   "action": "get_cookie",
   "group": "zca_auth",
-  "label": "getCookie — Get the current cookie string (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getCookie — Get the current cookie string (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2348,7 +2348,7 @@
   "kind": "zca",
   "action": "get_list_device",
   "group": "zca_auth",
-  "label": "getListDevice — Lấy danh sách các thiết bị đang đăng nhập tài khoản Zalo hiện tại. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getListDevice — Lấy danh sách các thiết bị đang đăng nhập tài khoản hiện tại. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2359,7 +2359,7 @@
   "kind": "zca",
   "action": "get_noised_ids",
   "group": "zca_auth",
-  "label": "getNoisedIds — Chuyển đổi danh sách UID cá nhân (fids) và GID nhóm (gids) dạng số thuần (từ SQLite ZDB4.0 mobile) sang định dạng Noised ID 19 chữ số dùng trên Zalo Web/PC (getNoisedUids, command 12390 (chưa tự động: goi 2 request (nhieu buo",
+  "label": "getNoisedIds — Chuyển đổi danh sách UID cá nhân (fids) và GID nhóm (gids) dạng số thuần (từ SQLite ZDB4.0 mobile) sang định dạng Noised ID 19 chữ số dùng trên bản Web/PC (getNoisedUids, command 12390 (chưa tự động: goi 2 request (nhieu buo",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2370,7 +2370,7 @@
   "kind": "zca",
   "action": "get_own_id",
   "group": "zca_auth",
-  "label": "getOwnId — API getOwnId thuộc phân hệ auth. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getOwnId — API getOwnId thuộc phân hệ auth. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2381,7 +2381,7 @@
   "kind": "zca",
   "action": "get_q_r",
   "group": "zca_auth",
-  "label": "getQR — Lấy mã QR của danh sách người dùng theo UID. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getQR — Lấy mã QR của danh sách người dùng theo UID. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2399,7 +2399,7 @@
   "kind": "zca",
   "action": "lost_focus",
   "group": "zca_auth",
-  "label": "lostFocus — Gửi tín hiệu thông báo ứng dụng chuyển sang chế độ chạy nền (Background). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "lostFocus — Gửi tín hiệu thông báo ứng dụng chuyển sang chế độ chạy nền (Background). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2410,7 +2410,7 @@
   "kind": "zca",
   "action": "scan_u_r_l",
   "group": "zca_auth",
-  "label": "scanURL — Quét và kiểm tra độ an toàn của đường dẫn URL thông qua bộ lọc bảo mật Zalo. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "scanURL — Quét và kiểm tra độ an toàn của đường dẫn URL thông qua bộ lọc bảo mật máy chủ. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2428,7 +2428,7 @@
   "kind": "zca",
   "action": "update_active_status",
   "group": "zca_auth",
-  "label": "updateActiveStatus — Cập nhật trạng thái hoạt động (Online / Offline / Ping) của tài khoản. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "updateActiveStatus — Cập nhật trạng thái hoạt động (Online / Offline / Ping) của tài khoản. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2439,7 +2439,7 @@
   "kind": "zca",
   "action": "update_lang",
   "group": "zca_auth",
-  "label": "updateLang — Cập nhật ngôn ngữ hiển thị của phiên tài khoản Zalo. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateLang — Cập nhật ngôn ngữ hiển thị của phiên tài khoản. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2457,7 +2457,7 @@
   "kind": "zca",
   "action": "get_block_sharing_conversations",
   "group": "zca_chat",
-  "label": "getBlockSharingConversations — Lấy danh sách hội thoại đang bật chế độ chặn chia sẻ / chuyển tiếp tin nhắn (command 12178) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getBlockSharingConversations — Lấy danh sách hội thoại đang bật chế độ chặn chia sẻ / chuyển tiếp tin nhắn (command 12178) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -2478,7 +2478,7 @@
   "kind": "zca",
   "action": "get_conv_offline_messages",
   "group": "zca_chat",
-  "label": "getConvOfflineMessages — Lấy danh sách hội thoại nhóm có tin nhắn ngoại tuyến mới (command 12300) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getConvOfflineMessages — Lấy danh sách hội thoại nhóm có tin nhắn ngoại tuyến mới (command 12300) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2508,7 +2508,7 @@
   "kind": "zca",
   "action": "get_direct_message_status",
   "group": "zca_chat",
-  "label": "getDirectMessageStatus — Truy vấn trạng thái Đã nhận (deliver) và Đã xem (seen) tin nhắn trong các hội thoại cá nhân 1-1 (command 12016) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getDirectMessageStatus — Truy vấn trạng thái Đã nhận (deliver) và Đã xem (seen) tin nhắn trong các hội thoại cá nhân 1-1 (command 12016) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2522,7 +2522,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2535,7 +2535,7 @@
   "kind": "zca",
   "action": "get_last_seen",
   "group": "zca_chat",
-  "label": "getLastSeen — Lấy thông tin trạng thái đã xem cuối cùng của danh sách nhóm và cá nhân (command 12009) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getLastSeen — Lấy thông tin trạng thái đã xem cuối cùng của danh sách nhóm và cá nhân (command 12009) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2555,7 +2555,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2568,7 +2568,7 @@
   "kind": "zca",
   "action": "get_last_seen_reaction",
   "group": "zca_chat",
-  "label": "getLastSeenReaction — Lấy trạng thái đã xem cảm xúc (Reaction) cuối cùng của danh sách nhóm và cá nhân (command 12450) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getLastSeenReaction — Lấy trạng thái đã xem cảm xúc (Reaction) cuối cùng của danh sách nhóm và cá nhân (command 12450) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2588,7 +2588,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2601,7 +2601,7 @@
   "kind": "zca",
   "action": "get_recent_search_list",
   "group": "zca_chat",
-  "label": "getRecentSearchList — Lấy danh sách lịch sử tìm kiếm gần đây trên Zalo (command 12125) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getRecentSearchList — Lấy danh sách lịch sử tìm kiếm gần đây trên hệ thống (command 12125) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2619,7 +2619,7 @@
   "kind": "zca",
   "action": "get_suggested_conversations",
   "group": "zca_chat",
-  "label": "getSuggestedConversations — Lấy danh sách các cuộc hội thoại được gợi ý (command 11233) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getSuggestedConversations — Lấy danh sách các cuộc hội thoại được gợi ý (command 11233) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2633,7 +2633,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2646,7 +2646,7 @@
   "kind": "zca",
   "action": "get_translate_setting",
   "group": "zca_chat",
-  "label": "getTranslateSetting — Lấy cấu hình tính năng dịch tin nhắn tự động bằng Zalo AI (command 13395) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getTranslateSetting — Lấy cấu hình tính năng dịch tin nhắn tự động bằng AI máy chủ (command 13395) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2657,7 +2657,7 @@
   "kind": "zca",
   "action": "mark_sub_tab_seen",
   "group": "zca_chat",
-  "label": "markSubTabSeen — Đánh dấu đã xem các tab phụ của danh sách hội thoại (command 16214) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "markSubTabSeen — Đánh dấu đã xem các tab phụ của danh sách hội thoại (command 16214) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2671,7 +2671,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2684,7 +2684,7 @@
   "kind": "zca",
   "action": "preload_conversations",
   "group": "zca_chat",
-  "label": "preloadConversations — Tải trước tin nhắn cuối cùng và trạng thái đã đọc của các hội thoại đang hoạt động (command 10053). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "preloadConversations — Tải trước tin nhắn cuối cùng và trạng thái đã đọc của các hội thoại đang hoạt động (command 10053). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2698,7 +2698,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2711,7 +2711,7 @@
   "kind": "zca",
   "action": "renew_message_link",
   "group": "zca_chat",
-  "label": "renewMessageLink — Gia hạn đường dẫn tải tệp đính kèm / đa phương tiện đã hết hạn trong tin nhắn (command 12094) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "renewMessageLink — Gia hạn đường dẫn tải tệp đính kèm / đa phương tiện đã hết hạn trong tin nhắn (command 12094) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2749,7 +2749,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2762,7 +2762,7 @@
   "kind": "zca",
   "action": "send_bank_card",
   "group": "zca_chat",
-  "label": "sendBankCard — Gửi danh thiếp thông tin tài khoản ngân hàng (Bank Card) vào cuộc trò chuyện. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "sendBankCard — Gửi danh thiếp thông tin tài khoản ngân hàng (Bank Card) vào cuộc trò chuyện. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -2788,7 +2788,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2810,7 +2810,7 @@
   "kind": "zca",
   "action": "send_delivered_event",
   "group": "zca_chat",
-  "label": "sendDeliveredEvent — Gửi tín hiệu xác nhận Đã nhận (Delivered) cho một hoặc nhiều tin nhắn. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "sendDeliveredEvent — Gửi tín hiệu xác nhận Đã nhận (Delivered) cho một hoặc nhiều tin nhắn. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2821,7 +2821,7 @@
   "kind": "zca",
   "action": "send_report",
   "group": "zca_chat",
-  "label": "sendReport — Gửi báo cáo vi phạm (Report Abuse) đối với người dùng hoặc cuộc trò chuyện. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "sendReport — Gửi báo cáo vi phạm (Report Abuse) đối với người dùng hoặc cuộc trò chuyện. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2832,7 +2832,7 @@
   "kind": "zca",
   "action": "send_seen_event",
   "group": "zca_chat",
-  "label": "sendSeenEvent — Gửi tín hiệu xác nhận Đã xem (Seen) cho các tin nhắn trong hội thoại. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "sendSeenEvent — Gửi tín hiệu xác nhận Đã xem (Seen) cho các tin nhắn trong hội thoại. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -2843,7 +2843,7 @@
   "kind": "zca",
   "action": "set_pinned_conversations",
   "group": "zca_chat",
-  "label": "setPinnedConversations — Ghim hoặc bỏ ghim cuộc trò chuyện lên đầu danh sách. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "setPinnedConversations — Ghim hoặc bỏ ghim cuộc trò chuyện lên đầu danh sách. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2869,7 +2869,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -2882,7 +2882,7 @@
   "kind": "zca",
   "action": "translate_message",
   "group": "zca_chat",
-  "label": "translateMessage — Dịch thủ công một tin nhắn văn bản bằng Zalo AI (command 13397) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "translateMessage — Dịch thủ công một tin nhắn văn bản bằng AI máy chủ (command 13397) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2951,7 +2951,7 @@
   "kind": "zca",
   "action": "translate_message_auto",
   "group": "zca_chat",
-  "label": "translateMessageAuto — Gửi yêu cầu dịch tự động hàng loạt tin nhắn đến bằng Zalo AI (command 13398). Kết quả dịch bất đồng bộ có thể được đẩy về qua sự kiện api.listener. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "translateMessageAuto — Gửi yêu cầu dịch tự động hàng loạt tin nhắn đến bằng AI máy chủ (command 13398). Kết quả dịch bất đồng bộ có thể được đẩy về qua sự kiện api.listener. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -2995,7 +2995,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3008,7 +3008,7 @@
   "kind": "zca",
   "action": "translate_message_suggest",
   "group": "zca_chat",
-  "label": "translateMessageSuggest — Gửi yêu cầu dịch gợi ý tin nhắn đang soạn thảo bằng Zalo AI (command 13399). Kết quả dịch bất đồng bộ có thể được đẩy về qua sự kiện api.listene [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "translateMessageSuggest — Gửi yêu cầu dịch gợi ý tin nhắn đang soạn thảo bằng AI máy chủ (command 13399). Kết quả dịch bất đồng bộ có thể được đẩy về qua sự kiện api.listene [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3071,7 +3071,7 @@
   "kind": "zca",
   "action": "undo",
   "group": "zca_chat",
-  "label": "undo — Thu hồi (Undo) một tin nhắn đã gửi với tất cả mọi người trong cuộc trò chuyện. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "undo — Thu hồi (Undo) một tin nhắn đã gửi với tất cả mọi người trong cuộc trò chuyện. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3092,7 +3092,7 @@
   "kind": "zca",
   "action": "undo_multi_message",
   "group": "zca_chat",
-  "label": "undoMultiMessage — Thu hồi hàng loạt nhiều tin nhắn cùng lúc trong hội thoại cá nhân hoặc nhóm (command 12115 / 12116) (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "undoMultiMessage — Thu hồi hàng loạt nhiều tin nhắn cùng lúc trong hội thoại cá nhân hoặc nhóm (command 12115 / 12116) (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3113,7 +3113,7 @@
   "kind": "zca",
   "action": "update_archived_chat_list",
   "group": "zca_chat",
-  "label": "updateArchivedChatList — Đưa cuộc trò chuyện vào mục Lưu trữ (Archive) hoặc khôi phục ra ngoài. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateArchivedChatList — Đưa cuộc trò chuyện vào mục Lưu trữ (Archive) hoặc khôi phục ra ngoài. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3133,7 +3133,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3146,7 +3146,7 @@
   "kind": "zca",
   "action": "update_block_sharing_conversation",
   "group": "zca_chat",
-  "label": "updateBlockSharingConversation — Bật hoặc tắt chế độ chặn chia sẻ / chuyển tiếp tin nhắn trong một hội thoại (command 12179) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateBlockSharingConversation — Bật hoặc tắt chế độ chặn chia sẻ / chuyển tiếp tin nhắn trong một hội thoại (command 12179) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3178,7 +3178,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3200,7 +3200,7 @@
   "kind": "zca",
   "action": "update_pin_conversations",
   "group": "zca_chat",
-  "label": "updatePinConversations — Cập nhật danh sách hội thoại ghim qua /api/pinconvers/update (command 12121) hoặc /api/pinconvers/updatev2 (command 12122) (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "updatePinConversations — Cập nhật danh sách hội thoại ghim qua /api/pinconvers/update (command 12121) hoặc /api/pinconvers/updatev2 (command 12122) (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -3211,7 +3211,7 @@
   "kind": "zca",
   "action": "update_recent_search",
   "group": "zca_chat",
-  "label": "updateRecentSearch — Cập nhật danh sách lịch sử tìm kiếm gần đây trên Zalo (command 12126) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateRecentSearch — Cập nhật danh sách lịch sử tìm kiếm gần đây trên hệ thống (command 12126) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3237,7 +3237,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3250,7 +3250,7 @@
   "kind": "zca",
   "action": "update_translate_setting",
   "group": "zca_chat",
-  "label": "updateTranslateSetting — Cập nhật cấu hình dịch tin nhắn Zalo AI cho một hội thoại (command 13396) (chưa tự động: khong doc duoc doi tuong params)",
+  "label": "updateTranslateSetting — Cập nhật cấu hình dịch tin nhắn AI máy chủ cho một hội thoại (command 13396) (chưa tự động: khong doc duoc doi tuong params)",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3310,7 +3310,7 @@
   "kind": "zca",
   "action": "analyse_group",
   "group": "zca_group",
-  "label": "analyseGroup — Lấy dữ liệu phân tích/thống kê của nhóm qua /api/group/analyse (command 12407) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "analyseGroup — Lấy dữ liệu phân tích/thống kê của nhóm qua /api/group/analyse (command 12407) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3324,7 +3324,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3337,7 +3337,7 @@
   "kind": "zca",
   "action": "check_quota_community_member",
   "group": "zca_group",
-  "label": "checkQuotaCommunityMember — Kiểm tra điều kiện/hạn mức thành viên Cộng đồng đối với một thành viên cụ thể trong nhóm (command 12182) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "checkQuotaCommunityMember — Kiểm tra điều kiện/hạn mức thành viên Cộng đồng đối với một thành viên cụ thể trong nhóm (command 12182) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3357,7 +3357,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3370,7 +3370,7 @@
   "kind": "zca",
   "action": "delete_group_invite_box",
   "group": "zca_group",
-  "label": "deleteGroupInviteBox — Xóa lời mời tham gia nhóm trong hộp thư lời mời nhóm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteGroupInviteBox — Xóa lời mời tham gia nhóm trong hộp thư lời mời nhóm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3390,7 +3390,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3412,7 +3412,7 @@
   "kind": "zca",
   "action": "get_e2ee_group_list",
   "group": "zca_group",
-  "label": "getE2eeGroupList — Lấy danh sách các nhóm đang bật mã hóa đầu cuối E2EE (command 12146) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getE2eeGroupList — Lấy danh sách các nhóm đang bật mã hóa đầu cuối E2EE (command 12146) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -3423,7 +3423,7 @@
   "kind": "zca",
   "action": "get_extra_group_info",
   "group": "zca_group",
-  "label": "getExtraGroupInfo — Lấy ngữ cảnh và vai trò mở rộng của người dùng đối với nhiều nhóm (command 12607) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getExtraGroupInfo — Lấy ngữ cảnh và vai trò mở rộng của người dùng đối với nhiều nhóm (command 12607) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3437,7 +3437,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3450,7 +3450,7 @@
   "kind": "zca",
   "action": "get_group_blocked_member",
   "group": "zca_group",
-  "label": "getGroupBlockedMember — Lấy danh sách các tài khoản đang bị chặn khỏi nhóm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupBlockedMember — Lấy danh sách các tài khoản đang bị chặn khỏi nhóm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3470,7 +3470,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3492,7 +3492,7 @@
   "kind": "zca",
   "action": "get_group_cloud_message_jump",
   "group": "zca_group",
-  "label": "getGroupCloudMessageJump — Nhảy tới vị trí một tin nhắn nhóm cụ thể trên Zalo Cloud Message và lấy ngữ cảnh xung quanh (command 12508) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupCloudMessageJump — Nhảy tới vị trí một tin nhắn nhóm cụ thể trên Cloud Message và lấy ngữ cảnh xung quanh (command 12508) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3530,7 +3530,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3543,7 +3543,7 @@
   "kind": "zca",
   "action": "get_group_cloud_message_path",
   "group": "zca_group",
-  "label": "getGroupCloudMessagePath — Lấy chuỗi tin nhắn nhóm theo đường dẫn nhảy tới một tin nhắn cụ thể (globalMsgId / rGlobalMsgId) qua /api/cm/getpath (command 12504) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupCloudMessagePath — Lấy chuỗi tin nhắn nhóm theo đường dẫn nhảy tới một tin nhắn cụ thể (globalMsgId / rGlobalMsgId) qua /api/cm/getpath (command 12504) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3593,7 +3593,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3606,7 +3606,7 @@
   "kind": "zca",
   "action": "get_group_info_v2",
   "group": "zca_group",
-  "label": "getGroupInfoV2 — Lấy thông tin nhóm và danh sách thành viên theo trang qua /api/group/getgi/v2 hoặc /api/group/getgi (command 11162) (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getGroupInfoV2 — Lấy thông tin nhóm và danh sách thành viên theo trang qua /api/group/getgi/v2 hoặc /api/group/getgi (command 11162) (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -3617,7 +3617,7 @@
   "kind": "zca",
   "action": "get_group_invite_box_info",
   "group": "zca_group",
-  "label": "getGroupInviteBoxInfo — Lấy thông tin chi tiết của một lời mời vào nhóm cụ thể. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupInviteBoxInfo — Lấy thông tin chi tiết của một lời mời vào nhóm cụ thể. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3647,7 +3647,7 @@
   "kind": "zca",
   "action": "get_group_invite_box_list",
   "group": "zca_group",
-  "label": "getGroupInviteBoxList — Lấy danh sách tất cả lời mời tham gia nhóm đang chờ trong hộp thư. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupInviteBoxList — Lấy danh sách tất cả lời mời tham gia nhóm đang chờ trong hộp thư. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3679,7 +3679,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3692,7 +3692,7 @@
   "kind": "zca",
   "action": "get_group_link_info",
   "group": "zca_group",
-  "label": "getGroupLinkInfo — Tra cứu thông tin nhóm và danh sách thành viên theo trang từ đường dẫn nhóm công khai (https://zalo.me/g/...). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupLinkInfo — Tra cứu thông tin nhóm và danh sách thành viên theo trang từ đường dẫn nhóm công khai (https://zalo.me/g/...). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3716,7 +3716,7 @@
   "kind": "zca",
   "action": "get_group_list_v3",
   "group": "zca_group",
-  "label": "getGroupListV3 — Lấy danh sách nhóm theo trang kèm thông tin thành viên đại diện (currentMems) và gợi ý nhóm (suggestGroup) qua /api/group/getlg/v3 (command 11161) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupListV3 — Lấy danh sách nhóm theo trang kèm thông tin thành viên đại diện (currentMems) và gợi ý nhóm (suggestGroup) qua /api/group/getlg/v3 (command 11161) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3730,7 +3730,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3743,7 +3743,7 @@
   "kind": "zca",
   "action": "get_group_members_info",
   "group": "zca_group",
-  "label": "getGroupMembersInfo — Giải mã hàng loạt thông tin hồ sơ thành viên (displayName, zaloName, avatar, globalId) từ danh sách UID qua /api/social/group/members. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupMembersInfo — Giải mã hàng loạt thông tin hồ sơ thành viên (displayName, zaloName, avatar, globalId) từ danh sách UID qua /api/social/group/members. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3757,7 +3757,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3770,7 +3770,7 @@
   "kind": "zca",
   "action": "get_group_message_status",
   "group": "zca_group",
-  "label": "getGroupMessageStatus — Truy vấn trạng thái Đã nhận (deliver) và Đã xem (seen) tin nhắn của danh sách thành viên trong nhóm (command 12017) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGroupMessageStatus — Truy vấn trạng thái Đã nhận (deliver) và Đã xem (seen) tin nhắn của danh sách thành viên trong nhóm (command 12017) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3790,7 +3790,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3803,7 +3803,7 @@
   "kind": "zca",
   "action": "get_multi_group_cloud_messages",
   "group": "zca_group",
-  "label": "getMultiGroupCloudMessages — Đồng bộ nhanh tin nhắn Cloud của nhiều nhóm cùng lúc theo danh sách groupIds (command 12503 - syncCloudMsgFirstLogin) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMultiGroupCloudMessages — Đồng bộ nhanh tin nhắn Cloud của nhiều nhóm cùng lúc theo danh sách groupIds (command 12503 - syncCloudMsgFirstLogin) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3823,7 +3823,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3836,7 +3836,7 @@
   "kind": "zca",
   "action": "get_pending_group_members",
   "group": "zca_group",
-  "label": "getPendingGroupMembers — Lấy danh sách các yêu cầu xin vào nhóm đang chờ Quản trị viên phê duyệt. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getPendingGroupMembers — Lấy danh sách các yêu cầu xin vào nhóm đang chờ Quản trị viên phê duyệt. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3854,7 +3854,7 @@
   "kind": "zca",
   "action": "get_quota_community",
   "group": "zca_group",
-  "label": "getQuotaCommunity — Kiểm tra hạn mức nâng cấp nhóm lên Cộng đồng của tài khoản (command 12181) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getQuotaCommunity — Kiểm tra hạn mức nâng cấp nhóm lên Cộng đồng của tài khoản (command 12181) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3874,7 +3874,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3887,7 +3887,7 @@
   "kind": "zca",
   "action": "get_related_friend_group",
   "group": "zca_group",
-  "label": "getRelatedFriendGroup — Kiểm tra danh sách các nhóm chung giữa tài khoản hiện tại và danh sách UID truyền vào qua /api/friend/group/related. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getRelatedFriendGroup — Kiểm tra danh sách các nhóm chung giữa tài khoản hiện tại và danh sách UID truyền vào qua /api/friend/group/related. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3901,7 +3901,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3914,7 +3914,7 @@
   "kind": "zca",
   "action": "invite_user_to_groups",
   "group": "zca_group",
-  "label": "inviteUserToGroups — Gửi lời mời tham gia một hoặc nhiều nhóm tới người dùng. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "inviteUserToGroups — Gửi lời mời tham gia một hoặc nhiều nhóm tới người dùng. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3934,7 +3934,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -3947,7 +3947,7 @@
   "kind": "zca",
   "action": "join_group_invite_box",
   "group": "zca_group",
-  "label": "joinGroupInviteBox — Chấp nhận lời mời tham gia nhóm từ hộp thư lời mời. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "joinGroupInviteBox — Chấp nhận lời mời tham gia nhóm từ hộp thư lời mời. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -3965,7 +3965,7 @@
   "kind": "zca",
   "action": "remove_group_topic",
   "group": "zca_group",
-  "label": "removeGroupTopic — Xóa chủ đề đang ghim trên đầu nhóm (command 11829) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removeGroupTopic — Xóa chủ đề đang ghim trên đầu nhóm (command 11829) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -3979,7 +3979,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4001,7 +4001,7 @@
   "kind": "zca",
   "action": "remove_user_from_groups",
   "group": "zca_group",
-  "label": "removeUserFromGroups — Xóa một thành viên khỏi nhiều nhóm cùng lúc (command 12606) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removeUserFromGroups — Xóa một thành viên khỏi nhiều nhóm cùng lúc (command 12606) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4027,7 +4027,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4049,7 +4049,7 @@
   "kind": "zca",
   "action": "review_pending_member_request",
   "group": "zca_group",
-  "label": "reviewPendingMemberRequest — Phê duyệt (Chấp nhận hoặc Từ chối) yêu cầu xin tham gia nhóm của thành viên mới. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "reviewPendingMemberRequest — Phê duyệt (Chấp nhận hoặc Từ chối) yêu cầu xin tham gia nhóm của thành viên mới. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4069,7 +4069,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4082,7 +4082,7 @@
   "kind": "zca",
   "action": "upgrade_group_to_community",
   "group": "zca_group",
-  "label": "upgradeGroupToCommunity — Nâng cấp nhóm thường lên Cộng đồng (Community - tối đa 1000 thành viên). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "upgradeGroupToCommunity — Nâng cấp nhóm thường lên Cộng đồng (Community - tối đa 1000 thành viên). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4100,7 +4100,7 @@
   "kind": "zca",
   "action": "clear_unread_friend_requests",
   "group": "zca_friend",
-  "label": "clearUnreadFriendRequests — Đánh dấu đã xem danh sách lời mời kết bạn chưa đọc (command 12232) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "clearUnreadFriendRequests — Đánh dấu đã xem danh sách lời mời kết bạn chưa đọc (command 12232) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4127,7 +4127,7 @@
   "kind": "zca",
   "action": "find_user_by_username",
   "group": "zca_friend",
-  "label": "findUserByUsername — Tìm kiếm thông tin tài khoản Zalo thông qua Username. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "findUserByUsername — Tìm kiếm thông tin tài khoản thông qua Username. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4151,7 +4151,7 @@
   "kind": "zca",
   "action": "get_alias_list_v2",
   "group": "zca_friend",
-  "label": "getAliasListV2 — Lấy danh sách tên gợi nhớ (Alias) của bạn bè chuẩn V2 có hỗ trợ phân trang (command 12205) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getAliasListV2 — Lấy danh sách tên gợi nhớ (Alias) của bạn bè chuẩn V2 có hỗ trợ phân trang (command 12205) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4175,7 +4175,7 @@
   "kind": "zca",
   "action": "get_block_friends",
   "group": "zca_friend",
-  "label": "getBlockFriends — Lấy danh sách người dùng đang bị chặn chuẩn V2 (command 11429) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getBlockFriends — Lấy danh sách người dùng đang bị chặn chuẩn V2 (command 11429) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4214,7 +4214,7 @@
   "kind": "zca",
   "action": "get_close_friends",
   "group": "zca_friend",
-  "label": "getCloseFriends — Lấy danh sách bạn thân (Close Friends). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getCloseFriends — Lấy danh sách bạn thân (Close Friends). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4225,7 +4225,7 @@
   "kind": "zca",
   "action": "get_extra_friend_info",
   "group": "zca_friend",
-  "label": "getExtraFriendInfo — Lấy ngữ cảnh và vai trò mở rộng (ví dụ role: [\"boss\"]) của danh sách bạn bè (command 11442) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getExtraFriendInfo — Lấy ngữ cảnh và vai trò mở rộng (ví dụ role: [\"boss\"]) của danh sách bạn bè (command 11442) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4243,7 +4243,7 @@
   "kind": "zca",
   "action": "get_friend_board_list",
   "group": "zca_friend",
-  "label": "getFriendBoardList — Lấy thông tin bảng tin chung với một người bạn. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendBoardList — Lấy thông tin bảng tin chung với một người bạn. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4261,7 +4261,7 @@
   "kind": "zca",
   "action": "get_friend_onlines",
   "group": "zca_friend",
-  "label": "getFriendOnlines — Lấy danh sách bạn bè đang trực tuyến (Online) kèm trạng thái thiết bị. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendOnlines — Lấy danh sách bạn bè đang trực tuyến (Online) kèm trạng thái thiết bị. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4272,7 +4272,7 @@
   "kind": "zca",
   "action": "get_friend_recommendations",
   "group": "zca_friend",
-  "label": "getFriendRecommendations — Lấy danh sách gợi ý kết bạn và lời mời kết bạn đã nhận. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendRecommendations — Lấy danh sách gợi ý kết bạn và lời mời kết bạn đã nhận. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4283,7 +4283,7 @@
   "kind": "zca",
   "action": "get_friend_request_status",
   "group": "zca_friend",
-  "label": "getFriendRequestStatus — Kiểm tra trạng thái quan hệ bạn bè và lời mời kết bạn với một UID. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendRequestStatus — Kiểm tra trạng thái quan hệ bạn bè và lời mời kết bạn với một UID. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4301,7 +4301,7 @@
   "kind": "zca",
   "action": "get_friends_active_p_c_web",
   "group": "zca_friend",
-  "label": "getFriendsActivePCWeb — Lấy danh sách bạn bè đang hoạt động trên Zalo PC / Web qua /api/social/friend/active-pcweb (command 12072) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendsActivePCWeb — Lấy danh sách bạn bè đang hoạt động trên bản máy tính / Web qua /api/social/friend/active-pcweb (command 12072) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4312,7 +4312,7 @@
   "kind": "zca",
   "action": "get_friends_emoji_status",
   "group": "zca_friend",
-  "label": "getFriendsEmojiStatus — Lấy danh sách trạng thái Emoji (Emoji Status) hiện tại của bạn bè (command 16301) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFriendsEmojiStatus — Lấy danh sách trạng thái Emoji (Emoji Status) hiện tại của bạn bè (command 16301) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4348,7 +4348,7 @@
   "kind": "zca",
   "action": "get_last_read_contact_tab",
   "group": "zca_friend",
-  "label": "getLastReadContactTab — Lấy dấu thời gian lần cuối đọc tab Danh bạ (command 12230) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getLastReadContactTab — Lấy dấu thời gian lần cuối đọc tab Danh bạ (command 12230) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4359,7 +4359,7 @@
   "kind": "zca",
   "action": "get_multi_user_q_r_codes",
   "group": "zca_friend",
-  "label": "getMultiUserQRCodes — Lấy mã QR cá nhân của một hoặc nhiều người dùng (command 12128) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMultiUserQRCodes — Lấy mã QR cá nhân của một hoặc nhiều người dùng (command 12128) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4373,7 +4373,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4386,7 +4386,7 @@
   "kind": "zca",
   "action": "get_multi_users_by_phones",
   "group": "zca_friend",
-  "label": "getMultiUsersByPhones — Tra cứu hàng loạt thông tin tài khoản Zalo từ danh sách nhiều số điện thoại cùng lúc. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMultiUsersByPhones — Tra cứu hàng loạt thông tin tài khoản từ danh sách nhiều số điện thoại cùng lúc. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4410,7 +4410,7 @@
   "kind": "zca",
   "action": "get_phonebook_v2",
   "group": "zca_friend",
-  "label": "getPhonebookV2 — Lấy danh bạ bạn bè đồng bộ từ số điện thoại chuẩn V2 (command 12428) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getPhonebookV2 — Lấy danh bạ bạn bè đồng bộ từ số điện thoại chuẩn V2 (command 12428) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4428,7 +4428,7 @@
   "kind": "zca",
   "action": "read_contact_tab",
   "group": "zca_friend",
-  "label": "readContactTab — Đánh dấu đã đọc tab Danh bạ (command 12231) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "readContactTab — Đánh dấu đã đọc tab Danh bạ (command 12231) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4446,7 +4446,7 @@
   "kind": "zca",
   "action": "remove_friend_recommendation",
   "group": "zca_friend",
-  "label": "removeFriendRecommendation — Xóa một gợi ý kết bạn khỏi danh sách đề xuất (command 11432) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removeFriendRecommendation — Xóa một gợi ý kết bạn khỏi danh sách đề xuất (command 11432) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4479,7 +4479,7 @@
   "kind": "zca",
   "action": "remove_friend_recommendation_v2",
   "group": "zca_friend",
-  "label": "removeFriendRecommendationV2 — Xóa một gợi ý kết bạn khỏi danh sách đề xuất V2 (command 11438) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removeFriendRecommendationV2 — Xóa một gợi ý kết bạn khỏi danh sách đề xuất V2 (command 11438) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4518,7 +4518,7 @@
   "kind": "zca",
   "action": "update_close_friend",
   "group": "zca_friend",
-  "label": "updateCloseFriend — Thêm hoặc xóa người dùng khỏi danh sách Bạn thân (command 11421) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateCloseFriend — Thêm hoặc xóa người dùng khỏi danh sách Bạn thân (command 11421) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4538,7 +4538,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4551,7 +4551,7 @@
   "kind": "zca",
   "action": "verify_friend",
   "group": "zca_friend",
-  "label": "verifyFriend — Kiểm tra và xác thực danh sách bạn bè qua /api/social/friend/verify (command 11138) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "verifyFriend — Kiểm tra và xác thực danh sách bạn bè qua /api/social/friend/verify (command 11138) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4571,7 +4571,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4584,7 +4584,7 @@
   "kind": "zca",
   "action": "delete_avatar",
   "group": "zca_profile",
-  "label": "deleteAvatar — Xóa một hoặc nhiều ảnh đại diện cũ trong kho ảnh đại diện. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteAvatar — Xóa một hoặc nhiều ảnh đại diện cũ trong kho ảnh đại diện. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4598,7 +4598,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4620,7 +4620,7 @@
   "kind": "zca",
   "action": "disable_limit_search_phone_reminder",
   "group": "zca_profile",
-  "label": "disableLimitSearchPhoneReminder — Tắt thông báo nhắc nhở giới hạn tìm kiếm số điện thoại (command 12131) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "disableLimitSearchPhoneReminder — Tắt thông báo nhắc nhở giới hạn tìm kiếm số điện thoại (command 12131) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4634,7 +4634,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4656,7 +4656,7 @@
   "kind": "zca",
   "action": "fetch_account_info",
   "group": "zca_profile",
-  "label": "fetchAccountInfo — API fetchAccountInfo thuộc phân hệ profile. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "fetchAccountInfo — API fetchAccountInfo thuộc phân hệ profile. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4667,7 +4667,7 @@
   "kind": "zca",
   "action": "get_avatar_url_profile",
   "group": "zca_profile",
-  "label": "getAvatarUrlProfile — Lấy đường dẫn ảnh đại diện của danh sách hồ sơ người dùng. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getAvatarUrlProfile — Lấy đường dẫn ảnh đại diện của danh sách hồ sơ người dùng. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4691,7 +4691,7 @@
   "kind": "zca",
   "action": "get_emoji_status_config",
   "group": "zca_profile",
-  "label": "getEmojiStatusConfig — Lấy cấu hình và danh sách bộ biểu tượng Trạng thái Emoji (Emoji Status - command 16300) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getEmojiStatusConfig — Lấy cấu hình và danh sách bộ biểu tượng Trạng thái Emoji (Emoji Status - command 16300) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4709,7 +4709,7 @@
   "kind": "zca",
   "action": "get_enterprise_profiles",
   "group": "zca_profile",
-  "label": "getEnterpriseProfiles — Lấy thông tin hồ sơ doanh nghiệp (Zalo Enterprise) của một hoặc nhiều tài khoản (command 12193) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getEnterpriseProfiles — Lấy thông tin hồ sơ Doanh nghiệp của một hoặc nhiều tài khoản (command 12193) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4723,7 +4723,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4736,7 +4736,7 @@
   "kind": "zca",
   "action": "get_full_avatar",
   "group": "zca_profile",
-  "label": "getFullAvatar — Lấy ảnh đại diện kích thước gốc (Full HD) của một người dùng theo UID. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getFullAvatar — Lấy ảnh đại diện kích thước gốc (Full HD) của một người dùng theo UID. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4754,7 +4754,7 @@
   "kind": "zca",
   "action": "get_mini_profile",
   "group": "zca_profile",
-  "label": "getMiniProfile — Lấy nhanh thông tin hồ sơ rút gọn (Avatar, Global ID, gói Biz) của danh sách người dùng (command 12134) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMiniProfile — Lấy nhanh thông tin hồ sơ rút gọn (Avatar, Global ID, gói Biz) của danh sách người dùng (command 12134) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4778,7 +4778,7 @@
   "kind": "zca",
   "action": "get_profile_extra",
   "group": "zca_profile",
-  "label": "getProfileExtra — Lấy thông tin mở rộng của hồ sơ cá nhân (command 11864) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getProfileExtra — Lấy thông tin mở rộng của hồ sơ cá nhân (command 11864) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4792,7 +4792,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4805,7 +4805,7 @@
   "kind": "zca",
   "action": "get_profile_rank",
   "group": "zca_profile",
-  "label": "getProfileRank — Lấy hạng tài khoản Zalo của một người dùng (ví dụ \"WHITE\", \"GOLD\" - command 12012) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getProfileRank — Lấy hạng tài khoản của một người dùng (ví dụ \"WHITE\", \"GOLD\" - command 12012) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4819,7 +4819,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4832,7 +4832,7 @@
   "kind": "zca",
   "action": "get_profile_verification_status",
   "group": "zca_profile",
-  "label": "getProfileVerificationStatus — Kiểm tra trạng thái xác thực định danh (eKYC) của tài khoản Zalo (command 12150) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getProfileVerificationStatus — Kiểm tra trạng thái xác thực định danh (eKYC) của tài khoản (command 12150) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -4843,7 +4843,7 @@
   "kind": "zca",
   "action": "push_profile_verification_message",
   "group": "zca_profile",
-  "label": "pushProfileVerificationMessage — Yêu cầu đẩy tin nhắn hướng dẫn xác thực tài khoản (eKYC) từ Official Account (command 12151) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "pushProfileVerificationMessage — Yêu cầu đẩy tin nhắn hướng dẫn xác thực tài khoản (eKYC) từ Official Account (command 12151) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4869,7 +4869,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4882,7 +4882,7 @@
   "kind": "zca",
   "action": "register_trial_biz_account",
   "group": "zca_profile",
-  "label": "registerTrialBizAccount — Đăng ký dùng thử gói Zalo Business V2 cho tài khoản (command 12152) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "registerTrialBizAccount — Đăng ký dùng thử gói tài khoản Doanh nghiệp V2 cho tài khoản (command 12152) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4896,7 +4896,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -4909,7 +4909,7 @@
   "kind": "zca",
   "action": "reuse_avatar",
   "group": "zca_profile",
-  "label": "reuseAvatar — Sử dụng lại một ảnh đại diện cũ từ kho lịch sử ảnh đại diện. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "reuseAvatar — Sử dụng lại một ảnh đại diện cũ từ kho lịch sử ảnh đại diện. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4927,7 +4927,7 @@
   "kind": "zca",
   "action": "update_profile_bio",
   "group": "zca_profile",
-  "label": "updateProfileBio — Cập nhật dòng tiểu sử (Status / Bio) trên trang cá nhân. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateProfileBio — Cập nhật dòng tiểu sử (Status / Bio) trên trang cá nhân. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4945,7 +4945,7 @@
   "kind": "zca",
   "action": "update_profile_mode",
   "group": "zca_profile",
-  "label": "updateProfileMode — Cập nhật chế độ hồ sơ người dùng (command 11865) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateProfileMode — Cập nhật chế độ hồ sơ người dùng (command 11865) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -4963,7 +4963,7 @@
   "kind": "zca",
   "action": "cancel_pull_mobile",
   "group": "zca_sync",
-  "label": "cancelPullMobile — Huỷ yêu cầu đồng bộ tin nhắn từ điện thoại đang chờ (cancel_pull_mobile_msg, command 12700). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "cancelPullMobile — Huỷ yêu cầu đồng bộ tin nhắn từ điện thoại đang chờ (cancel_pull_mobile_msg, command 12700). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -4984,7 +4984,7 @@
   "kind": "zca",
   "action": "delete_mobile_msg_snapshot",
   "group": "zca_sync",
-  "label": "deleteMobileMsgSnapshot — Xóa bản chụp nhanh (snapshot) dữ liệu đồng bộ tin nhắn từ thiết bị di động sau khi hoàn tất (command 12003) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteMobileMsgSnapshot — Xóa bản chụp nhanh (snapshot) dữ liệu đồng bộ tin nhắn từ thiết bị di động sau khi hoàn tất (command 12003) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -5011,7 +5011,7 @@
   "kind": "zca",
   "action": "download_transfer_sync",
   "group": "zca_sync",
-  "label": "downloadTransferSync — Tải khối dữ liệu snapshot đồng bộ tin nhắn từ máy chủ transfersync.zaloapp.com (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "downloadTransferSync — Tải khối dữ liệu snapshot đồng bộ tin nhắn từ máy chủ transfersync.zaloapp.com (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5022,7 +5022,7 @@
   "kind": "zca",
   "action": "get_backup_msg_info",
   "group": "zca_sync",
-  "label": "getBackupMsgInfo — Lấy thông tin bản sao lưu tin nhắn hiện có trên máy chủ (command 12096) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getBackupMsgInfo — Lấy thông tin bản sao lưu tin nhắn hiện có trên máy chủ (command 12096) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5040,7 +5040,7 @@
   "kind": "zca",
   "action": "get_cross_db_info",
   "group": "zca_sync",
-  "label": "getCrossDbInfo — Lấy thông tin cơ sở dữ liệu chéo (Cross-DB) phục vụ đồng bộ dữ liệu sang máy tính (command 12412) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getCrossDbInfo — Lấy thông tin cơ sở dữ liệu chéo (Cross-DB) phục vụ đồng bộ dữ liệu sang máy tính (command 12412) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5070,7 +5070,7 @@
   "kind": "zca",
   "action": "get_sync_data",
   "group": "zca_sync",
-  "label": "getSyncData — Tải xuống file sao lưu tin nhắn từ sự kiện syncmsg_info (.db.crypt, định dạng ZDB4.0) và lưu ra ổ đĩa hoặc trả về ReadableStream. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getSyncData — Tải xuống file sao lưu tin nhắn từ sự kiện syncmsg_info (.db.crypt, định dạng ZDB4.0) và lưu ra ổ đĩa hoặc trả về ReadableStream. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5081,7 +5081,7 @@
   "kind": "zca",
   "action": "pull_mobile",
   "group": "zca_sync",
-  "label": "pullMobile — Yêu cầu thiết bị di động Zalo đóng gói và tải lên bản sao lưu tin nhắn (pull_mobile_msg, command 12000). Sự kiện tiến trình (user_confirm, syncmsg_info, transfer_error) sẽ được đẩy về qua (chưa tự động: khong dung dich vu Zalo ",
+  "label": "pullMobile — Yêu cầu thiết bị di động đóng gói và tải lên bản sao lưu tin nhắn (pull_mobile_msg, command 12000). Sự kiện tiến trình (user_confirm, syncmsg_info, transfer_error) sẽ được đẩy về qua (chưa tự động: khong dung dich vu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5092,7 +5092,7 @@
   "kind": "zca",
   "action": "request_sync_from_phone",
   "group": "zca_sync",
-  "label": "requestSyncFromPhone — Phát tín hiệu yêu cầu đồng bộ tin nhắn từ ứng dụng Zalo trên điện thoại (pull_mobile_msg, command 12000). Tự động sinh cặp khoá RSA 2048-bit (nếu chưa truyền vào) và gọi api.pul (chưa tự động: khong dung dich vu Zalo ",
+  "label": "requestSyncFromPhone — Phát tín hiệu yêu cầu đồng bộ tin nhắn từ app điện thoại (pull_mobile_msg, command 12000). Tự động sinh cặp khoá RSA 2048-bit (nếu chưa truyền vào) và gọi api.pul (chưa tự động: khong dung dich vu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5103,7 +5103,7 @@
   "kind": "zca",
   "action": "submit_sync_media_actions",
   "group": "zca_sync",
-  "label": "submitSyncMediaActions — Gửi danh sách hành động đồng bộ hóa tệp đa phương tiện lên máy chủ (command 16213) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "submitSyncMediaActions — Gửi danh sách hành động đồng bộ hóa tệp đa phương tiện lên máy chủ (command 16213) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5121,7 +5121,7 @@
   "kind": "zca",
   "action": "upload_backup_chunk",
   "group": "zca_sync",
-  "label": "uploadBackupChunk — Tải lên gói dữ liệu phân mảnh (chunk) sao lưu tin nhắn từ máy tính sang điện thoại (command 13538) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "uploadBackupChunk — Tải lên gói dữ liệu phân mảnh (chunk) sao lưu tin nhắn từ máy tính sang điện thoại (command 13538) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5161,7 +5161,7 @@
   "kind": "zca",
   "action": "get_cloud_info",
   "group": "zca_zcloud",
-  "label": "getCloudInfo — Lấy thông tin gói thuê bao Zalo Cloud (command 12754) (chưa tự động: goi 0 request (nhieu buoc hoac khong goi))",
+  "label": "getCloudInfo — Lấy thông tin gói thuê bao Cloud (command 12754) (chưa tự động: goi 0 request (nhieu buoc hoac khong goi))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5194,7 +5194,7 @@
   "kind": "zca",
   "action": "get_cloud_viewer_key",
   "group": "zca_zcloud",
-  "label": "getCloudViewerKey — Lấy cặp khóa phiên (viewer_key và khóa giải mã AES-256 enk) cho hệ thống ZCloud / MyCloud (command 12741). Tự động cache trong bộ nhớ ctx.zcloudViewerKeyCache (TTL 15 phút) để tối  (chưa tự động: khong dung dich vu Zalo ",
+  "label": "getCloudViewerKey — Lấy cặp khóa phiên (viewer_key và khóa giải mã AES-256 enk) cho hệ thống ZCloud / MyCloud (command 12741). Tự động cache trong bộ nhớ ctx.zcloudViewerKeyCache (TTL 15 phút) để tối  (chưa tự động: khong dung dich vu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5227,7 +5227,7 @@
   "kind": "zca",
   "action": "get_family_viewer_key",
   "group": "zca_zcloud",
-  "label": "getFamilyViewerKey — Lấy cặp khóa phiên (viewer_key và khóa giải mã AES-256 enk) cho gói gia đình ZFamily (command 12759). Tự động cache trong bộ nhớ ctx.zfamilyViewerKeyCache (TTL 15 phút) để tối ưu  (chưa tự động: khong dung dich vu Zalo ",
+  "label": "getFamilyViewerKey — Lấy cặp khóa phiên (viewer_key và khóa giải mã AES-256 enk) cho gói gia đình ZFamily (command 12759). Tự động cache trong bộ nhớ ctx.zfamilyViewerKeyCache (TTL 15 phút) để tối ưu  (chưa tự động: khong dung dich vu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5325,7 +5325,7 @@
   "kind": "zca",
   "action": "add_user_group_call",
   "group": "zca_call",
-  "label": "addUserGroupCall — Mời thêm thành viên mới vào cuộc gọi nhóm đang diễn ra (cmd 12435 - /api/voicecall/group/adduser). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "addUserGroupCall — Mời thêm thành viên mới vào cuộc gọi nhóm đang diễn ra (cmd 12435 - /api/voicecall/group/adduser). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5336,7 +5336,7 @@
   "kind": "zca",
   "action": "answer_ack_voice_call",
   "group": "zca_call",
-  "label": "answerAckVoiceCall — Gửi xác nhận hoàn tất bắt tay nhận cuộc gọi 1-1 (cmd 11304 - /api/voicecall/answerack, signal 408). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "answerAckVoiceCall — Gửi xác nhận hoàn tất bắt tay nhận cuộc gọi 1-1 (cmd 11304 - /api/voicecall/answerack, signal 408). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5347,7 +5347,7 @@
   "kind": "zca",
   "action": "answer_group_call",
   "group": "zca_call",
-  "label": "answerGroupCall — Chấp nhận tham gia cuộc gọi nhóm khi nhận được lời mời (cmd 12436 - /api/voicecall/group/answer). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "answerGroupCall — Chấp nhận tham gia cuộc gọi nhóm khi nhận được lời mời (cmd 12436 - /api/voicecall/group/answer). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5358,7 +5358,7 @@
   "kind": "zca",
   "action": "answer_voice_call",
   "group": "zca_call",
-  "label": "answerVoiceCall — Chấp nhận (Bắt máy) cuộc gọi Thoại/Video 1-1 đến (cmd 11303 - /api/voicecall/answer, signal 402). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "answerVoiceCall — Chấp nhận (Bắt máy) cuộc gọi Thoại/Video 1-1 đến (cmd 11303 - /api/voicecall/answer, signal 402). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5369,7 +5369,7 @@
   "kind": "zca",
   "action": "broadcast_group_call_state",
   "group": "zca_call",
-  "label": "broadcastGroupCallState — Phát quảng bá trạng thái thiết bị (Mic, Camera, Screen Share) tới các thành viên trong cuộc gọi nhóm (cmd 12098 - /api/voicecall/group/broadcast). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo",
+  "label": "broadcastGroupCallState — Phát quảng bá trạng thái thiết bị (Mic, Camera, Screen Share) tới các thành viên trong cuộc gọi nhóm (cmd 12098 - /api/voicecall/group/broadcast). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5380,7 +5380,7 @@
   "kind": "zca",
   "action": "cancel_group_call",
   "group": "zca_call",
-  "label": "cancelGroupCall — Hủy lời mời cuộc gọi nhóm (cmd 12437 - /api/voicecall/group/cancel). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "cancelGroupCall — Hủy lời mời cuộc gọi nhóm (cmd 12437 - /api/voicecall/group/cancel). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -5401,7 +5401,7 @@
   "kind": "zca",
   "action": "cancel_voice_call",
   "group": "zca_call",
-  "label": "cancelVoiceCall — Hủy cuộc gọi 1-1 đang đổ chuông trước khi người nhận bắt máy (cmd 11305 - /api/voicecall/cancel, signal 405). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "cancelVoiceCall — Hủy cuộc gọi 1-1 đang đổ chuông trước khi người nhận bắt máy (cmd 11305 - /api/voicecall/cancel, signal 405). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -5422,7 +5422,7 @@
   "kind": "zca",
   "action": "create_controller",
   "group": "zca_call",
-  "label": "createController — Khởi tạo bộ điều phối cuộc gọi ZaloCallController quản lý vòng đời gọi đi, nhận cuộc gọi đến và kênh IPC cục bộ. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "createController — Khởi tạo bộ điều phối cuộc gọi CallController quản lý vòng đời gọi đi, nhận cuộc gọi đến và kênh IPC cục bộ. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5433,7 +5433,7 @@
   "kind": "zca",
   "action": "create_rtc_session",
   "group": "zca_call",
-  "label": "createRtcSession — Khởi tạo phiên gọi thoại / video 2 chiều thuần TypeScript (ZaloRtcSession — UDP ZRTPPacket + SRTP + H.264 Annex-B + Mobile Direct UDP Handoff). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet)",
+  "label": "createRtcSession — Khởi tạo phiên gọi thoại / video 2 chiều thuần TypeScript (RtcSession — UDP ZRTPPacket + SRTP + H.264 Annex-B + Mobile Direct UDP Handoff). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet)",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5444,7 +5444,7 @@
   "kind": "zca",
   "action": "end_group_call",
   "group": "zca_call",
-  "label": "endGroupCall — Rời khỏi cuộc gọi nhóm hoặc từ chối lời mời gọi nhóm (cmd 12438 - /api/voicecall/group/endcall). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "endGroupCall — Rời khỏi cuộc gọi nhóm hoặc từ chối lời mời gọi nhóm (cmd 12438 - /api/voicecall/group/endcall). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5455,7 +5455,7 @@
   "kind": "zca",
   "action": "end_voice_call",
   "group": "zca_call",
-  "label": "endVoiceCall — Kết thúc cuộc gọi 1-1 đang diễn ra hoặc từ chối cuộc gọi đến (cmd 11306 - /api/voicecall/endcall, signal 404). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "endVoiceCall — Kết thúc cuộc gọi 1-1 đang diễn ra hoặc từ chối cuộc gọi đến (cmd 11306 - /api/voicecall/endcall, signal 404). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5466,7 +5466,7 @@
   "kind": "zca",
   "action": "finish_group_call",
   "group": "zca_call",
-  "label": "finishGroupCall — Kết thúc hoàn toàn phòng gọi nhóm cho tất cả thành viên (cmd 12446 - /api/voicecall/group/finish). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "finishGroupCall — Kết thúc hoàn toàn phòng gọi nhóm cho tất cả thành viên (cmd 12446 - /api/voicecall/group/finish). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5477,7 +5477,7 @@
   "kind": "zca",
   "action": "get_group_call_state",
   "group": "zca_call",
-  "label": "getGroupCallState — Truy vấn trạng thái hiện tại và danh sách thành viên trong phòng gọi nhóm (cmd 12445 - /api/voicecall/group/state). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "getGroupCallState — Truy vấn trạng thái hiện tại và danh sách thành viên trong phòng gọi nhóm (cmd 12445 - /api/voicecall/group/state). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5488,7 +5488,7 @@
   "kind": "zca",
   "action": "hold_voice_call",
   "group": "zca_call",
-  "label": "holdVoiceCall — Tạm giữ (Hold) cuộc gọi 1-1 đang diễn ra hoặc phản hồi yêu cầu tạm giữ (cmd 11307 holdreq / cmd 11308 holdresp, signal 411/412). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "holdVoiceCall — Tạm giữ (Hold) cuộc gọi 1-1 đang diễn ra hoặc phản hồi yêu cầu tạm giữ (cmd 11307 holdreq / cmd 11308 holdresp, signal 411/412). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5499,7 +5499,7 @@
   "kind": "zca",
   "action": "join_group_call",
   "group": "zca_call",
-  "label": "joinGroupCall — Chủ động tham gia vào một cuộc gọi nhóm đang diễn ra từ banner nhóm (cmd 12043 - /api/voicecall/group/join). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "joinGroupCall — Chủ động tham gia vào một cuộc gọi nhóm đang diễn ra từ banner nhóm (cmd 12043 - /api/voicecall/group/join). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5510,7 +5510,7 @@
   "kind": "zca",
   "action": "log_end_voice_call",
   "group": "zca_call",
-  "label": "logEndVoiceCall — Gửi thống kê chất lượng cuộc gọi (QoS/Billing stats) sau khi kết thúc cuộc gọi 1-1 (cmd 11311 - /api/voicecall/logendcall, signal 406). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "logEndVoiceCall — Gửi thống kê chất lượng cuộc gọi (QoS/Billing stats) sau khi kết thúc cuộc gọi 1-1 (cmd 11311 - /api/voicecall/logendcall, signal 406). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5521,7 +5521,7 @@
   "kind": "zca",
   "action": "notify_group_call",
   "group": "zca_call",
-  "label": "notifyGroupCall — Gửi thông báo sự kiện cuộc gọi nhóm vào luồng chat nhóm (cmd 12447 - /api/voicecall/group/notify). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "notifyGroupCall — Gửi thông báo sự kiện cuộc gọi nhóm vào luồng chat nhóm (cmd 12447 - /api/voicecall/group/notify). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5532,7 +5532,7 @@
   "kind": "zca",
   "action": "ping_group_call",
   "group": "zca_call",
-  "label": "pingGroupCall — Gửi nhịp tim (Heartbeat Ping) duy trì kết nối của thành viên trong phòng gọi nhóm (cmd 12097 - /api/voicecall/group/ping). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "pingGroupCall — Gửi nhịp tim (Heartbeat Ping) duy trì kết nối của thành viên trong phòng gọi nhóm (cmd 12097 - /api/voicecall/group/ping). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5543,7 +5543,7 @@
   "kind": "zca",
   "action": "request_audio_to_video_call",
   "group": "zca_call",
-  "label": "requestAudioToVideoCall — Yêu cầu nâng cấp từ cuộc gọi Thoại sang cuộc gọi Video hoặc phản hồi yêu cầu (cmd 12056 - /api/voicecall/requestaudio2video). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "requestAudioToVideoCall — Yêu cầu nâng cấp từ cuộc gọi Thoại sang cuộc gọi Video hoặc phản hồi yêu cầu (cmd 12056 - /api/voicecall/requestaudio2video). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5554,7 +5554,7 @@
   "kind": "zca",
   "action": "request_group_call",
   "group": "zca_call",
-  "label": "requestGroupCall — Bước 1 gọi nhóm (cmd 12433 - /api/voicecall/group/requestcall): Xin cấp phát phòng gọi nhóm (Group Call Room & RTP/ZRTC servers). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "requestGroupCall — Bước 1 gọi nhóm (cmd 12433 - /api/voicecall/group/requestcall): Xin cấp phát phòng gọi nhóm (Group Call Room & RTP/ZRTC servers). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5565,7 +5565,7 @@
   "kind": "zca",
   "action": "request_share_screen_call",
   "group": "zca_call",
-  "label": "requestShareScreenCall — Yêu cầu bắt đầu hoặc kết thúc chia sẻ màn hình (Screen Share) trong cuộc gọi 1-1 (cmd 12064 - /api/voicecall/requestsharescreen). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "requestShareScreenCall — Yêu cầu bắt đầu hoặc kết thúc chia sẻ màn hình (Screen Share) trong cuộc gọi 1-1 (cmd 12064 - /api/voicecall/requestsharescreen). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5576,7 +5576,7 @@
   "kind": "zca",
   "action": "request_voice_call",
   "group": "zca_call",
-  "label": "requestVoiceCall — Bước 1 gọi 1-1 (cmd 11300 - /api/voicecall/requestcall, signal 401): Xin cấp phát phòng gọi 1-1 (callId, sessId, rtpServer, rtcpServer, zrtpKey, codec). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/",
+  "label": "requestVoiceCall — Bước 1 gọi 1-1 (cmd 11300 - /api/voicecall/requestcall, signal 401): Xin cấp phát phòng gọi 1-1 (callId, sessId, rtpServer, rtcpServer, zrtpKey, codec). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5587,7 +5587,7 @@
   "kind": "zca",
   "action": "ring_ring_group_call",
   "group": "zca_call",
-  "label": "ringRingGroupCall — Báo hiệu thiết bị đang đổ chuông cho lời mời gọi nhóm (cmd 12439 - /api/voicecall/group/ringring). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "ringRingGroupCall — Báo hiệu thiết bị đang đổ chuông cho lời mời gọi nhóm (cmd 12439 - /api/voicecall/group/ringring). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5598,7 +5598,7 @@
   "kind": "zca",
   "action": "ring_ring_voice_call",
   "group": "zca_call",
-  "label": "ringRingVoiceCall — Báo hiệu thiết bị đang đổ chuông cho cuộc gọi 1-1 đến (cmd 11302 - /api/voicecall/ringring, signal 407). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "ringRingVoiceCall — Báo hiệu thiết bị đang đổ chuông cho cuộc gọi 1-1 đến (cmd 11302 - /api/voicecall/ringring, signal 407). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5609,7 +5609,7 @@
   "kind": "zca",
   "action": "send_request_group_call",
   "group": "zca_call",
-  "label": "sendRequestGroupCall — Bước 2 gọi nhóm (cmd 12434 - /api/voicecall/group/request): Phát tín hiệu mời gọi nhóm tới danh sách thành viên. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "sendRequestGroupCall — Bước 2 gọi nhóm (cmd 12434 - /api/voicecall/group/request): Phát tín hiệu mời gọi nhóm tới danh sách thành viên. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5620,7 +5620,7 @@
   "kind": "zca",
   "action": "send_request_voice_call",
   "group": "zca_call",
-  "label": "sendRequestVoiceCall — Bước 2 gọi 1-1 (cmd 11301 - /api/voicecall/request, signal 416): Gửi gói mời gọi (Invite) kèm extendData ZRTC để kích hoạt đổ chuông trên thiết bị người nhận. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ",
+  "label": "sendRequestVoiceCall — Bước 2 gọi 1-1 (cmd 11301 - /api/voicecall/request, signal 416): Gửi gói mời gọi (Invite) kèm extendData ZRTC để kích hoạt đổ chuông trên thiết bị người nhận. (chưa tự động: khong dung dich vu qua serviceMap (xu ",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5631,7 +5631,7 @@
   "kind": "zca",
   "action": "send_voice_call",
   "group": "zca_call",
-  "label": "sendVoiceCall — Khởi tạo cuộc gọi Thoại hoặc Video 1-1 trọn gói (tự động thực hiện 2 bước 11300 + 11301 làm đổ chuông máy người nhận). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "sendVoiceCall — Khởi tạo cuộc gọi Thoại hoặc Video 1-1 trọn gói (tự động thực hiện 2 bước 11300 + 11301 làm đổ chuông máy người nhận). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5642,7 +5642,7 @@
   "kind": "zca",
   "action": "share_screen_group_call",
   "group": "zca_call",
-  "label": "shareScreenGroupCall — Bắt đầu hoặc dừng chia sẻ màn hình trong cuộc gọi nhóm (cmd 12044 - /api/voicecall/group/sharescreen). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "shareScreenGroupCall — Bắt đầu hoặc dừng chia sẻ màn hình trong cuộc gọi nhóm (cmd 12044 - /api/voicecall/group/sharescreen). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5653,7 +5653,7 @@
   "kind": "zca",
   "action": "unhold_voice_call",
   "group": "zca_call",
-  "label": "unholdVoiceCall — Khôi phục (Unhold) cuộc gọi 1-1 đang tạm giữ hoặc phản hồi yêu cầu khôi phục (cmd 11309 unholdreq / cmd 11310 unholdresp, signal 413/414). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "unholdVoiceCall — Khôi phục (Unhold) cuộc gọi 1-1 đang tạm giữ hoặc phản hồi yêu cầu khôi phục (cmd 11309 unholdreq / cmd 11310 unholdresp, signal 413/414). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5664,7 +5664,7 @@
   "kind": "zca",
   "action": "update_call_media_state",
   "group": "zca_call",
-  "label": "updateCallMediaState — Đồng bộ trạng thái bật/tắt Mic và Camera trong cuộc gọi 1-1 (cmd 12006 - /api/voicecall/conf). (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "updateCallMediaState — Đồng bộ trạng thái bật/tắt Mic và Camera trong cuộc gọi 1-1 (cmd 12006 - /api/voicecall/conf). (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5675,7 +5675,7 @@
   "kind": "zca",
   "action": "get_conversation_media",
   "group": "zca_media",
-  "label": "getConversationMedia — Lấy danh sách Kho Lưu Trữ (Ảnh/Video \"media\", File \"file\", hoặc Link \"link\") trong hội thoại nhóm (command 11841) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getConversationMedia — Lấy danh sách Kho Lưu Trữ (Ảnh/Video \"media\", File \"file\", hoặc Link \"link\") trong hội thoại nhóm (command 11841) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5723,7 +5723,7 @@
   "kind": "zca",
   "action": "get_media_store_preview",
   "group": "zca_media",
-  "label": "getMediaStorePreview — Lấy danh sách xem trước nhanh Kho Lưu Trữ (Ảnh/Video, File, Link) của nhóm (command 11843) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMediaStorePreview — Lấy danh sách xem trước nhanh Kho Lưu Trữ (Ảnh/Video, File, Link) của nhóm (command 11843) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5743,7 +5743,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -5756,7 +5756,7 @@
   "kind": "zca",
   "action": "get_personal_media",
   "group": "zca_media",
-  "label": "getPersonalMedia — Lấy danh sách Kho Lưu Trữ Ảnh/Video (\"media\"), File (\"file\"), hoặc Link (\"link\") trong Cloud của tôi (Send2Me) (command 12220) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getPersonalMedia — Lấy danh sách Kho Lưu Trữ Ảnh/Video (\"media\"), File (\"file\"), hoặc Link (\"link\") trong Cloud của tôi (Send2Me) (command 12220) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5792,7 +5792,7 @@
   "kind": "zca",
   "action": "get_personal_media_preview",
   "group": "zca_media",
-  "label": "getPersonalMediaPreview — Lấy danh sách xem trước nhanh Kho Lưu Trữ trong Cloud của tôi (Send2Me) (command 12221) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getPersonalMediaPreview — Lấy danh sách xem trước nhanh Kho Lưu Trữ trong Cloud của tôi (Send2Me) (command 12221) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5810,7 +5810,7 @@
   "kind": "zca",
   "action": "remove_conversation_media",
   "group": "zca_media",
-  "label": "removeConversationMedia — Xóa mục Ảnh/Video, File hoặc Link khỏi Kho Lưu Trữ của nhóm (command 11842) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removeConversationMedia — Xóa mục Ảnh/Video, File hoặc Link khỏi Kho Lưu Trữ của nhóm (command 11842) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -5836,7 +5836,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -5858,7 +5858,7 @@
   "kind": "zca",
   "action": "remove_personal_media",
   "group": "zca_media",
-  "label": "removePersonalMedia — Xóa mục lưu trữ trong Kho Lưu Trữ Cloud của tôi (Send2Me) (command 12222) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "removePersonalMedia — Xóa mục lưu trữ trong Kho Lưu Trữ Cloud của tôi (Send2Me) (command 12222) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -5891,7 +5891,7 @@
   "kind": "zca",
   "action": "upload_attachment",
   "group": "zca_media",
-  "label": "uploadAttachment — Tải tệp đính kèm (Ảnh, Video, File) lên máy chủ Zalo để lấy thông tin fileUrl / fileId trước khi gửi. (chưa tự động: khong dung dich vu Zalo qua serviceMap (xu ly cuc bo/dac biet))",
+  "label": "uploadAttachment — Tải tệp đính kèm (Ảnh, Video, File) lên máy chủ để lấy thông tin fileUrl / fileId trước khi gửi. (chưa tự động: khong dung dich vu qua serviceMap (xu ly cuc bo/dac biet))",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5902,7 +5902,7 @@
   "kind": "zca",
   "action": "get_a_i_sticker_list",
   "group": "zca_sticker",
-  "label": "getAIStickerList — Lấy danh sách Sticker AI của người dùng (command 12190) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getAIStickerList — Lấy danh sách Sticker AI của người dùng (command 12190) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -5913,7 +5913,7 @@
   "kind": "zca",
   "action": "get_default_guggy_gifs",
   "group": "zca_sticker",
-  "label": "getDefaultGuggyGifs — Lấy danh sách ảnh động Guggy GIF mặc định (command 11749) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getDefaultGuggyGifs — Lấy danh sách ảnh động Guggy GIF mặc định (command 11749) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5931,7 +5931,7 @@
   "kind": "zca",
   "action": "get_gif_categories",
   "group": "zca_sticker",
-  "label": "getGifCategories — Lấy danh sách danh mục ảnh động Giphy GIF (command 11294) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGifCategories — Lấy danh sách danh mục ảnh động Giphy GIF (command 11294) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5955,7 +5955,7 @@
   "kind": "zca",
   "action": "get_gif_dictionaries",
   "group": "zca_sticker",
-  "label": "getGifDictionaries — Lấy danh sách từ điển ảnh động Giphy GIF (command 11298) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGifDictionaries — Lấy danh sách từ điển ảnh động Giphy GIF (command 11298) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -5979,7 +5979,7 @@
   "kind": "zca",
   "action": "get_gifs_by_category",
   "group": "zca_sticker",
-  "label": "getGifsByCategory — Lấy danh sách ảnh động Giphy GIF theo ID danh mục (command 11295) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGifsByCategory — Lấy danh sách ảnh động Giphy GIF theo ID danh mục (command 11295) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6009,7 +6009,7 @@
   "kind": "zca",
   "action": "get_gifs_by_dictionary",
   "group": "zca_sticker",
-  "label": "getGifsByDictionary — Lấy danh sách ảnh động Giphy GIF theo ID từ điển (command 11299) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getGifsByDictionary — Lấy danh sách ảnh động Giphy GIF theo ID từ điển (command 11299) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6039,7 +6039,7 @@
   "kind": "zca",
   "action": "get_message_effect_by_id",
   "group": "zca_sticker",
-  "label": "getMessageEffectById — Lấy chi tiết một hiệu ứng tin nhắn theo ID và kích thước (command 11743) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMessageEffectById — Lấy chi tiết một hiệu ứng tin nhắn theo ID và kích thước (command 11743) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6063,7 +6063,7 @@
   "kind": "zca",
   "action": "get_message_effects",
   "group": "zca_sticker",
-  "label": "getMessageEffects — Lấy thông tin hiệu ứng tin nhắn theo danh sách ID (command 11742) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getMessageEffects — Lấy thông tin hiệu ứng tin nhắn theo danh sách ID (command 11742) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6077,7 +6077,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6090,7 +6090,7 @@
   "kind": "zca",
   "action": "get_personalized_sticker_list",
   "group": "zca_sticker",
-  "label": "getPersonalizedStickerList — Lấy danh sách Sticker cá nhân hóa của tài khoản (command 11745) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getPersonalizedStickerList — Lấy danh sách Sticker cá nhân hóa của tài khoản (command 11745) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -6101,7 +6101,7 @@
   "kind": "zca",
   "action": "get_recommended_stickers",
   "group": "zca_sticker",
-  "label": "getRecommendedStickers — Lấy danh sách các bộ Sticker được Zalo đề xuất (command 11748) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getRecommendedStickers — Lấy danh sách các bộ Sticker được hệ thống đề xuất (command 11748) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -6123,7 +6123,7 @@
   "kind": "zca",
   "action": "get_sticker_category_detail",
   "group": "zca_sticker",
-  "label": "getStickerCategoryDetail — Lấy danh sách toàn bộ nhãn dán nằm trong một bộ nhãn dán (Category/Pack ID). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getStickerCategoryDetail — Lấy danh sách toàn bộ nhãn dán nằm trong một bộ nhãn dán (Category/Pack ID). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6141,7 +6141,7 @@
   "kind": "zca",
   "action": "get_sticker_hello",
   "group": "zca_sticker",
-  "label": "getStickerHello — Lấy danh sách Sticker chào hỏi gợi ý khi bắt đầu trò chuyện mới (command 11751) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getStickerHello — Lấy danh sách Sticker chào hỏi gợi ý khi bắt đầu trò chuyện mới (command 11751) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -6152,7 +6152,7 @@
   "kind": "zca",
   "action": "get_sticker_suggest_keywords",
   "group": "zca_sticker",
-  "label": "getStickerSuggestKeywords — Lấy bộ từ khóa gợi ý Sticker tự động khi gõ tin nhắn (command 11740) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getStickerSuggestKeywords — Lấy bộ từ khóa gợi ý Sticker tự động khi gõ tin nhắn (command 11740) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -6163,7 +6163,7 @@
   "kind": "zca",
   "action": "get_sticker_suggestion",
   "group": "zca_sticker",
-  "label": "getStickerSuggestion — Gợi ý Sticker/GIF theo từ khóa đang nhập (command 11741) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getStickerSuggestion — Gợi ý Sticker/GIF theo từ khóa đang nhập (command 11741) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6177,7 +6177,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6190,7 +6190,7 @@
   "kind": "zca",
   "action": "get_tenor_sticker_mapping",
   "group": "zca_sticker",
-  "label": "getTenorStickerMapping — Lấy bảng ánh xạ Tenor sang Sticker Zalo (command 12015) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getTenorStickerMapping — Lấy bảng ánh xạ Tenor sang Sticker (command 12015) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -6201,7 +6201,7 @@
   "kind": "zca",
   "action": "get_trending_gifs",
   "group": "zca_sticker",
-  "label": "getTrendingGifs — Lấy danh sách ảnh động Giphy GIF thịnh hành (command 11296) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getTrendingGifs — Lấy danh sách ảnh động Giphy GIF thịnh hành (command 11296) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6225,7 +6225,7 @@
   "kind": "zca",
   "action": "search_gifs",
   "group": "zca_sticker",
-  "label": "searchGifs — Tìm kiếm ảnh động Giphy GIF theo từ khóa (command 11297) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "searchGifs — Tìm kiếm ảnh động Giphy GIF theo từ khóa (command 11297) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6255,7 +6255,7 @@
   "kind": "zca",
   "action": "search_guggy_gifs",
   "group": "zca_sticker",
-  "label": "searchGuggyGifs — Tìm kiếm ảnh động Guggy GIF theo từ khóa (command 11750) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "searchGuggyGifs — Tìm kiếm ảnh động Guggy GIF theo từ khóa (command 11750) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6279,7 +6279,7 @@
   "kind": "zca",
   "action": "search_sticker",
   "group": "zca_sticker",
-  "label": "searchSticker — Tìm kiếm nhãn dán nâng cao theo từ khóa. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "searchSticker — Tìm kiếm nhãn dán nâng cao theo từ khóa. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6303,7 +6303,7 @@
   "kind": "zca",
   "action": "update_personalized_sticker_list",
   "group": "zca_sticker",
-  "label": "updatePersonalizedStickerList — Cập nhật danh sách các bộ Sticker cá nhân hóa của người dùng (command 11746) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updatePersonalizedStickerList — Cập nhật danh sách các bộ Sticker cá nhân hóa của người dùng (command 11746) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6327,7 +6327,7 @@
   "kind": "zca",
   "action": "ack_ding_todo",
   "group": "zca_board",
-  "label": "ackDingTodo — Xác nhận đã nhận nhắc nhở (Ding ACK) trong Zalo To-Do (command 12427) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "ackDingTodo — Xác nhận đã nhận nhắc nhở (Ding ACK) trong To-Do (command 12427) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6341,7 +6341,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6354,7 +6354,7 @@
   "kind": "zca",
   "action": "add_poll_options",
   "group": "zca_board",
-  "label": "addPollOptions — Thêm phương án lựa chọn mới vào một cuộc Bình chọn (Poll) đang mở trong nhóm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "addPollOptions — Thêm phương án lựa chọn mới vào một cuộc Bình chọn (Poll) đang mở trong nhóm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6384,7 +6384,7 @@
   "kind": "zca",
   "action": "create_note",
   "group": "zca_board",
-  "label": "createNote — Tạo một Ghi chú (Note) mới trên Bảng tin nhóm và tùy chọn ghim lên đầu. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createNote — Tạo một Ghi chú (Note) mới trên Bảng tin nhóm và tùy chọn ghim lên đầu. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6404,7 +6404,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6417,7 +6417,7 @@
   "kind": "zca",
   "action": "create_todo",
   "group": "zca_board",
-  "label": "createTodo — Tạo công việc mới trong Zalo To-Do (command 12413) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createTodo — Tạo công việc mới trong To-Do (command 12413) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6485,7 +6485,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6498,7 +6498,7 @@
   "kind": "zca",
   "action": "delete_todo",
   "group": "zca_board",
-  "label": "deleteTodo — Xóa công việc trong Zalo To-Do (command 12415) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteTodo — Xóa công việc trong To-Do (command 12415) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -6525,7 +6525,7 @@
   "kind": "zca",
   "action": "ding_todo",
   "group": "zca_board",
-  "label": "dingTodo — Gửi nhắc nhở (Ding) cho các công việc trong Zalo To-Do (command 12426) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "dingTodo — Gửi nhắc nhở (Ding) cho các công việc trong To-Do (command 12426) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6539,7 +6539,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6552,7 +6552,7 @@
   "kind": "zca",
   "action": "edit_note",
   "group": "zca_board",
-  "label": "editNote — Chỉnh sửa nội dung ghi chú đã tạo trên Bảng tin nhóm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "editNote — Chỉnh sửa nội dung ghi chú đã tạo trên Bảng tin nhóm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6572,7 +6572,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6585,7 +6585,7 @@
   "kind": "zca",
   "action": "get_list_pin_topics",
   "group": "zca_board",
-  "label": "getListPinTopics — Lấy danh sách chủ đề / tin nhắn đã ghim trong bảng tin nhóm (command 12001) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getListPinTopics — Lấy danh sách chủ đề / tin nhắn đã ghim trong bảng tin nhóm (command 12001) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6609,7 +6609,7 @@
   "kind": "zca",
   "action": "get_todo_detail",
   "group": "zca_board",
-  "label": "getTodoDetail — Lấy chi tiết công việc trong Zalo To-Do (command 12417) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getTodoDetail — Lấy chi tiết công việc trong To-Do (command 12417) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6627,7 +6627,7 @@
   "kind": "zca",
   "action": "get_todo_list",
   "group": "zca_board",
-  "label": "getTodoList — Lấy danh sách công việc trong Zalo To-Do (command 12416) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getTodoList — Lấy danh sách công việc trong To-Do (command 12416) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6665,7 +6665,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6678,7 +6678,7 @@
   "kind": "zca",
   "action": "multi_unpin_board_topics",
   "group": "zca_board",
-  "label": "multiUnpinBoardTopics — Bỏ ghim đồng thời nhiều chủ đề khỏi bảng tin nhóm (command 12010) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "multiUnpinBoardTopics — Bỏ ghim đồng thời nhiều chủ đề khỏi bảng tin nhóm (command 12010) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6704,7 +6704,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6717,7 +6717,7 @@
   "kind": "zca",
   "action": "pin_board_topic",
   "group": "zca_board",
-  "label": "pinBoardTopic — Ghim một chủ đề / bài đăng lên bảng tin nhóm (command 12004) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "pinBoardTopic — Ghim một chủ đề / bài đăng lên bảng tin nhóm (command 12004) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6743,7 +6743,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6756,7 +6756,7 @@
   "kind": "zca",
   "action": "pin_friend_message",
   "group": "zca_board",
-  "label": "pinFriendMessage — Ghim tin nhắn / chủ đề trong hội thoại cá nhân 1-1 (command 12067) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "pinFriendMessage — Ghim tin nhắn / chủ đề trong hội thoại cá nhân 1-1 (command 12067) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6782,7 +6782,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6795,7 +6795,7 @@
   "kind": "zca",
   "action": "reorder_friend_board",
   "group": "zca_board",
-  "label": "reorderFriendBoard — Sắp xếp lại thứ tự các tin nhắn đã ghim trong hội thoại 1-1 (command 12068) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "reorderFriendBoard — Sắp xếp lại thứ tự các tin nhắn đã ghim trong hội thoại 1-1 (command 12068) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6821,7 +6821,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6834,7 +6834,7 @@
   "kind": "zca",
   "action": "reorder_pin_topics",
   "group": "zca_board",
-  "label": "reorderPinTopics — Sắp xếp lại thứ tự các chủ đề đã ghim trên bảng tin nhóm (command 12002) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "reorderPinTopics — Sắp xếp lại thứ tự các chủ đề đã ghim trên bảng tin nhóm (command 12002) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6860,7 +6860,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6873,7 +6873,7 @@
   "kind": "zca",
   "action": "share_poll",
   "group": "zca_board",
-  "label": "sharePoll — Chia sẻ lại cuộc Bình chọn vào luồng tin nhắn nhóm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "sharePoll — Chia sẻ lại cuộc Bình chọn vào luồng tin nhắn nhóm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6891,7 +6891,7 @@
   "kind": "zca",
   "action": "unpin_board_topic",
   "group": "zca_board",
-  "label": "unpinBoardTopic — Bỏ ghim một chủ đề khỏi bảng tin nhóm (command 12005) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "unpinBoardTopic — Bỏ ghim một chủ đề khỏi bảng tin nhóm (command 12005) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6917,7 +6917,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6930,7 +6930,7 @@
   "kind": "zca",
   "action": "unpin_friend_messages",
   "group": "zca_board",
-  "label": "unpinFriendMessages — Bỏ ghim một hoặc nhiều tin nhắn trong hội thoại 1-1 (command 12069) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "unpinFriendMessages — Bỏ ghim một hoặc nhiều tin nhắn trong hội thoại 1-1 (command 12069) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -6956,7 +6956,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -6969,7 +6969,7 @@
   "kind": "zca",
   "action": "update_todo",
   "group": "zca_board",
-  "label": "updateTodo — Cập nhật nội dung công việc trong Zalo To-Do (command 12414) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateTodo — Cập nhật nội dung công việc trong To-Do (command 12414) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7037,7 +7037,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7050,7 +7050,7 @@
   "kind": "zca",
   "action": "update_todo_status",
   "group": "zca_board",
-  "label": "updateTodoStatus — Cập nhật trạng thái công việc trong Zalo To-Do (command 12418) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateTodoStatus — Cập nhật trạng thái công việc trong To-Do (command 12418) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7074,7 +7074,7 @@
   "kind": "zca",
   "action": "verify_todo",
   "group": "zca_board",
-  "label": "verifyTodo — Kiểm tra tính đồng bộ của danh sách công việc trong Zalo To-Do (command 12603) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "verifyTodo — Kiểm tra tính đồng bộ của danh sách công việc trong To-Do (command 12603) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7098,7 +7098,7 @@
   "kind": "zca",
   "action": "add_conversation_label",
   "group": "zca_business",
-  "label": "addConversationLabel — Tạo nhãn phân loại hội thoại mới (command 12163) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "addConversationLabel — Tạo nhãn phân loại hội thoại mới (command 12163) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7130,7 +7130,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7143,7 +7143,7 @@
   "kind": "zca",
   "action": "block_o_a",
   "group": "zca_business",
-  "label": "blockOA — Chặn nhận tin nhắn / thông báo từ một Zalo Official Account (OA) qua /api/social/oa/block (cmd 12681). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "blockOA — Chặn nhận tin nhắn / thông báo từ một Official Account (OA) qua /api/social/oa/block (cmd 12681). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7170,7 +7170,7 @@
   "kind": "zca",
   "action": "convert_o_a_ids",
   "group": "zca_business",
-  "label": "convertOAIds — Chuyển đổi danh sách OA ID sang Zalo UID nội bộ (hoặc ngược lại) qua /api/social/oa/convertid (cmd 11863). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "convertOAIds — Chuyển đổi danh sách OA ID sang UID nội bộ (hoặc ngược lại) qua /api/social/oa/convertid (cmd 11863). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7184,7 +7184,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7197,7 +7197,7 @@
   "kind": "zca",
   "action": "create_auto_reply",
   "group": "zca_business",
-  "label": "createAutoReply — Tạo kịch bản Trả lời tự động (Auto Reply) theo khung giờ cho Zalo Business. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createAutoReply — Tạo kịch bản Trả lời tự động (Auto Reply) theo khung giờ cho tài khoản Doanh nghiệp. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7241,7 +7241,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7254,7 +7254,7 @@
   "kind": "zca",
   "action": "create_bank_account",
   "group": "zca_business",
-  "label": "createBankAccount — Thêm thông tin tài khoản ngân hàng mới vào danh bạ ngân hàng. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createBankAccount — Thêm thông tin tài khoản ngân hàng mới vào danh bạ ngân hàng. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7280,7 +7280,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7302,7 +7302,7 @@
   "kind": "zca",
   "action": "create_catalog",
   "group": "zca_business",
-  "label": "createCatalog — Tạo Danh mục sản phẩm (Catalog) mới cho Zalo Business. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createCatalog — Tạo Danh mục sản phẩm (Catalog) mới cho tài khoản Doanh nghiệp. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7320,7 +7320,7 @@
   "kind": "zca",
   "action": "create_product_catalog",
   "group": "zca_business",
-  "label": "createProductCatalog — Thêm sản phẩm mới vào Danh mục sản phẩm (Product Catalog). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "createProductCatalog — Thêm sản phẩm mới vào Danh mục sản phẩm (Product Catalog). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7364,7 +7364,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7377,7 +7377,7 @@
   "kind": "zca",
   "action": "delete_auto_reply",
   "group": "zca_business",
-  "label": "deleteAutoReply — Xóa một kịch bản Trả lời tự động. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteAutoReply — Xóa một kịch bản Trả lời tự động. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7404,7 +7404,7 @@
   "kind": "zca",
   "action": "delete_bank_account",
   "group": "zca_business",
-  "label": "deleteBankAccount — Xóa một tài khoản ngân hàng đã lưu. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteBankAccount — Xóa một tài khoản ngân hàng đã lưu. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7437,7 +7437,7 @@
   "kind": "zca",
   "action": "delete_catalog",
   "group": "zca_business",
-  "label": "deleteCatalog — Xóa một Danh mục sản phẩm (Catalog). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteCatalog — Xóa một Danh mục sản phẩm (Catalog). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7464,7 +7464,7 @@
   "kind": "zca",
   "action": "delete_conversation_label",
   "group": "zca_business",
-  "label": "deleteConversationLabel — Xóa một hoặc nhiều nhãn phân loại hội thoại (command 12165) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteConversationLabel — Xóa một hoặc nhiều nhãn phân loại hội thoại (command 12165) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7478,7 +7478,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7500,7 +7500,7 @@
   "kind": "zca",
   "action": "delete_product_catalog",
   "group": "zca_business",
-  "label": "deleteProductCatalog — Xóa một hoặc nhiều sản phẩm khỏi Danh mục sản phẩm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteProductCatalog — Xóa một hoặc nhiều sản phẩm khỏi Danh mục sản phẩm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7533,7 +7533,7 @@
   "kind": "zca",
   "action": "delete_single_product",
   "group": "zca_business",
-  "label": "deleteSingleProduct — Xóa một sản phẩm đơn lẻ khỏi danh mục Zalo Business (command 12042) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "deleteSingleProduct — Xóa một sản phẩm đơn lẻ khỏi danh mục tài khoản Doanh nghiệp (command 12042) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7566,7 +7566,7 @@
   "kind": "zca",
   "action": "get_auto_reply_list",
   "group": "zca_business",
-  "label": "getAutoReplyList — Lấy danh sách các kịch bản Trả lời tự động của tài khoản. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getAutoReplyList — Lấy danh sách các kịch bản Trả lời tự động của tài khoản. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -7577,7 +7577,7 @@
   "kind": "zca",
   "action": "get_biz_account",
   "group": "zca_business",
-  "label": "getBizAccount — Lấy thông tin cấu hình tài khoản Zalo Business (ZBusiness). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getBizAccount — Lấy thông tin cấu hình tài khoản Doanh nghiệp (ZBusiness). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7595,7 +7595,7 @@
   "kind": "zca",
   "action": "get_catalog_list",
   "group": "zca_business",
-  "label": "getCatalogList — Lấy danh sách các Danh mục sản phẩm (Catalogs) của tài khoản. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getCatalogList — Lấy danh sách các Danh mục sản phẩm (Catalogs) của tài khoản. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7621,7 +7621,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7634,7 +7634,7 @@
   "kind": "zca",
   "action": "get_list_bank",
   "group": "zca_business",
-  "label": "getListBank — Lấy danh sách mã ngân hàng (BIN / NAPAS) được Zalo hỗ trợ. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getListBank — Lấy danh sách mã ngân hàng (BIN / NAPAS) được hệ thống hỗ trợ. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7655,7 +7655,7 @@
   "kind": "zca",
   "action": "get_list_bank_account",
   "group": "zca_business",
-  "label": "getListBankAccount — Lấy danh sách các tài khoản ngân hàng đã lưu của người dùng. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getListBankAccount — Lấy danh sách các tài khoản ngân hàng đã lưu của người dùng. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7688,7 +7688,7 @@
   "kind": "zca",
   "action": "get_o_a_profile",
   "group": "zca_business",
-  "label": "getOAProfile — Lấy hồ sơ chuẩn hóa đầy đủ của một Zalo Official Account (OA) theo oaId (bao gồm tích vàng isVerified, isZaloBot, dnrStatus, hotline, website, giờ mở cửa, địa chỉ, danh mục...). (chưa tự động: khong dung dich vu Zalo qua serv",
+  "label": "getOAProfile — Lấy hồ sơ chuẩn hóa đầy đủ của một Official Account (OA) theo oaId (bao gồm tích vàng isVerified, isZaloBot, dnrStatus, hotline, website, giờ mở cửa, địa chỉ, danh mục...). (chưa tự động: khong dung dich vu qua serv",
   "thread": "none",
   "danger": false,
   "fields": []
@@ -7699,7 +7699,7 @@
   "kind": "zca",
   "action": "get_product_catalog_list",
   "group": "zca_business",
-  "label": "getProductCatalogList — Lấy danh sách các sản phẩm nằm trong một Danh mục sản phẩm (Catalog). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getProductCatalogList — Lấy danh sách các sản phẩm nằm trong một Danh mục sản phẩm (Catalog). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7741,7 +7741,7 @@
   "kind": "zca",
   "action": "get_product_detail",
   "group": "zca_business",
-  "label": "getProductDetail — Lấy thông tin chi tiết một sản phẩm trong danh mục Zalo Business (command 12057) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "getProductDetail — Lấy thông tin chi tiết một sản phẩm trong danh mục tài khoản Doanh nghiệp (command 12057) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7759,7 +7759,7 @@
   "kind": "zca",
   "action": "register_catalog",
   "group": "zca_business",
-  "label": "registerCatalog — Đăng ký kích hoạt tính năng Danh mục sản phẩm (Catalog) cho tài khoản. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "registerCatalog — Đăng ký kích hoạt tính năng Danh mục sản phẩm (Catalog) cho tài khoản. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7777,7 +7777,7 @@
   "kind": "zca",
   "action": "reorder_conversation_labels",
   "group": "zca_business",
-  "label": "reorderConversationLabels — Sắp xếp lại vị trí hiển thị của các nhãn phân loại hội thoại (command 12166) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "reorderConversationLabels — Sắp xếp lại vị trí hiển thị của các nhãn phân loại hội thoại (command 12166) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7791,7 +7791,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7804,7 +7804,7 @@
   "kind": "zca",
   "action": "unblock_o_a",
   "group": "zca_business",
-  "label": "unblockOA — Bỏ chặn một Zalo Official Account (OA) để tiếp tục nhận tin nhắn qua /api/social/oa/unblock (cmd 12682). [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "unblockOA — Bỏ chặn một Official Account (OA) để tiếp tục nhận tin nhắn qua /api/social/oa/unblock (cmd 12682). [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7831,7 +7831,7 @@
   "kind": "zca",
   "action": "update_auto_reply",
   "group": "zca_business",
-  "label": "updateAutoReply — Cập nhật nội dung và thời gian hoạt động của kịch bản Trả lời tự động. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateAutoReply — Cập nhật nội dung và thời gian hoạt động của kịch bản Trả lời tự động. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7881,7 +7881,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7894,7 +7894,7 @@
   "kind": "zca",
   "action": "update_bank_account",
   "group": "zca_business",
-  "label": "updateBankAccount — Cập nhật thông tin tài khoản ngân hàng đã lưu. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateBankAccount — Cập nhật thông tin tài khoản ngân hàng đã lưu. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": true,
   "fields": [
@@ -7926,7 +7926,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -7948,7 +7948,7 @@
   "kind": "zca",
   "action": "update_catalog",
   "group": "zca_business",
-  "label": "updateCatalog — Cập nhật tên hoặc ảnh của Danh mục sản phẩm. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateCatalog — Cập nhật tên hoặc ảnh của Danh mục sản phẩm. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -7972,7 +7972,7 @@
   "kind": "zca",
   "action": "update_conversation_label_item",
   "group": "zca_business",
-  "label": "updateConversationLabelItem — Cập nhật thông tin một nhãn phân loại hội thoại và danh sách hội thoại gắn nhãn (command 12164) [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateConversationLabelItem — Cập nhật thông tin một nhãn phân loại hội thoại và danh sách hội thoại gắn nhãn (command 12164) [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -8016,7 +8016,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -8029,7 +8029,7 @@
   "kind": "zca",
   "action": "update_product_catalog",
   "group": "zca_business",
-  "label": "updateProductCatalog — Cập nhật thông tin chi tiết, giá bán và hình ảnh của sản phẩm trong Danh mục. [Tham số theo zca-js (web), chưa đối chiếu với Zalo PC]",
+  "label": "updateProductCatalog — Cập nhật thông tin chi tiết, giá bán và hình ảnh của sản phẩm trong Danh mục. [Tham số theo bản web, chưa đối chiếu với bản máy tính]",
   "thread": "none",
   "danger": false,
   "fields": [
@@ -8085,7 +8085,7 @@
     "key": "params",
     "label": "params",
     "required": true,
-    "description": "JSON đúng như zca-js gửi (API này có biểu thức phức tạp).",
+    "description": "JSON đúng như giao thức gửi (API này có biểu thức phức tạp).",
     "selector": {
      "object": null
     }
@@ -8098,7 +8098,7 @@
   "kind": "zca",
   "action": "upload_product_photo",
   "group": "zca_business",
-  "label": "uploadProductPhoto — Tải ảnh sản phẩm lên máy chủ Zalo phục vụ cho Product Catalog hoặc Quick Message. (chưa tự động: tai tep len (multipart): dung khung chat/endpoint rieng cua app)",
+  "label": "uploadProductPhoto — Tải ảnh sản phẩm lên máy chủ phục vụ cho Product Catalog hoặc Quick Message. (chưa tự động: tai tep len (multipart): dung khung chat/endpoint rieng cua app)",
   "thread": "none",
   "danger": false,
   "fields": []

@@ -1,4 +1,4 @@
-"""Lop goi API cua app Zalo PC (container zalo-pc-app, cong 8080).
+"""Lop goi API cua app Ralo (cong 8080).
 
 App bat dang nhap (user/mat khau) va giu phien bang cookie; lop nay tu
 dang nhap lai mot lan khi gap 401.
@@ -13,23 +13,23 @@ import aiohttp
 TIMEOUT = aiohttp.ClientTimeout(total=60)
 
 
-class ZaloCallError(Exception):
-    """Loi goi app hoac Zalo (kem ma HTTP khi co)."""
+class RaloError(Exception):
+    """Loi goi app hoac may chu (kem ma HTTP khi co)."""
 
     def __init__(self, message: str, status: int | None = None) -> None:
         super().__init__(message)
         self.status = status
 
 
-class ZaloCallAuthError(ZaloCallError):
+class RaloAuthError(RaloError):
     """Sai tai khoan/mat khau cua app."""
 
 
-class ZaloCallApi:
+class RaloApi:
     def __init__(self, session: aiohttp.ClientSession, url: str,
                  username: str, password: str, account: str | None = None) -> None:
         self._s = session
-        # Máy chủ app chạy được NHIỀU tài khoản Zalo; mọi lời gọi theo tài khoản mang `?account=<uid>` (đường nào không theo tài khoản thì máy chủ bỏ qua).
+        # Máy chủ app chạy được NHIỀU tài khoản; mọi lời gọi theo tài khoản mang `?account=<uid>` (đường nào không theo tài khoản thì máy chủ bỏ qua).
         self.account = account or None
         self.url = url.rstrip("/")
         self._user = username
@@ -43,16 +43,16 @@ class ZaloCallApi:
                     json={"username": self._user, "password": self._pw},
                     timeout=TIMEOUT) as r:
                 if r.status in (401, 403):
-                    raise ZaloCallAuthError("Sai tài khoản hoặc mật khẩu app",
-                                            r.status)
+                    raise RaloAuthError("Sai tài khoản hoặc mật khẩu app",
+                                        r.status)
                 if r.status == 429:
-                    raise ZaloCallError("App khoá tạm vì đăng nhập sai nhiều lần",
-                                        r.status)
+                    raise RaloError("App khoá tạm vì đăng nhập sai nhiều lần",
+                                    r.status)
                 if r.status != 200:
-                    raise ZaloCallError("Đăng nhập app lỗi HTTP %s" % r.status,
-                                        r.status)
+                    raise RaloError("Đăng nhập app lỗi HTTP %s" % r.status,
+                                    r.status)
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
-            raise ZaloCallError("Không gọi được tới app: %s" % err) from err
+            raise RaloError("Không gọi được tới app: %s" % err) from err
 
     async def _request(self, method: str, path: str, *, retry: bool = True,
                        timeout: aiohttp.ClientTimeout = TIMEOUT, **kw: Any) -> Any:
@@ -72,10 +72,10 @@ class ZaloCallApi:
                 if r.status >= 400:
                     msg = (data.get("error") if isinstance(data, dict) else None) \
                         or "HTTP %s" % r.status
-                    raise ZaloCallError(str(msg), r.status)
+                    raise RaloError(str(msg), r.status)
                 return data
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
-            raise ZaloCallError("Không gọi được tới app: %s" % err) from err
+            raise RaloError("Không gọi được tới app: %s" % err) from err
 
     async def timeline_post_options(self) -> dict:
         return await self._request("GET", "/api/timeline/post_options")
@@ -91,7 +91,7 @@ class ZaloCallApi:
         # Multipart cannot be replayed after consumption; never retry a publishing request.
         return await self._request("POST", "/api/timeline/post", data=form, retry=False)
 
-    # -- tai khoan Zalo tren may chu (khong gioi han boi `account`) --------------
+    # -- tai khoan tren may chu (khong gioi han boi `account`) ------------------
     async def accounts(self) -> dict:
         """GET /api/accounts: {accounts:[{uid, phonenum, login, label, default}], default}."""
         return await self._request("GET", "/api/accounts")
@@ -109,11 +109,11 @@ class ZaloCallApi:
     async def mobile_id_map(self) -> dict:
         return await self._request("GET", "/api/mobile/id-map")
 
-    async def zalo_ttl_expired(self) -> dict:
-        """Cách xử lý tin đã hết hạn tự xoá của Zalo (theo tài khoản): {"policy": "keep" | "delete"}."""
+    async def ttl_expired_policy(self) -> dict:
+        """Cách xử lý tin đã hết hạn tự xoá trên máy chủ (theo tài khoản): {"policy": "keep" | "delete"}."""
         return await self._request("GET", "/api/settings/zalo_ttl_expired")
 
-    async def set_zalo_ttl_expired(self, policy: str) -> dict:
+    async def set_ttl_expired_policy(self, policy: str) -> dict:
         """keep = giữ lại trong kho Ralo (ẩn như app, xem lại được); delete = xoá hẳn tin hết hạn khỏi kho Ralo (không đảo ngược)."""
         return await self._request("POST", "/api/settings/zalo_ttl_expired", json={"policy": policy})
 
@@ -128,7 +128,7 @@ class ZaloCallApi:
                           auto_emphasis: Any = None,
                           emoji: str | None = None,
                           auto_emoji: Any = None,
-                          zalo_emoji: str | None = None,
+                          chat_emoji: str | None = None,
                           style: dict | None = None,
                           ai_markup: str | None = None,
                           mentions: list | None = None,
@@ -137,7 +137,7 @@ class ZaloCallApi:
         if recall_after not in (None, "", 0, "0"):
             body["recall_after"] = recall_after
         if ttl not in (None, "", 0, "0"):
-            body["ttl"] = int(float(ttl))            # tự huỷ phía Zalo (mili giây, như zalo_bot cũ)
+            body["ttl"] = int(float(ttl))            # tự huỷ phía máy chủ (mili giây, như tích hợp cũ)
         if mentions:
             body["mentions"] = list(mentions)
         if fmt:
@@ -147,7 +147,7 @@ class ZaloCallApi:
         if ai_markup:
             body["ai_markup"] = ai_markup
         for key, val in (("auto_emphasis", auto_emphasis), ("emoji", emoji),
-                         ("auto_emoji", auto_emoji), ("zalo_emoji", zalo_emoji)):
+                         ("auto_emoji", auto_emoji), ("zalo_emoji", chat_emoji)):
             if val not in (None, "", False):
                 body[key] = val
         return await self._request(
@@ -264,12 +264,12 @@ class ZaloCallApi:
             json={"call_id": call_id if call_id is not None else ""})
 
     async def voice_to_text(self, url: str, wait: float = 25) -> dict:
-        """Zalo AI chuyen TIN NHAN THOAI (URL tep tren may chu Zalo) thanh van ban.
+        """AI máy chủ chuyen TIN NHAN THOAI (URL tep tren may chu) thanh van ban.
         wait > 0: app cho toi ngan ay giay roi tra {done, text}."""
         return await self._request(
             "POST", "/api/voice2text", json={"url": url, "wait": wait})
 
-    # -- webhook va dang nhap Zalo -----------------------------------------
+    # -- webhook va dang nhap tai khoan --------------------------------------
     async def get_webhooks(self) -> dict:
         return await self._request("GET", "/api/webhooks")
 
@@ -318,6 +318,6 @@ class ZaloCallApi:
         """Trạng thái đăng nhập QR: state, qr_image (data URL PNG), countdown, client, uid, error…"""
         return await self._request("GET", "/api/qr/status")
 
-    async def zalo_logout(self) -> dict:
-        """Đăng xuất ZALO (xóa phiên Zalo, về màn hình QR); GIỮ phiên của app (user/mật khẩu)."""
+    async def account_logout(self) -> dict:
+        """Đăng xuất tài khoản (xóa phiên đăng nhập, về màn hình QR); GIỮ phiên của app (user/mật khẩu)."""
         return await self._request("POST", "/api/zalo/logout", json={})

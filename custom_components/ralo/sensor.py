@@ -15,10 +15,10 @@ from .entity import device_info
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
                             add: AddEntitiesCallback) -> None:
     coordinator = hass.data[DOMAIN][entry.entry_id].coordinator
-    add([ZaloCallStateSensor(coordinator, entry), ZaloAccountHealthSensor(coordinator, entry), ZaloLoginStateSensor(coordinator, entry)])
+    add([RaloCallStateSensor(coordinator, entry), RaloAccountHealthSensor(coordinator, entry), RaloLoginStateSensor(coordinator, entry)])
 
 
-class ZaloCallStateSensor(CoordinatorEntity, SensorEntity):
+class RaloCallStateSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
     _attr_name = "Trạng thái cuộc gọi"
     _attr_icon = "mdi:phone"
@@ -50,8 +50,8 @@ class ZaloCallStateSensor(CoordinatorEntity, SensorEntity):
 
 
 
-class ZaloAccountHealthSensor(CoordinatorEntity, SensorEntity):
-    """Sức khoẻ tài khoản Zalo: online / degraded / logged_out, kèm lý do phiên kết thúc lần cuối (xem health_state.py)."""
+class RaloAccountHealthSensor(CoordinatorEntity, SensorEntity):
+    """Sức khoẻ tài khoản: online / degraded / logged_out, kèm lý do phiên kết thúc lần cuối (xem health_state.py)."""
     _attr_has_entity_name = True
     _attr_name = "Sức khoẻ tài khoản"
     _attr_icon = "mdi:heart-pulse"
@@ -76,10 +76,10 @@ class ZaloAccountHealthSensor(CoordinatorEntity, SensorEntity):
         return health_state.attributes(self._status)
 
 
-class ZaloLoginStateSensor(CoordinatorEntity, SensorEntity):
-    """Trạng thái đăng nhập Zalo bằng chữ: đã đăng nhập / chưa đăng nhập / đang chờ quét QR / đã quét / mã hết hạn / lỗi (xem qr_login.py)."""
+class RaloLoginStateSensor(CoordinatorEntity, SensorEntity):
+    """Trạng thái đăng nhập bằng chữ: đã đăng nhập / chưa đăng nhập / đang chờ quét QR / đã quét / mã hết hạn / lỗi (xem qr_login.py)."""
     _attr_has_entity_name = True
-    _attr_name = "Trạng thái Zalo"
+    _attr_name = "Trạng thái đăng nhập"
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = list(qr_login.LOGIN_STATES)
 

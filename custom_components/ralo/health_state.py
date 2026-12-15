@@ -1,4 +1,4 @@
-"""Sức khoẻ tài khoản Zalo từ /api/status của app (hàm thuần, không phụ thuộc Home Assistant).
+"""Sức khoẻ tài khoản từ /api/status của app (hàm thuần, không phụ thuộc Home Assistant).
 
 online      đã đăng nhập và cả hai kênh nhận (tin nhắn, điều khiển/cuộc gọi) đang chạy
 degraded    đã đăng nhập nhưng một kênh dừng / chưa có / đang thử lại (có thể lỡ tin hoặc cuộc gọi đến)
@@ -12,7 +12,7 @@ STATES = ("online", "degraded", "logged_out")
 SESSION_END_TEXT = {
     "local_logout": "Bạn đã đăng xuất",
     "remote_revoked": "Bị thu hồi từ xa (đăng nhập ở nơi khác)",
-    "session_rejected": "Zalo từ chối phiên (hết hạn)",
+    "session_rejected": "Máy chủ từ chối phiên (hết hạn)",
 }
 
 

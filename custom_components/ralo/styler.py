@@ -33,7 +33,7 @@ def build_prompt(text: str, aspects) -> str:
     use = [a for a in ASPECTS if a in set(aspects)]
     rules = "\n".join("- " + _SYNTAX[a] for a in use)
     return (
-        "Bạn là BỘ ĐỊNH DẠNG tin nhắn Zalo. Đọc tin ở cuối, hiểu ngữ cảnh và ý nghĩa của nó, rồi trả về CHÍNH tin đó đã được đánh dấu định dạng "
+        "Bạn là BỘ ĐỊNH DẠNG tin nhắn. Đọc tin ở cuối, hiểu ngữ cảnh và ý nghĩa của nó, rồi trả về CHÍNH tin đó đã được đánh dấu định dạng "
         "cho dễ đọc và hợp ngữ cảnh.\n"
         "Chỉ được dùng các kiểu sau (không dùng kiểu nào khác):\n" + rules + "\n"
         "Quy tắc bắt buộc:\n"

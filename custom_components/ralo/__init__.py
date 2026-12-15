@@ -1,7 +1,7 @@
-"""Zalo Call — gọi điện, tin nhắn và 96 service Zalo cho Home Assistant.
+"""Ralo — gọi điện, tin nhắn và 96 service cho Home Assistant.
 
-Tích hợp này không tự nói chuyện với Zalo: nó gọi sang app Zalo PC chạy
-trong Docker (`zalo/zalo-pc-app`, cùng repo), giống cách `zalo_bot` gọi gateway.
+Tích hợp này gọi sang máy chủ Ralo chạy trong Docker (cùng repo), tương tự
+cách gọi gateway của tích hợp cũ.
 App đẩy sự kiện (tin nhắn, cuộc gọi) về HA qua webhook; HA bắn lại lên bus
 dưới tên `ralo_message`, `ralo_call`, `ralo_group_event`,
 `ralo_reaction`.
@@ -29,7 +29,7 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 from .ai import async_handle_message
-from .api import ZaloCallApi, ZaloCallAuthError, ZaloCallError
+from .api import RaloApi, RaloAuthError, RaloError
 from .bridge import CallAudioBridge
 from .bridge_core import derive_state
 from .call_voice import CallVoice, on_call_state
@@ -59,19 +59,19 @@ TERMINAL_STATES = ("ended", "no_answer", "declined", "missed", "rejected",
 
 
 @dataclass
-class ZaloCallData:
-    api: ZaloCallApi
-    coordinator: "ZaloCallCoordinator"
+class RaloData:
+    api: RaloApi
+    coordinator: "RaloCoordinator"
     bridge: CallAudioBridge
     defaults: DeviceDefaults
     voice: CallVoice = field(default_factory=CallVoice)     # kế hoạch giọng nói/AI theo từng cuộc gọi
 
 
-class ZaloCallCoordinator(DataUpdateCoordinator[dict]):
-    """Trạng thái đăng nhập Zalo + danh sách cuộc gọi, 10 giây một lần."""
+class RaloCoordinator(DataUpdateCoordinator[dict]):
+    """Trạng thái đăng nhập + danh sách cuộc gọi, 10 giây một lần."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry,
-                 api: ZaloCallApi) -> None:
+                 api: RaloApi) -> None:
         super().__init__(hass, _LOGGER, name=DOMAIN, config_entry=entry,
                          update_interval=timedelta(seconds=SCAN_INTERVAL_SECONDS))
         self.api = api
@@ -82,21 +82,21 @@ class ZaloCallCoordinator(DataUpdateCoordinator[dict]):
         try:
             status = await self.api.status()
             if isinstance(status, dict) and not status.get("login"):
-                # CHƯA đăng nhập Zalo: /api/calls trả 401 (chua_dang_nhap) nên trước đây cả bộ cập nhật hỏng và mọi cảm biến thành «không khả dụng», không báo được
+                # CHƯA đăng nhập tài khoản: /api/calls trả 401 (chua_dang_nhap) nên trước đây cả bộ cập nhật hỏng và mọi cảm biến thành «không khả dụng», không báo được
                 # «chưa đăng nhập». Không có cuộc gọi nào để lấy: bỏ qua; xem trạng thái QR; báo cầu nối «chưa sẵn sàng» để đẩy lại mặc định khi đăng nhập xong.
                 data = {"status": status, "calls": {"active": None, "calls": []}}
                 try:
                     data["qr"] = await self.api.qr_status()
-                except ZaloCallError:
+                except RaloError:
                     pass
                 if self.bridge is not None:
                     self.bridge.policy.poll(False)
                 return data
             calls = await self.api.calls()
-        except ZaloCallAuthError as err:
+        except RaloAuthError as err:
             # Doi mat khau trong WebUI app: dung hoi, de HA mo luong nhap lai mat khau.
             raise ConfigEntryAuthFailed(str(err)) from err
-        except ZaloCallError as err:
+        except RaloError as err:
             if self.bridge is not None:
                 self.bridge.policy.poll(False)
             raise UpdateFailed(str(err)) from err
@@ -124,33 +124,33 @@ class ZaloCallCoordinator(DataUpdateCoordinator[dict]):
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     hass.data.setdefault(DOMAIN, {})
     await async_register_services(hass)
-    async_register_llm_api(hass)          # Assist: tích «Zalo Call» trong cài đặt trợ lý hội thoại là dùng được, không cần automation/prompt
+    async_register_llm_api(hass)          # Assist: tích «Ralo» trong cài đặt trợ lý hội thoại là dùng được, không cần automation/prompt
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    # Tên hiển thị đổi «Zalo Call» → «Ralo» (27/11): tiêu đề mục cấu hình được HA LƯU lúc tạo, nên mục cũ phải đổi một lần ở đây.
+    # Di trú tiêu đề mục cấu hình cũ sang «Ralo» một lần khi nâng cấp.
     if entry.title.startswith("Zalo Call"):
         hass.config_entries.async_update_entry(entry, title="Ralo" + entry.title[len("Zalo Call"):])
     session = async_create_clientsession(
         hass, cookie_jar=aiohttp.CookieJar(unsafe=True))
-    api = ZaloCallApi(session, entry.data[CONF_URL], entry.data[CONF_USERNAME],
-                      entry.data[CONF_PASSWORD], account=entry.data.get(CONF_ACCOUNT))
+    api = RaloApi(session, entry.data[CONF_URL], entry.data[CONF_USERNAME],
+                  entry.data[CONF_PASSWORD], account=entry.data.get(CONF_ACCOUNT))
     try:
         await api.login()
-    except ZaloCallAuthError as err:
+    except RaloAuthError as err:
         raise ConfigEntryAuthFailed(str(err)) from err
-    except ZaloCallError as err:
+    except RaloError as err:
         raise ConfigEntryNotReady(str(err)) from err
 
-    coordinator = ZaloCallCoordinator(hass, entry, api)
+    coordinator = RaloCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     defaults = DeviceDefaults(hass, entry.entry_id)
     await defaults.async_load(entry.options)
     bridge = CallAudioBridge(hass, entry, api, defaults)
     coordinator.bridge = bridge
-    hass.data[DOMAIN][entry.entry_id] = ZaloCallData(api, coordinator, bridge,
-                                                     defaults)
+    hass.data[DOMAIN][entry.entry_id] = RaloData(api, coordinator, bridge,
+                                                 defaults)
 
     webhook_id = entry.data[CONF_WEBHOOK_ID]
 
@@ -161,13 +161,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             return web.Response(status=400)
         if not isinstance(payload, dict):
             return web.Response(status=400)
-        # Nhiều tài khoản Zalo = nhiều mục cấu hình: mọi sự kiện mang entry_id + account để automation lọc đúng tài khoản.
+        # Nhiều tài khoản = nhiều mục cấu hình: mọi sự kiện mang entry_id + account để automation lọc đúng tài khoản.
         payload = {**payload, "entry_id": entry.entry_id, "account": entry.data.get(CONF_ACCOUNT) or ""}
         kind = str(payload.get("event") or "")
         if kind in WEBHOOK_KINDS:
             hass_.bus.async_fire(EVENT_PREFIX + kind, payload)
         if kind == "voice2text":
-            # Ket qua Zalo AI chuyen giong noi: ralo_voice_to_text {req_id, text, error}
+            # Ket qua AI may chu chuyen giong noi: ralo_voice_to_text {req_id, text, error}
             hass_.bus.async_fire(EVENT_PREFIX + "voice_to_text", payload)
             return web.Response(status=200)
         if kind == "call":
@@ -268,7 +268,7 @@ def _stale_own_webhook(hass: HomeAssistant, old: str, url: str) -> bool:
 
 
 async def _async_push_webhooks(hass: HomeAssistant, defaults: DeviceDefaults,
-                               api: ZaloCallApi, webhook_id: str) -> None:
+                               api: RaloApi, webhook_id: str) -> None:
     """Báo cho app địa chỉ webhook của HA (một URL chung cho cả 4 loại).
 
     Không ghi đè webhook mà người dùng đã đặt sang chỗ khác: chỉ điền khi
@@ -279,7 +279,7 @@ async def _async_push_webhooks(hass: HomeAssistant, defaults: DeviceDefaults,
         base = base or get_url(hass, allow_external=False, allow_cloud=False)
     except NoURLAvailableError:
         _LOGGER.warning("Không xác định được địa chỉ nội bộ của HA; đặt "
-                        "ô «Địa chỉ HA» trên thiết bị Zalo Call để nhận sự kiện")
+                        "ô «Địa chỉ HA» trên thiết bị Ralo để nhận sự kiện")
         return
     url = base.rstrip("/") + webhook.async_generate_path(webhook_id)
     try:
@@ -301,5 +301,5 @@ async def _async_push_webhooks(hass: HomeAssistant, defaults: DeviceDefaults,
                 changed = True
         if changed:
             await api.set_webhooks(cfg)
-    except ZaloCallError as err:
+    except RaloError as err:
         _LOGGER.warning("Không đặt được webhook cho app: %s", err)

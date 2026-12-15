@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import CONF_TEXT_AI_INLINE, CONF_TEXT_AI_SMART, CONF_TEXT_AUTO_EMOJI, CONF_VIDEO_CONSENT, DOMAIN
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
@@ -20,7 +20,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
          AutoSwitch(entry, rt, CONF_TEXT_AI_SMART, "Chữ: AI đánh giá", "mdi:brain", push=False)])
 
 
-class AutoSwitch(ZaloCallEntity, SwitchEntity):
+class AutoSwitch(RaloEntity, SwitchEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, entry: ConfigEntry, rt, key: str, name: str, icon: str,

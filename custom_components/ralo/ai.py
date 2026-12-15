@@ -15,7 +15,7 @@ import time
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
-from .api import ZaloCallError
+from .api import RaloError
 from .call_voice import PUBLIC_HINT, async_tts_audio, pipeline_agent, pipeline_tts
 from . import reply_policy
 from .rules import get_rules, resolve as resolve_rule
@@ -39,7 +39,7 @@ _MD = re.compile(r"[*_#`>~]+")
 
 async def async_handle_message(hass: HomeAssistant, entry: ConfigEntry, event: dict) -> None:
     """Tin nhắn đến từ webhook, xử lý THEO QUY TẮC (dịch vụ set_rule). Không có quy tắc (hoặc không biết người gửi quen/lạ) = không làm gì:
-    không STT, không AI, không gửi gì. Tin thoại 1-1: quy tắc `voice_text` thì Zalo STT chuyển thành chữ (bắn ralo_voice_text); quy tắc
+    không STT, không AI, không gửi gì. Tin thoại 1-1: quy tắc `voice_text` thì STT máy chủ chuyển thành chữ (bắn ralo_voice_text); quy tắc
     `reply_ai` thì AI (pipeline/agent trong quy tắc) trả lời, bằng tin thoại nếu tin đến là tin thoại."""
     rt = hass.data.get(DOMAIN, {}).get(entry.entry_id)
     if rt is None or event.get("is_self"):
@@ -52,12 +52,12 @@ async def async_handle_message(hass: HomeAssistant, entry: ConfigEntry, event: d
             return
         try:
             res = await rt.api.voice_to_text(str(event["voice_url"]), 25)
-        except ZaloCallError as err:
-            _LOGGER.warning("Zalo STT không chuyển được tin thoại: %s", err)
+        except RaloError as err:
+            _LOGGER.warning("STT máy chủ không chuyển được tin thoại: %s", err)
             return
         text = str((res or {}).get("text") or "").strip() if (res or {}).get("done") and not (res or {}).get("error") else ""
         if not text:
-            _LOGGER.debug("Zalo STT không ra chữ cho tin thoại %s (mã %s)", event.get("message_id"), (res or {}).get("error"))
+            _LOGGER.debug("STT máy chủ không ra chữ cho tin thoại %s (mã %s)", event.get("message_id"), (res or {}).get("error"))
             return
         hass.bus.async_fire("ralo_voice_text", {"thread_id": event.get("thread_id"), "sender_id": event.get("sender_id"),
                                                     "message_id": event.get("message_id"), "text": text})
@@ -132,18 +132,18 @@ async def async_ai_reply(hass: HomeAssistant, entry: ConfigEntry,
                 # còn lại: các mục auto dùng quy tắc cứng (tức thì) ở app
                 quoted = False
                 qp = reply_policy.quote_payload(rule, event, thread_type, thread_id, text)
-                if qp is not None:                                  # trả lời KÈM TRÍCH DẪN tin gốc (như zalo_bot); lỗi thì gửi thường
+                if qp is not None:                                  # trả lời KÈM TRÍCH DẪN tin gốc (như tích hợp cũ); lỗi thì gửi thường
                     try:
                         await rt.api.svc("quote_message", qp)
                         quoted = True
-                    except ZaloCallError as err:
+                    except RaloError as err:
                         _LOGGER.warning("Trích dẫn tin gốc không được (%s), gửi tin thường", err)
                 if not quoted:
                     await rt.api.thread_send(
                         thread_type, thread_id, text, fmt,
                         None if emphasis in (None, "", "off") else emphasis,
                         None, auto_emoji, None, style, markup)
-        except ZaloCallError as err:
+        except RaloError as err:
             _LOGGER.warning("AI không gửi được trả lời cho %s: %s", thread_id, err)
         except Exception:  # noqa: BLE001 - agent lỗi không được làm sập webhook
             _LOGGER.exception("AI trả lời lỗi cho %s", thread_id)

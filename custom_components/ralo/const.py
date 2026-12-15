@@ -1,4 +1,4 @@
-"""Hang so cua tich hop Zalo Call."""
+"""Hang so cua tich hop Ralo."""
 
 DOMAIN = "ralo"
 
@@ -6,7 +6,7 @@ CONF_URL = "url"
 CONF_USERNAME = "username"
 CONF_PASSWORD = "password"
 CONF_WEBHOOK_ID = "webhook_id"
-CONF_ACCOUNT = "account"          # mã (uid) tài khoản Zalo mà MỤC này điều khiển; thiếu = tài khoản mặc định của máy chủ (mục cũ)
+CONF_ACCOUNT = "account"          # mã (uid) tài khoản mà MỤC này điều khiển; thiếu = tài khoản mặc định của máy chủ (mục cũ)
 CONF_ACCOUNT_NAME = "account_name"  # tên hiển thị (nhãn/số điện thoại) để đặt tên thiết bị
 
 # Tuy chon (options flow)
@@ -64,6 +64,6 @@ CONF_CALL_VOLUME = "call_volume"   # % am luong loa luc dang goi (0 = giu nguyen
 MAX_CALL_VOLUME = 100
 STORAGE_VERSION = 1
 NONE_LABEL = "Không"
-TEST_SOURCE = "test"                       # camera «test»: app Zalo tự tạo hình kiểm tra (các ô màu + đồng hồ) thay vì đọc camera
+TEST_SOURCE = "test"                       # camera «test»: app Ralo tự tạo hình kiểm tra (các ô màu + đồng hồ) thay vì đọc camera
 TEST_LABEL = "Hình kiểm tra (test)"
 MIC_URL_LABEL = "URL (ô Mic URL)"

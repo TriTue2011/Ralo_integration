@@ -1,4 +1,4 @@
-"""Độ to phần mềm mic/loa và tham số chống vọng — thực thể số trên thiết bị Zalo Call (14/11/2026).
+"""Độ to phần mềm mic/loa và tham số chống vọng — thực thể số trên thiết bị Ralo (14/11/2026).
 
 Giá trị nằm ở APP (devices.json), cùng nơi WebUI và dịch vụ `set_default_devices` / `set_app_settings` ghi, nên ba nơi luôn khớp: HA không giữ
 bản sao riêng. Thực thể hỏi app mỗi 30 giây và ngay sau khi tự ghi. Độc lập với cài đặt của loa R1: đây là độ to PHẦN MỀM áp lên tiếng gửi/nhận
@@ -15,12 +15,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .api import ZaloCallError
+from .api import RaloError
 from .const import DOMAIN
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 SCAN_INTERVAL = timedelta(seconds=30)
-DEFAULT_ECHO_MIN_MS, DEFAULT_ECHO_MAX_MS, DEFAULT_ECHO_RATIO = 300, 750, 2.0       # như mặc định của app (ZALO_PC_ECHO_DELAY_MS / ZALO_PC_ECHO_RATIO)
+DEFAULT_ECHO_MIN_MS, DEFAULT_ECHO_MAX_MS, DEFAULT_ECHO_RATIO = 300, 750, 2.0       # như mặc định của app
 
 # (khóa trong devices.json của app, tên, biểu tượng, nhỏ nhất, lớn nhất, bước, đơn vị)
 SPECS = (
@@ -37,7 +37,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
     add([AppAudioNumber(entry, rt, *spec) for spec in SPECS], update_before_add=True)
 
 
-class AppAudioNumber(ZaloCallEntity, NumberEntity):
+class AppAudioNumber(RaloEntity, NumberEntity):
     _attr_entity_category = EntityCategory.CONFIG
     _attr_mode = NumberMode.BOX
     _attr_should_poll = True
@@ -65,7 +65,7 @@ class AppAudioNumber(ZaloCallEntity, NumberEntity):
     async def async_update(self) -> None:
         try:
             self._cache = await self._rt.api.devices_get()
-        except ZaloCallError:
+        except RaloError:
             return                                      # giữ giá trị cũ khi app tạm không trả lời
         raw = self._cache.get(self._key)
         self._value = float(raw) if isinstance(raw, (int, float)) else None     # echo_*: None = app theo mặc định của máy chủ
@@ -79,7 +79,7 @@ class AppAudioNumber(ZaloCallEntity, NumberEntity):
             patch[other] = int(cur) if isinstance(cur, (int, float)) else (DEFAULT_ECHO_MAX_MS if other.endswith("max_ms") else DEFAULT_ECHO_MIN_MS)
         try:
             res = await self._rt.api.devices_set(patch)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         self._cache = (res or {}).get("devices", res) if isinstance(res, dict) else {}
         await self.async_update()

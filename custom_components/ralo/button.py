@@ -7,12 +7,12 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .api import ZaloCallError
+from .api import RaloError
 from .bridge_core import entity_of_label
 from .call_voice import async_take_over
 from . import qr_login
 from .const import DOMAIN
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
@@ -27,10 +27,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
                     "mdi:phone-in-talk"),
          CallButton(entry, rt, "login_web", "Đăng nhập bằng QR (Web)", "mdi:qrcode-scan"),
          CallButton(entry, rt, "login_pc", "Đăng nhập bằng QR (PC)", "mdi:qrcode-scan"),
-         CallButton(entry, rt, "logout", "Đăng xuất Zalo", "mdi:logout")])
+         CallButton(entry, rt, "logout", "Đăng xuất tài khoản", "mdi:logout")])
 
 
-class CallButton(ZaloCallEntity, ButtonEntity):
+class CallButton(RaloEntity, ButtonEntity):
     def __init__(self, entry: ConfigEntry, rt, key: str, name: str, icon: str) -> None:
         super().__init__(entry, "btn_" + key)
         self._rt, self._key = rt, key
@@ -68,14 +68,14 @@ class CallButton(ZaloCallEntity, ButtonEntity):
                 await _refresh_qr(self.hass)
                 await self._rt.coordinator.async_request_refresh()
             elif self._key == "logout":
-                await api.zalo_logout()
+                await api.account_logout()
                 await _refresh_qr(self.hass)
                 await self._rt.coordinator.async_request_refresh()
             elif self._key == "stop_video":
                 await api.media_control({"action": "stop", "target": "video"})
             else:
                 await api.media_control({"action": "stop", "target": "mic"})
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
 
 

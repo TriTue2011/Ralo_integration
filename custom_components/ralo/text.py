@@ -10,7 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .bridge_core import valid_url
 from .const import CONF_HA_URL, DOMAIN
-from .entity import ZaloCallEntity
+from .entity import RaloEntity
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
@@ -19,7 +19,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
     add([HaUrlText(entry, rt)])
 
 
-class _PlainText(ZaloCallEntity, TextEntity):
+class _PlainText(RaloEntity, TextEntity):
     """Ô chữ thường lưu thẳng vào kho mặc định của thiết bị."""
     _attr_entity_category = EntityCategory.CONFIG
     _attr_native_min = 0

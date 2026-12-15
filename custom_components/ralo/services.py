@@ -1,7 +1,7 @@
-"""Đăng ký 96 service Zalo + ~260 API zca-js + make_call / end_call.
+"""Đăng ký 96 service Ralo + ~260 API gốc + make_call / end_call.
 
 Danh mục nằm trong catalog.json, SINH từ chính app
-(`zalo/zalo-pc-app/tools/gen_ha_catalog.py`) nên không bao giờ lệch với app.
+(`tools/gen_ha_catalog.py` của app Ralo) nên không bao giờ lệch với app.
 Bốn nhóm cách gọi: svc (POST /api/svc/<action>), chat (khung chat),
 view (danh bạ), acct (webhook/tài khoản do tích hợp tự trả lời).
 """
@@ -22,7 +22,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import ZaloCallApi, ZaloCallError
+from .api import RaloApi, RaloError
 from .bridge_core import entity_of_label
 from .call_voice import DEFAULT_GREETING, HELD_DEVICES, Claim, Plan, async_accept_video, async_apply_claim, explicit_devices, async_say, async_take_over, devices_for_mode, plan_from_service
 from .rules import MAX_NOTE_LEN, parse_tags, CALL_TYPES, CONNECT, CONNECT_PARTS, MAX_ANNOUNCE_REPEAT, VIDEO_REQUEST, ECHO as RULE_ECHO, parse_connect, RULES_KEY, RuleError, SCOPES, get_rules, normalize as normalize_rule, resolve as resolve_rule, validate_scope
@@ -49,19 +49,19 @@ def _load_catalog() -> list[dict]:
 _APP_AUDIO_KEYS = ("mic_gain", "speaker_gain", "echo_delay_min_ms", "echo_delay_max_ms", "echo_ratio")
 
 
-def _api(hass: HomeAssistant, call: ServiceCall) -> tuple[Any, ZaloCallApi]:
+def _api(hass: HomeAssistant, call: ServiceCall) -> tuple[Any, RaloApi]:
     runtimes = hass.data.get(DOMAIN, {})
     wanted = call.data.get("entry_id") or None      # blueprint truyền chuỗi rỗng khi không chọn tài khoản = mục đầu tiên (như trước)
     for eid, rt in runtimes.items():
         if hasattr(rt, "api") and (wanted is None or wanted == eid):
             return rt, rt.api
-    raise ServiceValidationError("Chưa có tích hợp Zalo Call nào đang chạy")
+    raise ServiceValidationError("Chưa có tích hợp Ralo nào đang chạy")
 
 
 async def _read_source(hass: HomeAssistant, src: str) -> tuple[str, bytes, str]:
     """Đọc tệp từ đường dẫn HA (phải nằm trong thư mục được phép) hoặc URL."""
     src = str(src).strip()
-    if src.startswith("media-source://"):                  # kho phương tiện của HA (kể cả giọng TTS): như zalo_bot cũ
+    if src.startswith("media-source://"):                  # kho phương tiện của HA (kể cả giọng TTS): như tích hợp cũ
         from homeassistant.components import media_source
         from homeassistant.components.media_player import async_process_play_media_url
         try:
@@ -124,7 +124,7 @@ RALO_CHE_DO = ("auto", "hai_phia", "phia_toi", "thu_hoi")
 
 
 def _ralo_auto_delete(d: dict) -> dict:
-    """Tự xoá RIÊNG của Ralo (thời gian bất kỳ, khác `ttl` của Zalo chỉ nhận mức cố định): `ralo_tu_xoa_sau` = số giây hoặc 90s/15m/2h/3d,
+    """Tự xoá RIÊNG của Ralo (thời gian bất kỳ, khác `ttl` của máy chủ chỉ nhận mức cố định): `ralo_tu_xoa_sau` = số giây hoặc 90s/15m/2h/3d,
     `ralo_che_do` = auto | hai_phia | phia_toi | thu_hoi. Trống/0 = không đặt. App kiểm định dạng thời lượng và báo lỗi nếu sai."""
     raw = d.get("ralo_tu_xoa_sau")
     val = str(raw).strip() if raw not in (None, False) else ""
@@ -133,12 +133,16 @@ def _ralo_auto_delete(d: dict) -> dict:
     mode = str(d.get("ralo_che_do") or "auto").strip().lower()
     if mode not in RALO_CHE_DO:
         raise ServiceValidationError("ralo_che_do phải là một trong: %s" % ", ".join(RALO_CHE_DO))
-    return {"ralo_tu_xoa_sau": val, "ralo_che_do": mode}
+    out = {"ralo_tu_xoa_sau": val, "ralo_che_do": mode}
+    # Báo giờ xoá cho người nhận: app ghi «🕒 Tự xoá lúc HH:MM» vào tin (hoặc gửi kèm một tin báo, cũng tự xoá cùng giờ).
+    if str(d.get("ralo_bao_gio_xoa", "")).strip().lower() in ("1", "true", "yes", "on"):
+        out["ralo_bao_gio_xoa"] = "true"
+    return out
 
 
-async def _send_video(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: str, d: dict) -> Any:
-    """Video THẬT (khung phát được, có chú thích) — làm như zalo_bot cũ (sendVideoByAccount): đọc nội dung video rồi để app TẢI LÊN Zalo.
-    Không đưa địa chỉ HA cho Zalo: địa chỉ đó hết hạn (media ký 1 giờ), tên tệp camera bị ghi đè mỗi lần, và máy người nhận phải với tới HA mỗi lần
+async def _send_video(hass: HomeAssistant, api: RaloApi, ttype: str, tid: str, d: dict) -> Any:
+    """Video THẬT (khung phát được, có chú thích) — làm như cách cũ (sendVideoByAccount): đọc nội dung video rồi để app TẢI LÊN máy chủ.
+    Không đưa địa chỉ HA cho máy chủ: địa chỉ đó hết hạn (media ký 1 giờ), tên tệp camera bị ghi đè mỗi lần, và máy người nhận phải với tới HA mỗi lần
     mở. App tự tách khung hình đầu của CHÍNH video làm ảnh bìa và đo kích thước, thời lượng; `thumbnail` (đường dẫn hoặc URL) chỉ để ghi đè ảnh bìa."""
     fn, data, mime = await _read_source(hass, str(d["file"]).strip())
     if not fn.lower().endswith(_VIDEO_EXTS):                  # URL không có đuôi: app nhận video theo đuôi tên tệp
@@ -158,8 +162,8 @@ async def _send_video(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: st
     return await api.thread_sendfile(ttype, tid, fn, data, mime, "file", d.get("recall_after"), fields or None, extra)
 
 
-async def _send_images(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: str, d: dict) -> Any:
-    """Nhiều ảnh MỘT LÚC thành một album (như zalo_bot cũ / zca-js): các ảnh jpg/png/webp cùng mang một groupLayoutId, idInGroup 0..N-1.
+async def _send_images(hass: HomeAssistant, api: RaloApi, ttype: str, tid: str, d: dict) -> Any:
+    """Nhiều ảnh MỘT LÚC thành một album (như cách cũ / bản web): các ảnh jpg/png/webp cùng mang một groupLayoutId, idInGroup 0..N-1.
     Đọc hết ảnh trước khi gửi để một ảnh hỏng không làm album gửi dở."""
     srcs = _split(d["files"])
     if not srcs:
@@ -173,8 +177,8 @@ async def _send_images(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: s
     return {"sent": len(items), "album": sum(1 for f in plan if f)}
 
 
-async def _send_quote(api: ZaloCallApi, ttype: str, tid: str, d: dict) -> Any:
-    """send_message có `quote` (như zalo_bot cũ: {content, uidFrom, msgId, cliMsgId, msgType, ts}): trả lời kèm trích dẫn bằng quote_message của app.
+async def _send_quote(api: RaloApi, ttype: str, tid: str, d: dict) -> Any:
+    """send_message có `quote` (như tích hợp cũ: {content, uidFrom, msgId, cliMsgId, msgType, ts}): trả lời kèm trích dẫn bằng quote_message của app.
     Kiểu chữ (đậm, màu…) không áp dụng cho tin trích dẫn."""
     q = d["quote"]
     if isinstance(q, str):
@@ -203,7 +207,7 @@ async def _send_quote(api: ZaloCallApi, ttype: str, tid: str, d: dict) -> Any:
     return await api.svc("quote_message", body)
 
 
-async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> Any:
+async def _do_chat(hass: HomeAssistant, api: RaloApi, e: dict, d: dict) -> Any:
     name = e["name"]
     tid = str(d["thread_id"])
     ttype = d.get("type") or "user"
@@ -218,7 +222,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
             return await _send_quote(api, ttype, tid, d)
         return await api.thread_send(ttype, tid, str(d["message"]), d.get("format"),
                                      d.get("auto_emphasis"), d.get("emoji"),
-                                     d.get("auto_emoji"), d.get("zalo_emoji"), d.get("style"), d.get("ai_markup"),
+                                     d.get("auto_emoji"), d.get("chat_emoji"), d.get("style"), d.get("ai_markup"),
                                      d.get("mentions"), d.get("recall_after"), d.get("ttl"), _ralo_auto_delete(d))
     if name == "send_link":
         return await api.thread_sendlink(ttype, tid, str(d["link"]),
@@ -226,7 +230,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
                                          _ralo_auto_delete(d))
     if name == "send_voice":
         text = str(d.get("message") or "").strip()
-        if text:                                           # chữ -> giọng đọc của TTS trong HA (như zalo_bot cũ; có chữ thì chữ thắng tệp)
+        if text:                                           # chữ -> giọng đọc của TTS trong HA (như cách cũ; có chữ thì chữ thắng tệp)
             try:
                 ext, data = await async_tts_audio(hass, text, d.get("tts_entity"), d.get("language"), d.get("options"))
             except Exception as err:  # noqa: BLE001 - lỗi TTS (không có thực thể, quá hạn…) thành lỗi dễ hiểu
@@ -242,7 +246,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
         return await _send_video(hass, api, ttype, tid, d)
     if name == "send_card":
         raise ServiceValidationError(
-            "send_card chưa hỗ trợ: app Zalo PC chưa có đường gửi danh thiếp")
+            "send_card chưa hỗ trợ: app Ralo chưa có đường gửi danh thiếp")
     if name in ("send_images_to_user", "send_images_to_group"):
         return await _send_images(hass, api, ttype, tid, d)
     # send_file / send_image / send_image_to_* / send_video
@@ -252,7 +256,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
     fields.update(_ralo_auto_delete(d))
     caption = str(d.get("message") or "").strip()
     if caption:
-        # Chú thích (như zalo_bot cũ / zca-js): ảnh đơn mang chú thích theo ảnh (desc); tệp khác thì tin chữ đi TRƯỚC rồi mới tới tệp.
+        # Chú thích (như cách cũ / bản web): ảnh đơn mang chú thích theo ảnh (desc); tệp khác thì tin chữ đi TRƯỚC rồi mới tới tệp.
         if kind == "photo" and is_album_photo(fn, mime):
             fields["desc"] = caption
         else:
@@ -260,7 +264,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
     return await api.thread_sendfile(ttype, tid, fn, data, mime, kind, d.get("recall_after"), fields or None)
 
 
-async def _do_acct(hass, rt, api: ZaloCallApi, e: dict, d: dict) -> Any:
+async def _do_acct(hass, rt, api: RaloApi, e: dict, d: dict) -> Any:
     name = e["name"]
     status = rt.coordinator.data["status"] if rt.coordinator.data else await api.status()
     if name in ("get_logged_accounts", "get_account_details"):
@@ -285,10 +289,10 @@ async def _do_acct(hass, rt, api: ZaloCallApi, e: dict, d: dict) -> Any:
     if name == "get_login_qr":
         return await api.qr_new()
     raise ServiceValidationError(
-        "%s không áp dụng: app Zalo PC dùng một tài khoản và không có proxy" % name)
+        "%s không áp dụng: app Ralo dùng một tài khoản và không có proxy" % name)
 
 
-async def _sticker_by_keyword(api: ZaloCallApi, d: dict) -> dict:
+async def _sticker_by_keyword(api: RaloApi, d: dict) -> dict:
     """send_sticker: co sticker_id thi gui thang; khong thi bat buoc co keyword -> search_sticker roi chon (first | random)."""
     if d.get("sticker_id"):
         return {k: v for k, v in d.items() if k not in ("keyword", "pick")}
@@ -330,7 +334,7 @@ def _make_handler(hass: HomeAssistant, e: dict) -> Callable:
         rt, api = _api(hass, call)
         d = {k: v for k, v in call.data.items() if k != "entry_id"}
         extra_keys = unknown_keys(d, {f["key"] for f in e["fields"]})
-        if extra_keys:                       # trước đây bị bỏ lặng lẽ (ttl, quote, thumbnail_url của zalo_bot cũ biến mất không dấu vết)
+        if extra_keys:                       # trước đây bị bỏ lặng lẽ (ttl, quote, thumbnail_url của tích hợp cũ biến mất không dấu vết)
             _LOGGER.warning("%s: bỏ qua khoá không có trong dịch vụ này: %s", e["name"], ", ".join(extra_keys))
         try:
             if e["name"] == "get_stickers" and d.get("query"):
@@ -342,7 +346,7 @@ def _make_handler(hass: HomeAssistant, e: dict) -> Callable:
                 # «auto» theo ngữ cảnh: có mục auto/emoji thì nhờ trợ lý đánh dấu; app chỉ nhận khi chữ không đổi (không thì dùng quy tắc cứng).
                 smart = d.pop("ai_style", None)
                 smart = bool(rt.defaults.get(CONF_TEXT_AI_SMART)) if smart in (None, "") else (str(smart).strip().lower() not in ("false", "0", "off", "no"))
-                if smart and not d.get("quote") and str(d.get("format") or "plain") in ("plain", "markdown") and not d.get("emoji") and not d.get("zalo_emoji"):
+                if smart and not d.get("quote") and str(d.get("format") or "plain") in ("plain", "markdown") and not d.get("emoji") and not d.get("chat_emoji"):
                     markup = await async_markup_for(hass, rt.defaults, str(d.get("message") or ""), d.get("style"), d.get("auto_emoji"))
                     if markup:
                         d["ai_markup"] = markup
@@ -356,7 +360,7 @@ def _make_handler(hass: HomeAssistant, e: dict) -> Callable:
                                    else "groups", contacts)
             else:
                 res = await _do_acct(hass, rt, api, e, d)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
     return handler
@@ -379,7 +383,7 @@ def _schema(e: dict) -> vol.Schema:
         fields[key] = _ANY
     known = {f["key"] for f in e["fields"]}
     inner = vol.Schema(fields, extra=vol.ALLOW_EXTRA)
-    return vol.All(lambda data: rename_aliases(e["name"], data, known), inner)       # tên trường zalo_bot cũ -> tên của ralo
+    return vol.All(lambda data: rename_aliases(e["name"], data, known), inner)       # tên trường tích hợp cũ -> tên của ralo
 
 
 _PART_LABEL = {"mic": "Mic", "speaker": "Loa", "camera": "Camera"}
@@ -387,7 +391,7 @@ _PART_LABEL = {"mic": "Mic", "speaker": "Loa", "camera": "Camera"}
 
 def _require_devices(fields: dict[str, str], video: bool, silent_ok: bool) -> None:
     """Cuộc gọi đi THƯỜNG (không lời nhắn / AI / cảnh báo) mà KHÔNG khai thiết bị và cũng chưa đặt mặc định thì báo lỗi, không gọi một cuộc im lặng / hình đen mà người dùng không để ý.
-    Thứ tự nguồn thiết bị: ô khai trong lần gọi dịch vụ → quy tắc automation (cuộc gọi ĐẾN) → thiết bị mặc định trên thiết bị «Zalo Call». ``connect_now`` = [] (chủ động trống) xin gọi
+    Thứ tự nguồn thiết bị: ô khai trong lần gọi dịch vụ → quy tắc automation (cuộc gọi ĐẾN) → thiết bị mặc định trên thiết bị «Ralo». ``connect_now`` = [] (chủ động trống) xin gọi
     im lặng. Gọi video thì cần camera; gọi thoại cần mic hoặc loa."""
     if silent_ok:
         return
@@ -395,7 +399,7 @@ def _require_devices(fields: dict[str, str], video: bool, silent_ok: bool) -> No
     missing = (["Camera"] if video and not have["camera"] else []) + ([] if have["mic"] or have["speaker"] else ["mic hoặc loa"])
     if missing:
         raise ServiceValidationError(
-            "Chưa có thiết bị để nối: %s. Điền ô tương ứng trong lời gọi, hoặc chọn thiết bị mặc định trên thiết bị «Zalo Call» (Mic / Loa / Camera). "
+            "Chưa có thiết bị để nối: %s. Điền ô tương ứng trong lời gọi, hoặc chọn thiết bị mặc định trên thiết bị «Ralo» (Mic / Loa / Camera). "
             "Muốn gọi im lặng thì để ô «Thiết bị nhà dùng NGAY khi người nhận nghe máy» trống (connect_now: [])." % ", ".join(missing))
 
 
@@ -416,8 +420,8 @@ def _schema_keys(schema: Any) -> set[str]:
 
 
 def _with_recipient(hass: HomeAssistant, schema: Any) -> Any:
-    """Ô ``recipient``: chọn NGƯỜI hoặc NHÓM từ danh bạ (thực thể notify «Zalo Call <tên>») thay cho việc dán threadID. Người KHÔNG có trong danh bạ vẫn nhập tay ``thread_id``
-    (mã Zalo; người lạ chỉ cần biết mã hoặc tìm bằng số điện thoại qua «Tìm người»). Giải trước khi kiểm schema nên ô bắt buộc ``thread_id`` vẫn thoả; ô khai tường minh luôn thắng."""
+    """Ô ``recipient``: chọn NGƯỜI hoặc NHÓM từ danh bạ (thực thể notify «Ralo <tên>») thay cho việc dán threadID. Người KHÔNG có trong danh bạ vẫn nhập tay ``thread_id``
+    (mã người nhận; người lạ chỉ cần biết mã hoặc tìm bằng số điện thoại qua «Tìm người»). Giải trước khi kiểm schema nên ô bắt buộc ``thread_id`` vẫn thoả; ô khai tường minh luôn thắng."""
     keys = _schema_keys(schema)
     if "thread_id" not in keys:
         return schema
@@ -430,7 +434,7 @@ def _with_recipient(hass: HomeAssistant, schema: Any) -> Any:
         st = hass.states.get(str(rid))
         tid = str((st.attributes.get("thread_id") if st is not None else "") or "").strip()
         if not tid.isdigit():
-            raise vol.Invalid("Không tìm thấy người/nhóm «%s»: chọn một thực thể notify của Zalo Call (danh bạ) hoặc nhập thread_id." % rid)
+            raise vol.Invalid("Không tìm thấy người/nhóm «%s»: chọn một thực thể notify của Ralo (danh bạ) hoặc nhập thread_id." % rid)
         out.setdefault("thread_id", tid)
         if "type" in keys and st is not None and st.attributes.get("type"):
             out.setdefault("type", st.attributes["type"])
@@ -477,7 +481,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
                                          call.data.get("srtp"),
                                          call.data.get("extend_profile"),
                                          fields)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         _register_voice_plan(rt, (res or {}).get("call_id"), plan)
         return {"result": res}
@@ -490,7 +494,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         try:
             fields = await rt.bridge.async_call_fields(override)
             res = await api.call_answer(call.data.get("call_id"), fields)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         _register_voice_plan(rt, (res or {}).get("call_id") or call.data.get("call_id"), plan)
         return {"result": res}
@@ -514,7 +518,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
             ctype = _call_type(data, plan)
             plan.video = ctype == "video"
             res = await api.call_request(thread, ctype, data.get("peer_name", ""), None, None, fields)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         _register_voice_plan(rt, (res or {}).get("call_id"), plan)
         return {"result": res}
@@ -638,11 +642,11 @@ async def async_register_services(hass: HomeAssistant) -> None:
                 "tags": {k: _show(v) for k, v in r["tags"].items()}, "contact_meta": {k: dict(v) for k, v in r["contact_meta"].items()}}
 
     async def list_contacts(call: ServiceCall) -> dict:
-        """Danh bạ Zalo của app (id + tên) để lấy threadID cho set_rule."""
+        """Danh bạ của app (id + tên) để lấy threadID cho set_rule."""
         _, api = _api(hass, call)
         try:
             data = await api.contacts() or {}
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         pick = lambda part: [{"id": str(r.get("id")), "name": str(r.get("name") or "")} for r in (data.get(part) or {}).get("rows", [])]  # noqa: E731
         return {"friends": pick("friends"), "groups": pick("groups")}
@@ -654,7 +658,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         client = call.data.get("client")                       # bộ của kiểu đăng nhập nào (bỏ trống = kiểu đang dùng)
         try:                                                 # độ to mic/loa và chống vọng nằm ở APP (cùng nơi WebUI ghi): đọc thẳng từ đó
             state = await api.devices_state(client)
-        except ZaloCallError:
+        except RaloError:
             state = {}
         app = state.get("devices") or {}
         out.update({k: app.get(k) for k in _APP_AUDIO_KEYS if k in app})
@@ -666,7 +670,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         rt, _ = _api(hass, call)
         try:
             return await async_take_over(rt, call.data.get("call_id"))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
 
     async def accept_video(call: ServiceCall) -> dict:
@@ -677,10 +681,10 @@ async def async_register_services(hass: HomeAssistant) -> None:
             if call_id in (None, ""):
                 active = (await api.calls() or {}).get("active")
                 if not active or active.get("status") != "answered":
-                    raise ZaloCallError("Không có cuộc gọi nào đang nói")
+                    raise RaloError("Không có cuộc gọi nào đang nói")
                 call_id = active["call_id"]
             await async_accept_video(rt, call_id, call.data.get("camera") or "")
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"call_id": str(call_id), "accepted": True, "camera": bool(call.data.get("camera"))}
 
@@ -696,7 +700,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
                 call_id = active["call_id"]
             await async_say(hass, api, str(call_id), str(call.data["message"]), call.data.get("tts_engine"),
                             call.data.get("language"), wait=bool(call.data.get("wait", True)), restore_mic=True)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"call_id": call_id}
 
@@ -704,7 +708,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         _, api = _api(hass, call)
         try:
             res = await api.call_reject(call.data.get("call_id"))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -713,10 +717,10 @@ async def async_register_services(hass: HomeAssistant) -> None:
         try:
             res = await api.voice_to_text(str(call.data["url"]),
                                           float(call.data.get("wait", 25)))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         if res.get("done") and res.get("error"):
-            raise HomeAssistantError("Zalo AI không chuyển được giọng nói (mã %s)"
+            raise HomeAssistantError("AI máy chủ không chuyển được giọng nói (mã %s)"
                                      % res["error"])
         return {"req_id": res.get("req_id"), "done": bool(res.get("done")),
                 "text": res.get("text", "")}
@@ -794,7 +798,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         _, api = _api(hass, call)
         try:
             res = await api.call_end(call.data.get("call_id"))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -805,31 +809,31 @@ async def async_register_services(hass: HomeAssistant) -> None:
                 await ent.async_refresh_now()
 
     async def login_qr(call: ServiceCall) -> dict:
-        """Đăng nhập Zalo bằng mã QR theo kiểu `type` (web | pc; bỏ trống = giữ kiểu hiện tại). Mã hiện ở thực thể ảnh «Mã QR đăng nhập»."""
+        """Đăng nhập tài khoản bằng mã QR theo kiểu `type` (web | pc; bỏ trống = giữ kiểu hiện tại). Mã hiện ở thực thể ảnh «Mã QR đăng nhập»."""
         rt, api = _api(hass, call)
         try:
             client = qr_login.normalize_client(call.data.get("type"))
         except ValueError as err:
             raise ServiceValidationError(str(err)) from err
         if qr_login.logged_in(rt.coordinator.data) is True and not call.data.get("force"):
-            raise ServiceValidationError("Zalo đang đăng nhập. Hãy đăng xuất trước (dịch vụ ralo.logout), hoặc đặt force: true để đăng nhập lại.")
+            raise ServiceValidationError("Tài khoản đang đăng nhập. Hãy đăng xuất trước (dịch vụ ralo.logout), hoặc đặt force: true để đăng nhập lại.")
         try:
             await api.qr_new(client)
             await _refresh_qr_entity(call.data.get("entry_id") or None)
             await rt.coordinator.async_request_refresh()
             status = await api.qr_status()
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"ok": True, **qr_login.attributes(status)}
 
-    async def logout_zalo(call: ServiceCall) -> dict:
-        """Đăng xuất Zalo (xóa phiên Zalo của app, về màn hình QR); không đụng tài khoản/mật khẩu đăng nhập app."""
+    async def logout_account(call: ServiceCall) -> dict:
+        """Đăng xuất tài khoản (xóa phiên của app, về màn hình QR); không đụng tài khoản/mật khẩu đăng nhập app."""
         rt, api = _api(hass, call)
         try:
-            await api.zalo_logout()
+            await api.account_logout()
             await _refresh_qr_entity(call.data.get("entry_id") or None)
             await rt.coordinator.async_request_refresh()
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"ok": True}
 
@@ -839,7 +843,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         for eid, rt in hass.data.get(DOMAIN, {}).items():
             if hasattr(rt, "api") and (wanted is None or wanted == eid):
                 return eid, rt, rt.api
-        raise ServiceValidationError("Chưa có tích hợp Zalo Call nào đang chạy")
+        raise ServiceValidationError("Chưa có tích hợp Ralo nào đang chạy")
 
     async def get_app_settings(call: ServiceCall) -> dict:
         """Đọc MỌI cài đặt của app (webhook, thiết bị, lưu trữ, proxy, bảo mật, đồng bộ lịch sử, tài khoản app) + cài đặt phía HA. Bí mật bị che trừ khi reveal_secrets."""
@@ -854,7 +858,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         for sec in sections:
             try:
                 raw[sec] = await fetch[sec]()
-            except ZaloCallError as err:                       # một mục lỗi không làm hỏng cả bản đọc
+            except RaloError as err:                       # một mục lỗi không làm hỏng cả bản đọc
                 raw[sec] = err
         entry = hass.config_entries.async_get_entry(eid)
         data = dict(entry.data) if entry is not None else {}
@@ -874,7 +878,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
                 "proxy": api.proxy_action, "security": api.security_action}[section]
         try:
             res = await send(values)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         if section == "webhooks" and isinstance(res, dict) and "config" in res:
             res = dict(res, config=app_settings.mask_webhooks(res["config"]))        # phản hồi không lộ mã webhook
@@ -891,7 +895,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError(str(err)) from err
         try:
             res = await api.change_app_password(old, new)
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(app_settings.password_error_text(str(err))) from err
         entry = hass.config_entries.async_get_entry(eid)
         if entry is not None:
@@ -903,7 +907,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         _, _, api = _entry_and_api(call)
         try:
             return {"result": await api.webhook_test(call.data["kind"])}
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
 
     async def _camera_url(rt, call: ServiceCall) -> str:
@@ -926,7 +930,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         url = await _camera_url(rt, call)
         try:
             res = await api.upgrade_video(_call_body(call, **({"camera_url": url} if url else {})))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -937,7 +941,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
             res = await api.media_control(_call_body(
                 call, action="start", target="video",
                 **({"camera_url": url} if url else {})))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -945,7 +949,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         _, api = _api(hass, call)
         try:
             res = await api.media_control(_call_body(call, action="stop", target="video"))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -959,7 +963,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         try:
             res = await api.media_control(_call_body(
                 call, action="start", target="mic", mic_url=url, mic_format=fmt))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -967,7 +971,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         _, api = _api(hass, call)
         try:
             res = await api.media_control(_call_body(call, action="stop", target="mic"))
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
         return {"result": res}
 
@@ -993,7 +997,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
                     other = hi if lo in app_patch else lo
                     app_patch[other] = cur.get(other) if isinstance(cur.get(other), (int, float)) else (750 if other == hi else 300)
                 await api.devices_set(app_patch)
-            except ZaloCallError as err:
+            except RaloError as err:
                 raise HomeAssistantError(str(err)) from err
         await rt.bridge.async_push_defaults()
 
@@ -1188,7 +1192,7 @@ async def async_register_services(hass: HomeAssistant) -> None:
         schema=vol.Schema({vol.Optional("entry_id"): cv.string, vol.Optional("type"): vol.In(list(qr_login.CLIENTS)), vol.Optional("force", default=False): cv.boolean}),
         supports_response=SupportsResponse.OPTIONAL)
     _register(
-        DOMAIN, "logout", logout_zalo,
+        DOMAIN, "logout", logout_account,
         schema=vol.Schema({vol.Optional("entry_id"): cv.string}),
         supports_response=SupportsResponse.OPTIONAL)
     _register(

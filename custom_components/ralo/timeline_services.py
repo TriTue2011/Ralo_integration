@@ -12,7 +12,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import ZaloCallError
+from .api import RaloError
 from .const import DOMAIN
 
 MAX_IMAGE = 15 * 1024 * 1024
@@ -98,7 +98,7 @@ def async_register_timeline_services(hass, api_for_call):
     async def options(call):
         try:
             return await api(call).timeline_post_options()
-        except ZaloCallError as err:
+        except RaloError as err:
             raise HomeAssistantError(str(err)) from err
 
     async def post(call):
@@ -114,7 +114,7 @@ def async_register_timeline_services(hass, api_for_call):
                 if "typo_preset" in body or body.get("checkin"):
                     raise _invalid("timeline_photo_options")
             result = await client.timeline_post(body, image)
-        except (ZaloCallError, aiohttp.ClientError, OSError, TimeoutError) as err:
+        except (RaloError, aiohttp.ClientError, OSError, TimeoutError) as err:
             raise HomeAssistantError(str(err)) from err
         return {**result, "fid": result.get("feed_id")}
 

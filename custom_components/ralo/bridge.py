@@ -1,4 +1,4 @@
-"""Cầu nối thiết bị cuộc gọi giữa app Zalo và Home Assistant.
+"""Cầu nối thiết bị cuộc gọi giữa app Ralo và Home Assistant.
 
 - Loa: app phát WAV liên tục (GET /api/call/audio/out/<token>); ta bảo
   `media_player.play_media` tới loa đã chọn nên thiết bị nào là media_player
@@ -26,7 +26,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.debounce import Debouncer
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from .api import ZaloCallApi, ZaloCallError
+from .api import RaloApi, RaloError
 from . import echo_policy
 from .bridge_core import (PushPolicy, audio_out_url, candidates, dahua_mic_url, device_of_url, dosen_mic_url, echo_guard_on, speaker_kind,
                           entity_of_label, explicit_off, host_of, intercom_url,
@@ -62,7 +62,7 @@ class _Running:
 
 class CallAudioBridge:
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry,
-                 api: ZaloCallApi, defaults: DeviceDefaults) -> None:
+                 api: RaloApi, defaults: DeviceDefaults) -> None:
         self.hass, self.entry, self.api, self.defaults = hass, entry, api, defaults
         self._pending: dict[str, tuple[float, dict]] = {}
         self._running: dict[str, _Running] = {}
@@ -350,7 +350,7 @@ class CallAudioBridge:
             thieu.append("mic")
         try:
             await self.api.devices_set(payload)
-        except ZaloCallError as err:
+        except RaloError as err:
             self.policy.pushed(False)
             _LOGGER.warning("Khong dua duoc thiet bi mac dinh cho app (se thu lai): %s", err)
             return
@@ -398,7 +398,7 @@ class CallAudioBridge:
                 if url:
                     speaker.append({"id": st.entity_id, "name": st.name, "url": url, "format": "auto"})
             await self.api.ha_devices_set({"mic": mic, "speaker": speaker, "camera": camera})
-        except (ZaloCallError, HomeAssistantError, ValueError) as err:
+        except (RaloError, HomeAssistantError, ValueError) as err:
             _LOGGER.debug("Khong dua duoc danh sach thiet bi HA cho WebUI: %s", err)
 
     # -- loa -----------------------------------------------------------------
@@ -423,7 +423,7 @@ class CallAudioBridge:
             return devices          # loa truc tiep: app tu day tieng vao bo dam, khong qua play_media
         try:
             media = await self.api.call_media_status(call_id)
-        except ZaloCallError as err:
+        except RaloError as err:
             _LOGGER.warning("Khong lay duoc media cuoc goi %s: %s", key, err)
             return devices
         token = (media or {}).get("audio_token")

@@ -1,5 +1,5 @@
-"""Tên người gọi để ĐỌC ra loa: tên trong quy tắc → tên đã lưu trong danh bạ Zalo (tra theo thread_id) → tên Zalo trong sự kiện → «người lạ»/«một người».
-Không bao giờ đọc một dãy số thuần (mã Zalo): sự kiện cuộc gọi đến thường có caller_name rỗng nên `peer` chính là mã số."""
+"""Tên người gọi để ĐỌC ra loa: tên trong quy tắc → tên đã lưu trong danh bạ (tra theo thread_id) → tên trong sự kiện → «người lạ»/«một người».
+Không bao giờ đọc một dãy số thuần (mã định danh): sự kiện cuộc gọi đến thường có caller_name rỗng nên `peer` chính là mã số."""
 from __future__ import annotations
 
 from typing import Any

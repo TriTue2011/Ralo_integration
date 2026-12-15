@@ -1,4 +1,4 @@
-"""Đọc/ghi MỌI cài đặt của app Zalo Call từ Home Assistant (thuần Python, không phụ thuộc HA để kiểm thử riêng).
+"""Đọc/ghi MỌI cài đặt của app Ralo từ Home Assistant (thuần Python, không phụ thuộc HA để kiểm thử riêng).
 
 Mục đích: sau này có thể chạy app KHÔNG có WebUI (máy cấu hình yếu) mà vẫn cấu hình được toàn bộ từ HA. App giữ mọi cài đặt sau cổng đăng nhập
 của nó; module này chỉ gom/che bí mật/kiểm tra mục hợp lệ. Mật khẩu app là BĂM trong app nên KHÔNG đọc ngược được: HA chỉ biết mật khẩu nó đang dùng để đăng nhập."""
@@ -91,7 +91,7 @@ def check_password_change(old: Any, new: Any) -> tuple[str, str]:
 
 PASSWORD_ERRORS = {
     "sai_mat_khau_cu": "Mật khẩu cũ không đúng",
-    "managed_by_env": "Mật khẩu app đang được đặt bằng biến môi trường (ZALO_PC_APP_PASSWORD_HASH) nên không đổi được từ đây — hãy đổi biến đó rồi khởi động lại app",
+    "managed_by_env": "Mật khẩu app đang được đặt bằng biến môi trường của máy chủ nên không đổi được từ đây — hãy đổi biến đó rồi khởi động lại app",
     "qua_nhieu_lan_sai": "Nhập sai quá nhiều lần, app khóa tạm — thử lại sau 15 phút",
     "app_chua_cau_hinh": "App chưa cấu hình tài khoản đăng nhập",
 }
