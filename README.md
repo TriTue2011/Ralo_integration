@@ -68,6 +68,19 @@ Hoặc từ Home Assistant: dịch vụ `ralo.login_qr` (`type: pc` / `web`) r�
 Mọi dịch vụ `ralo.*` (gọi, nhắn tin, ảnh/tệp, quy tắc, AI, cài đặt app…) hiện đủ mô tả và ô nhập ở **Công cụ nhà phát triển → Hành động**.
 Blueprint mẫu ở kho [Blueprint](https://github.com/TriTue2011/Blueprint) của cùng tác giả.
 
+### Lưu ý tự xoá (Ralo) — `ralo_tu_xoa_sau` + `ralo_che_do`
+
+| Chế độ | Nhóm | Chat riêng |
+|---|---|---|
+| `hai_phia` | Xoá cho mọi người. **Tin của chính tài khoản gửi: thành viên thường cũng xoá được** (không cần trưởng/phó nhóm). Tin của người khác mới cần quyền trưởng/phó nhóm. Máy chủ từ chối thì giữ nguyên tin. | Không có xoá hai phía — job báo lỗi; dùng `thu_hoi`. |
+| `auto` | Thử xoá cho mọi người, không được thì chỉ phía tôi. | Chỉ phía tôi. |
+| `thu_hoi` | Thu hồi tin của mình (người khác thấy «tin đã thu hồi»), trong hạn máy chủ cho phép. | Như nhóm — đây là cách duy nhất để tin biến mất ở cả hai bên. |
+| `phia_toi` | Chỉ xoá phía tôi + khỏi kho Ralo. | Như nhóm. |
+
+Đã thử thật 15/12: tài khoản chỉ là thành viên (không phải trưởng/phó nhóm) gửi tin cảnh báo camera vào nhóm với `ralo_che_do: hai_phia` → tin bị xoá cho mọi người đúng giờ. Cần máy chủ Ralo từ bản 0.2.52-th1215i (bản cũ báo lỗi -219 «Invalid data»).
+
+`ralo_bao_gio_xoa: true` ghi thêm «🕒 Tự xoá lúc HH:MM» cho người nhận thấy (tin chữ: nối vào cuối; ảnh/video/tệp: gửi thêm một tin báo, tin báo cũng tự xoá cùng lúc).
+
 ## Báo lỗi
 
 [Issues](https://github.com/TriTue2011/Ralo_integration/issues). Khi báo lỗi kèm phiên bản tích hợp, phiên bản máy chủ và đoạn nhật ký (che mật khẩu/token).
