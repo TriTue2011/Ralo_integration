@@ -120,6 +120,22 @@ def _split(value: Any) -> list[str]:
 _VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".3gp")
 
 
+RALO_CHE_DO = ("auto", "hai_phia", "phia_toi", "thu_hoi")
+
+
+def _ralo_auto_delete(d: dict) -> dict:
+    """Tự xoá RIÊNG của Ralo (thời gian bất kỳ, khác `ttl` của Zalo chỉ nhận mức cố định): `ralo_tu_xoa_sau` = số giây hoặc 90s/15m/2h/3d,
+    `ralo_che_do` = auto | hai_phia | phia_toi | thu_hoi. Trống/0 = không đặt. App kiểm định dạng thời lượng và báo lỗi nếu sai."""
+    raw = d.get("ralo_tu_xoa_sau")
+    val = str(raw).strip() if raw not in (None, False) else ""
+    if val in ("", "0"):
+        return {}
+    mode = str(d.get("ralo_che_do") or "auto").strip().lower()
+    if mode not in RALO_CHE_DO:
+        raise ServiceValidationError("ralo_che_do phải là một trong: %s" % ", ".join(RALO_CHE_DO))
+    return {"ralo_tu_xoa_sau": val, "ralo_che_do": mode}
+
+
 async def _send_video(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: str, d: dict) -> Any:
     """Video THẬT (khung phát được, có chú thích) — làm như zalo_bot cũ (sendVideoByAccount): đọc nội dung video rồi để app TẢI LÊN Zalo.
     Không đưa địa chỉ HA cho Zalo: địa chỉ đó hết hạn (media ký 1 giờ), tên tệp camera bị ghi đè mỗi lần, và máy người nhận phải với tới HA mỗi lần
@@ -133,7 +149,7 @@ async def _send_video(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: st
     if thumb:
         tfn, tdata, tmime = await _read_source(hass, thumb)
         extra = {"thumb": (tfn, tdata, tmime)}
-    fields: dict[str, Any] = {}
+    fields: dict[str, Any] = dict(_ralo_auto_delete(d))
     if d.get("ttl"):
         fields["ttl"] = int(float(d["ttl"]))
     caption = str(d.get("message") or "").strip()
@@ -151,6 +167,7 @@ async def _send_images(hass: HomeAssistant, api: ZaloCallApi, ttype: str, tid: s
     items = [await _read_source(hass, s) for s in srcs]
     plan = album_plan([(fn, mime) for fn, _data, mime in items], int(time.time() * 1000))
     ttl = {"ttl": int(float(d["ttl"]))} if d.get("ttl") else {}
+    ttl.update(_ralo_auto_delete(d))
     for (fn, data, mime), fields in zip(items, plan):
         await api.thread_sendfile(ttype, tid, fn, data, mime, "photo", d.get("recall_after"), {**ttl, **(fields or {})} or None)
     return {"sent": len(items), "album": sum(1 for f in plan if f)}
@@ -196,14 +213,17 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
         ttype = "group"
     if name == "send_message":
         if d.get("quote"):
+            if _ralo_auto_delete(d):
+                raise ServiceValidationError("Tin trả lời kèm trích dẫn (quote) chưa hỗ trợ tự xoá Ralo — bỏ ralo_tu_xoa_sau hoặc bỏ quote")
             return await _send_quote(api, ttype, tid, d)
         return await api.thread_send(ttype, tid, str(d["message"]), d.get("format"),
                                      d.get("auto_emphasis"), d.get("emoji"),
                                      d.get("auto_emoji"), d.get("zalo_emoji"), d.get("style"), d.get("ai_markup"),
-                                     d.get("mentions"), d.get("recall_after"), d.get("ttl"))
+                                     d.get("mentions"), d.get("recall_after"), d.get("ttl"), _ralo_auto_delete(d))
     if name == "send_link":
         return await api.thread_sendlink(ttype, tid, str(d["link"]),
-                                         str(d.get("message") or ""), d.get("recall_after"), str(d.get("thumbnail") or ""), d.get("ttl"))
+                                         str(d.get("message") or ""), d.get("recall_after"), str(d.get("thumbnail") or ""), d.get("ttl"),
+                                         _ralo_auto_delete(d))
     if name == "send_voice":
         text = str(d.get("message") or "").strip()
         if text:                                           # chữ -> giọng đọc của TTS trong HA (như zalo_bot cũ; có chữ thì chữ thắng tệp)
@@ -217,7 +237,7 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
             fn, data, mime = await _read_source(hass, d["file"])
         else:
             raise ServiceValidationError("send_voice cần `message` (chữ để TTS đọc) hoặc `file` (tệp, URL hoặc media-source://)")
-        return await api.thread_sendvoice(ttype, tid, fn, data, mime, d.get("recall_after"))
+        return await api.thread_sendvoice(ttype, tid, fn, data, mime, d.get("recall_after"), _ralo_auto_delete(d) or None)
     if name == "send_video":
         return await _send_video(hass, api, ttype, tid, d)
     if name == "send_card":
@@ -229,13 +249,14 @@ async def _do_chat(hass: HomeAssistant, api: ZaloCallApi, e: dict, d: dict) -> A
     kind = "photo" if "image" in name else "file"
     fn, data, mime = await _read_source(hass, d["file"])
     fields: dict[str, Any] = {"ttl": int(float(d["ttl"]))} if d.get("ttl") else {}
+    fields.update(_ralo_auto_delete(d))
     caption = str(d.get("message") or "").strip()
     if caption:
         # Chú thích (như zalo_bot cũ / zca-js): ảnh đơn mang chú thích theo ảnh (desc); tệp khác thì tin chữ đi TRƯỚC rồi mới tới tệp.
         if kind == "photo" and is_album_photo(fn, mime):
             fields["desc"] = caption
         else:
-            await api.thread_send(ttype, tid, caption, recall_after=d.get("recall_after"), ttl=d.get("ttl"))
+            await api.thread_send(ttype, tid, caption, recall_after=d.get("recall_after"), ttl=d.get("ttl"), extra=_ralo_auto_delete(d))
     return await api.thread_sendfile(ttype, tid, fn, data, mime, kind, d.get("recall_after"), fields or None)
 
 

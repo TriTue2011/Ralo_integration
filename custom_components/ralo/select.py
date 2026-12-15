@@ -39,6 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry,
         AiOptionSelect(entry, rt, CONF_AI_FORMAT, "AI: định dạng chữ", "mdi:format-text", AI_FORMATS),
         AiOptionSelect(entry, rt, CONF_AI_EMPHASIS, "AI: nhấn mạnh số", "mdi:palette", AI_EMPHASIS),
         *[AiOptionSelect(entry, rt, key, name, icon, TEXT_STYLE_KEYS[key][1]) for key, name, icon in _TEXT_STYLE_SELECTS],
+        ZaloTtlExpiredSelect(hass, entry, rt),
     ])
 
 
@@ -110,3 +111,51 @@ class AiOptionSelect(ZaloCallEntity, SelectEntity):
 
     async def async_added_to_hass(self) -> None:
         self.async_on_remove(self._rt.defaults.add_listener(self.async_write_ha_state))
+
+
+_TTL_POLICY = {"keep": "Giữ lại (ẩn, xem lại được)", "delete": "Xoá hẳn"}
+
+
+class ZaloTtlExpiredSelect(ZaloCallEntity, SelectEntity):
+    """Tin đã hết hạn tự xoá của Zalo: giữ lại trong kho Ralo (ẩn như app, bật «hiện tin đã hết hạn» để xem) hay xoá hẳn khỏi kho Ralo.
+    Cài đặt THEO TÀI KHOẢN, lưu ở app (/api/settings/zalo_ttl_expired). Chọn «Xoá hẳn» là xoá ngay mọi tin đã hết hạn — không đảo ngược.
+    Không ảnh hưởng tự xoá riêng của Ralo (ralo_tu_xoa_sau). App cũ chưa có API ⇒ ô này «không khả dụng»."""
+    _attr_entity_category = EntityCategory.CONFIG
+    _attr_icon = "mdi:timer-sand-complete"
+    _attr_name = "Tin hết hạn tự xoá (Zalo)"
+    _attr_options = list(_TTL_POLICY.values())
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, rt) -> None:
+        super().__init__(entry, "zalo_ttl_expired_policy")
+        self._hass, self._rt = hass, rt
+        self._policy: str | None = None
+
+    @property
+    def available(self) -> bool:
+        return self._policy in _TTL_POLICY
+
+    @property
+    def current_option(self) -> str | None:
+        return _TTL_POLICY.get(self._policy or "")
+
+    async def _refresh(self, *_: object) -> None:
+        try:
+            res = await self._rt.api.zalo_ttl_expired()
+        except Exception:  # noqa: BLE001 - app cũ (404) hoặc mất kết nối: ô thành «không khả dụng», thử lại sau
+            res = None
+        policy = (res or {}).get("policy") if isinstance(res, dict) else None
+        if policy != self._policy:
+            self._policy = policy
+            self.async_write_ha_state()
+
+    async def async_select_option(self, option: str) -> None:
+        want = next((k for k, v in _TTL_POLICY.items() if v == option), None)
+        if want is None:
+            return
+        res = await self._rt.api.set_zalo_ttl_expired(want)
+        self._policy = (res or {}).get("policy", want) if isinstance(res, dict) else want
+        self.async_write_ha_state()
+
+    async def async_added_to_hass(self) -> None:
+        await self._refresh()
+        self.async_on_remove(async_track_time_interval(self._hass, self._refresh, REFRESH))

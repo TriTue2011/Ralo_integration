@@ -109,6 +109,14 @@ class ZaloCallApi:
     async def mobile_id_map(self) -> dict:
         return await self._request("GET", "/api/mobile/id-map")
 
+    async def zalo_ttl_expired(self) -> dict:
+        """Cách xử lý tin đã hết hạn tự xoá của Zalo (theo tài khoản): {"policy": "keep" | "delete"}."""
+        return await self._request("GET", "/api/settings/zalo_ttl_expired")
+
+    async def set_zalo_ttl_expired(self, policy: str) -> dict:
+        """keep = giữ lại trong kho Ralo (ẩn như app, xem lại được); delete = xoá hẳn tin hết hạn khỏi kho Ralo (không đảo ngược)."""
+        return await self._request("POST", "/api/settings/zalo_ttl_expired", json={"policy": policy})
+
     # -- 96 service ---------------------------------------------------------
     async def svc(self, action: str, body: dict) -> Any:
         res = await self._request("POST", "/api/svc/" + action, json=body)
@@ -124,8 +132,8 @@ class ZaloCallApi:
                           style: dict | None = None,
                           ai_markup: str | None = None,
                           mentions: list | None = None,
-                          recall_after: Any = None, ttl: Any = None) -> Any:
-        body: dict[str, Any] = {"type": ttype, "message": message}
+                          recall_after: Any = None, ttl: Any = None, extra: dict | None = None) -> Any:
+        body: dict[str, Any] = {"type": ttype, "message": message, **(extra or {})}
         if recall_after not in (None, "", 0, "0"):
             body["recall_after"] = recall_after
         if ttl not in (None, "", 0, "0"):
@@ -146,8 +154,9 @@ class ZaloCallApi:
             "POST", "/api/thread/%s/send" % thread_id, json=body)
 
     async def thread_sendlink(self, ttype: str, thread_id: str, link: str,
-                              message: str = "", recall_after: Any = None, thumbnail: str = "", ttl: Any = None) -> Any:
-        body: dict[str, Any] = {"type": ttype, "link": link, "message": message}
+                              message: str = "", recall_after: Any = None, thumbnail: str = "", ttl: Any = None,
+                              extra: dict | None = None) -> Any:
+        body: dict[str, Any] = {"type": ttype, "link": link, "message": message, **(extra or {})}
         if recall_after not in (None, "", 0, "0"):
             body["recall_after"] = recall_after
         if thumbnail:
@@ -181,9 +190,9 @@ class ZaloCallApi:
                                      data, mime, kind, recall_after, fields, extra_files)
 
     async def thread_sendvoice(self, ttype, thread_id, filename, data,
-                               mime, recall_after=None) -> Any:
+                               mime, recall_after=None, fields=None) -> Any:
         return await self._multipart("sendvoice", ttype, thread_id, filename,
-                                     data, mime, None, recall_after)
+                                     data, mime, None, recall_after, fields)
 
     # -- cuoc goi -----------------------------------------------------------
     async def call_request(self, thread_id: str, call_type: str,

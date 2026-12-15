@@ -406,6 +406,29 @@ send_message:
           max: 86400000
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -468,6 +491,29 @@ send_file:
           max: 86400000
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -530,6 +576,29 @@ send_image:
           max: 86400000
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -750,6 +819,29 @@ send_image_to_user:
       selector: *id004
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -804,6 +896,29 @@ send_images_to_user:
       selector: *id004
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -863,6 +978,29 @@ send_image_to_group:
       selector: *id004
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -917,6 +1055,29 @@ send_images_to_group:
       selector: *id004
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
@@ -1363,6 +1524,30 @@ send_voice:
           step: 1
           unit_of_measurement: s
           mode: box
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
+
 get_all_friends:
   name: get_all_friends
   description: Lấy danh sách tất cả bạn bè
@@ -2337,6 +2522,29 @@ send_link:
       selector: *id004
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     thumbnail:
       name: Ảnh xem trước (URL)
       description: URL thumbnail tùy chỉnh
@@ -2439,6 +2647,29 @@ send_video:
           max: 86400000
       example: 0
       default: 0
+    ralo_tu_xoa_sau:
+      name: Tự xoá (Ralo) sau — thời gian bất kỳ
+      description: >-
+        Tự xoá RIÊNG của Ralo, đặt thời gian bất kỳ: số giây hoặc 90s / 15m / 2h / 3d. Trống hoặc 0 = không.
+        Khác «Thời gian tự hủy» (ttl) của Zalo chỉ nhận mức cố định.
+      required: false
+      example: 2h
+      selector:
+        text: {}
+    ralo_che_do:
+      name: Chế độ tự xoá (Ralo)
+      description: >-
+        auto = tự chọn theo loại tin; hai_phia = xoá cho mọi người (nhóm, cần quyền quản trị);
+        phia_toi = chỉ xoá phía tôi + khỏi kho Ralo; thu_hoi = thu hồi tin của tôi ở cả hai phía (trong hạn Zalo cho phép).
+      required: false
+      default: auto
+      selector:
+        select:
+          options:
+            - auto
+            - hai_phia
+            - phia_toi
+            - thu_hoi
     recall_after:
       name: Tự thu hồi sau N giây (0 hoặc bỏ trống = không). Tin biến mất ở cả hai bên đúng giờ, nhưng
         Zalo để lại dòng «tin nhắn đã được thu hồi». Hẹn giờ nằm trong app nên vẫn chạy khi HA khởi động
