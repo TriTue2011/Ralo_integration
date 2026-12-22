@@ -121,6 +121,7 @@ _VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".3gp")
 
 
 RALO_CHE_DO = ("auto", "hai_phia", "phia_toi", "thu_hoi")
+RALO_AUTO_DELETE_KEYS = {"ralo_tu_xoa_sau", "ralo_che_do", "ralo_bao_gio_xoa"}
 
 
 def _ralo_auto_delete(d: dict) -> dict:
@@ -333,7 +334,10 @@ def _make_handler(hass: HomeAssistant, e: dict) -> Callable:
     async def handler(call: ServiceCall) -> dict:
         rt, api = _api(hass, call)
         d = {k: v for k, v in call.data.items() if k != "entry_id"}
-        extra_keys = unknown_keys(d, {f["key"] for f in e["fields"]})
+        known = {f["key"] for f in e["fields"]}
+        if e["name"].startswith("send_"):    # tự xoá riêng của Ralo khai ở services.yaml, không có trong danh mục
+            known |= RALO_AUTO_DELETE_KEYS
+        extra_keys = unknown_keys(d, known)
         if extra_keys:                       # trước đây bị bỏ lặng lẽ (ttl, quote, thumbnail_url của tích hợp cũ biến mất không dấu vết)
             _LOGGER.warning("%s: bỏ qua khoá không có trong dịch vụ này: %s", e["name"], ", ".join(extra_keys))
         try:
