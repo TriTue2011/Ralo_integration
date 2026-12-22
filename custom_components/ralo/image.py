@@ -68,6 +68,8 @@ class RaloQrImage(RaloEntity, ImageEntity):
             status = await self._rt.api.qr_status()
         except RaloError as err:
             _LOGGER.debug("Không đọc được trạng thái QR: %s", err)
+            if err.status == 501:      # tài khoản kiểu Điện thoại không có mã QR: thưa lại, đổi kiểu thì tự hỏi lại
+                self._next_check = time.monotonic() + IDLE_RECHECK_SECONDS
             return
         self._attrs = qr_login.attributes(status)
         png = qr_login.png_from_data_url((status or {}).get("qr_image"))

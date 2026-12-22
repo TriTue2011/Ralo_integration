@@ -35,6 +35,7 @@ class RaloApi:
         self._user = username
         self._pw = password
         self._lock = asyncio.Lock()
+        self._logins = 0          # số lần đã đăng nhập: nhiều lời gọi cùng gặp 401 chỉ đăng nhập một lần
 
     async def login(self) -> None:
         try:
@@ -53,22 +54,28 @@ class RaloApi:
                                     r.status)
         except (aiohttp.ClientError, asyncio.TimeoutError) as err:
             raise RaloError("Không gọi được tới app: %s" % err) from err
+        self._logins += 1
 
     async def _request(self, method: str, path: str, *, retry: bool = True,
                        timeout: aiohttp.ClientTimeout = TIMEOUT, **kw: Any) -> Any:
         if self.account:
             kw["params"] = {**(kw.get("params") or {}), "account": self.account}
+        seen = self._logins
         try:
             async with self._s.request(method, self.url + path,
                                        timeout=timeout, **kw) as r:
-                if r.status == 401 and retry:
-                    async with self._lock:
-                        await self.login()
-                    return await self._request(method, path, retry=False, timeout=timeout, **kw)
                 try:
                     data = await r.json(content_type=None)
                 except (aiohttp.ContentTypeError, ValueError):
                     data = {}
+                # 401 có hai nghĩa: hết phiên APP (đăng nhập lại là xong) hoặc TÀI KHOẢN chưa đăng nhập
+                # («chua_dang_nhap», đăng nhập app lại không đổi được gì ⇒ trước đây lặp mỗi chu kỳ).
+                error = data.get("error") if isinstance(data, dict) else None
+                if r.status == 401 and retry and error in (None, "chua_dang_nhap_app"):
+                    async with self._lock:
+                        if self._logins == seen:
+                            await self.login()
+                    return await self._request(method, path, retry=False, timeout=timeout, **kw)
                 if r.status >= 400:
                     msg = (data.get("error") if isinstance(data, dict) else None) \
                         or "HTTP %s" % r.status
