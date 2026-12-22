@@ -9415,3 +9415,88 @@ timeline_post_options:
       name: "Mục tích hợp"
       description: "Giống các service Ralo hiện có."
       selector: {"config_entry": {"integration": "ralo"}}
+get_user_by_phone:
+  name: "Tra cứu tài khoản theo số điện thoại"
+  description: "Tra cứu tài khoản theo số điện thoại."
+  fields:
+    entry_id: *id001
+    phone:
+      name: "Số điện thoại"
+      description: "Số điện thoại."
+      required: true
+      selector: {"text": null}
+      example: "0900000000"
+invite_members_v2:
+  name: "Mời nhiều thành viên vào một nhóm"
+  description: "Mời nhiều thành viên vào một nhóm."
+  fields:
+    entry_id: *id001
+    groupId:
+      name: "Mã nhóm (groupId)"
+      description: "Mã nhóm (groupId)."
+      required: true
+      selector: {"text": null}
+      example: '5841349563795164131'
+    members:
+      name: "Danh sách UserId"
+      description: "Danh sách UserId."
+      required: true
+      selector: {"object": {}}
+send_location:
+  name: "Gửi vị trí (chỉ chế độ Điện thoại)"
+  description: "Gửi vị trí (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    recipient: *id002
+    thread_id:
+      name: "Mã hội thoại (threadId)"
+      description: "UserId (1-1) hoặc GroupId (nhóm)."
+      required: false
+      selector: {"text": null}
+    type:
+      name: "Loại hội thoại"
+      description: "user = 1-1, group = nhóm."
+      default: user
+      selector: {"select": {"options": ["user", "group"], "custom_value": true}}
+    lat:
+      name: "Vĩ độ"
+      description: "Vĩ độ."
+      required: true
+      selector: {"text": null}
+      example: 21.0285
+    lon:
+      name: "Kinh độ"
+      description: "Kinh độ."
+      required: true
+      selector: {"text": null}
+      example: 105.8542
+    title:
+      name: "Tên địa điểm"
+      description: "Tên địa điểm."
+      required: false
+      selector: {"text": null}
+    desc:
+      name: "Địa chỉ / mô tả"
+      description: "Địa chỉ / mô tả."
+      required: false
+      selector: {"text": null}
+    thumb:
+      name: "Ảnh thu nhỏ (URL)"
+      description: "Ảnh thu nhỏ (URL)."
+      required: false
+      selector: {"text": null}
+sync_profiles:
+  name: "Đồng bộ hồ sơ bạn bè"
+  description: "Đồng bộ hồ sơ bạn bè."
+  fields:
+    entry_id: *id001
+    user_ids:
+      name: "UserId cần đồng bộ (bỏ trống = toàn bộ bạn bè)"
+      description: "UserId cần đồng bộ (bỏ trống = toàn bộ bạn bè)."
+      required: false
+      selector: {"text": null}
+    force:
+      name: "Đồng bộ ngay, bỏ qua giới hạn 5 phút"
+      description: "Đồng bộ ngay, bỏ qua giới hạn 5 phút."
+      required: false
+      selector: {"boolean": {}}

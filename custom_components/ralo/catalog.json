@@ -8102,5 +8102,103 @@
   "thread": "none",
   "danger": false,
   "fields": []
+ },
+ {
+  "name": "get_user_by_phone",
+  "no": null,
+  "kind": "svc",
+  "action": "get_user_by_phone",
+  "group": "ho_so",
+  "label": "Tra cứu tài khoản theo số điện thoại",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "phone",
+    "label": "Số điện thoại",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "invite_members_v2",
+  "no": null,
+  "kind": "zca",
+  "action": "invite_members_v2",
+  "group": "group",
+  "label": "Mời nhiều thành viên vào một nhóm",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "groupId",
+    "label": "Mã nhóm (groupId)",
+    "required": true
+   },
+   {
+    "key": "members",
+    "label": "Danh sách UserId",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "send_location",
+  "no": null,
+  "kind": "svc",
+  "action": "send_location",
+  "group": "chat",
+  "label": "Gửi vị trí (chỉ chế độ Điện thoại)",
+  "thread": "both",
+  "danger": false,
+  "fields": [
+   {
+    "key": "lat",
+    "label": "Vĩ độ",
+    "required": true
+   },
+   {
+    "key": "lon",
+    "label": "Kinh độ",
+    "required": true
+   },
+   {
+    "key": "title",
+    "label": "Tên địa điểm",
+    "required": false
+   },
+   {
+    "key": "desc",
+    "label": "Địa chỉ / mô tả",
+    "required": false
+   },
+   {
+    "key": "thumb",
+    "label": "Ảnh thu nhỏ (URL)",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "sync_profiles",
+  "no": null,
+  "kind": "svc",
+  "action": "sync_profiles",
+  "group": "ho_so",
+  "label": "Đồng bộ hồ sơ bạn bè",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "user_ids",
+    "label": "UserId cần đồng bộ (bỏ trống = toàn bộ bạn bè)",
+    "required": false
+   },
+   {
+    "key": "force",
+    "label": "Đồng bộ ngay, bỏ qua giới hạn 5 phút",
+    "required": false
+   }
+  ]
  }
 ]
