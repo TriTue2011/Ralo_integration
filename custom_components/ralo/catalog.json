@@ -698,6 +698,23 @@
   ]
  },
  {
+  "name": "change_group_description",
+  "no": null,
+  "kind": "svc",
+  "action": "change_group_description",
+  "group": "nhom",
+  "label": "Đổi mô tả nhóm (chỉ chế độ Điện thoại)",
+  "thread": "group",
+  "danger": false,
+  "fields": [
+   {
+    "key": "description",
+    "label": "Mô tả (để trống là xoá mô tả)",
+    "required": true
+   }
+  ]
+ },
+ {
   "name": "change_group_avatar",
   "no": 32,
   "kind": "svc",

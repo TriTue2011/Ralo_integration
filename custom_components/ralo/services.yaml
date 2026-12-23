@@ -1452,6 +1452,36 @@ change_group_name:
       selector:
         text: null
       example: Nhóm mới
+change_group_description:
+  name: Đổi mô tả nhóm (chỉ chế độ Điện thoại)
+  description: Đổi mô tả nhóm (chỉ chế độ Điện thoại)
+  fields:
+    entry_id: *id001
+    recipient: *id002
+    thread_id:
+      name: Mã hội thoại (threadId)
+      description: UserId (1-1) hoặc GroupId (nhóm).
+      required: false
+      example: '5841349563795164131'
+      selector:
+        text: null
+    type:
+      name: Loại hội thoại
+      description: user = 1-1, group = nhóm (nhận cả 0 / 1 như tích hợp cũ).
+      default: user
+      selector:
+        select:
+          options:
+          - user
+          - group
+          custom_value: true
+    description:
+      name: Mô tả
+      description: Mô tả mới của nhóm. Để trống là xoá mô tả.
+      required: true
+      selector:
+        text:
+          multiline: true
 change_group_avatar:
   name: Đổi ảnh đại diện nhóm
   description: Đổi ảnh đại diện nhóm
