@@ -9500,3 +9500,128 @@ sync_profiles:
       description: "Đồng bộ ngay, bỏ qua giới hạn 5 phút."
       required: false
       selector: {"boolean": {}}
+logout_device:
+  name: "Đăng xuất một thiết bị khác khỏi tài khoản (chỉ chế độ Điện thoại)"
+  description: "Đăng xuất một thiết bị khác khỏi tài khoản. Lấy mã thiết bị bằng service get_list_device."
+  fields:
+    entry_id: *id001
+    ref:
+      name: "Mã thiết bị"
+      description: "Trường ref của thiết bị trong kết quả get_list_device."
+      required: true
+      selector: {"text": null}
+    report:
+      name: "Báo thiết bị lạ"
+      description: "Đăng xuất và báo đây là thiết bị lạ."
+      required: false
+      selector: {"boolean": null}
+    confirm:
+      name: "Xác nhận"
+      description: "Đặt true để xác nhận: thiết bị đó phải đăng nhập lại."
+      required: true
+      selector: {"boolean": null}
+set_group_nickname:
+  name: "Đặt biệt danh cho thành viên trong nhóm (chỉ chế độ Điện thoại)"
+  description: "Đặt biệt danh cho thành viên trong nhóm (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    recipient: *id002
+    thread_id:
+      name: Mã nhóm (threadId)
+      description: GroupId của nhóm.
+      required: false
+      example: '5841349563795164131'
+      selector:
+        text: null
+    type:
+      name: Loại hội thoại
+      description: Service này chỉ dùng cho nhóm.
+      default: group
+      selector:
+        select:
+          options:
+          - group
+          custom_value: true
+    user_id:
+      name: "UserId thành viên"
+      required: true
+      selector: {"text": null}
+    nickname:
+      name: "Biệt danh (để trống = bỏ)"
+      required: false
+      selector: {"text": null}
+respond_reminder:
+  name: "Trả lời nhắc hẹn nhóm (tham gia / từ chối)"
+  description: "Trả lời nhắc hẹn nhóm (tham gia / từ chối)."
+  fields:
+    entry_id: *id001
+    recipient: *id002
+    thread_id:
+      name: Mã nhóm (threadId)
+      description: GroupId của nhóm.
+      required: false
+      example: '5841349563795164131'
+      selector:
+        text: null
+    type:
+      name: Loại hội thoại
+      description: Service này chỉ dùng cho nhóm.
+      default: group
+      selector:
+        select:
+          options:
+          - group
+          custom_value: true
+    reminder_id:
+      name: "ID nhắc hẹn"
+      required: true
+      selector: {"text": null}
+    accept:
+      name: "Tham gia (true) / từ chối (false)"
+      required: true
+      selector: {"boolean": null}
+block_call:
+  name: "Chặn cuộc gọi của một người (vẫn nhắn tin được, chỉ chế độ Điện thoại)"
+  description: "Chặn cuộc gọi của một người (vẫn nhắn tin được, chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    user_id:
+      name: "UserId"
+      required: true
+      selector: {"text": null}
+unblock_call:
+  name: "Bỏ chặn cuộc gọi (chỉ chế độ Điện thoại)"
+  description: "Bỏ chặn cuộc gọi (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    user_id:
+      name: "UserId"
+      required: true
+      selector: {"text": null}
+get_block_call_list:
+  name: "Danh sách người bị chặn cuộc gọi (chỉ chế độ Điện thoại)"
+  description: "Danh sách người bị chặn cuộc gọi (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+check_username:
+  name: "Kiểm tra tên người dùng còn trống, để trống để xin gợi ý (chỉ chế độ Điện thoại)"
+  description: "Kiểm tra tên người dùng còn trống, để trống để xin gợi ý (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    username:
+      name: "Tên người dùng"
+      required: false
+      selector: {"text": null}
+update_username:
+  name: "Đặt tên người dùng (chỉ chế độ Điện thoại)"
+  description: "Đặt tên người dùng (chỉ chế độ Điện thoại)."
+  fields:
+    entry_id: *id001
+    username:
+      name: "Tên người dùng"
+      required: true
+      selector: {"text": null}
+    confirm:
+      name: "Xác nhận"
+      required: true
+      selector: {"boolean": null}

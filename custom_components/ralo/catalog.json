@@ -8200,5 +8200,174 @@
     "required": false
    }
   ]
+ },
+ {
+  "name": "logout_device",
+  "no": null,
+  "kind": "svc",
+  "action": "logout_device",
+  "group": "zca_auth",
+  "label": "Đăng xuất một thiết bị khác khỏi tài khoản (chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": true,
+  "fields": [
+   {
+    "key": "ref",
+    "label": "Mã thiết bị",
+    "required": true,
+    "description": "Trường ref của thiết bị trong kết quả get_list_device."
+   },
+   {
+    "key": "report",
+    "label": "Báo thiết bị lạ",
+    "required": false,
+    "selector": {
+     "boolean": null
+    }
+   },
+   {
+    "key": "confirm",
+    "label": "Xác nhận",
+    "required": true,
+    "description": "Đặt true để xác nhận: thiết bị đó phải đăng nhập lại.",
+    "selector": {
+     "boolean": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "set_group_nickname",
+  "no": null,
+  "kind": "svc",
+  "action": "set_group_nickname",
+  "group": "zca_group",
+  "label": "Đặt biệt danh cho thành viên trong nhóm (chỉ chế độ Điện thoại)",
+  "thread": "group",
+  "danger": false,
+  "fields": [
+   {
+    "key": "user_id",
+    "label": "UserId thành viên",
+    "required": true
+   },
+   {
+    "key": "nickname",
+    "label": "Biệt danh (để trống = bỏ)",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "respond_reminder",
+  "no": null,
+  "kind": "svc",
+  "action": "respond_reminder",
+  "group": "nhac",
+  "label": "Trả lời nhắc hẹn nhóm (tham gia / từ chối)",
+  "thread": "group",
+  "danger": false,
+  "fields": [
+   {
+    "key": "reminder_id",
+    "label": "ID nhắc hẹn",
+    "required": true
+   },
+   {
+    "key": "accept",
+    "label": "Tham gia (true) / từ chối (false)",
+    "required": true,
+    "selector": {
+     "boolean": null
+    }
+   }
+  ]
+ },
+ {
+  "name": "block_call",
+  "no": null,
+  "kind": "svc",
+  "action": "block_call",
+  "group": "zca_friend",
+  "label": "Chặn cuộc gọi của một người (vẫn nhắn tin được, chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": true,
+  "fields": [
+   {
+    "key": "user_id",
+    "label": "UserId",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "unblock_call",
+  "no": null,
+  "kind": "svc",
+  "action": "unblock_call",
+  "group": "zca_friend",
+  "label": "Bỏ chặn cuộc gọi (chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "user_id",
+    "label": "UserId",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "get_block_call_list",
+  "no": null,
+  "kind": "svc",
+  "action": "get_block_call_list",
+  "group": "zca_friend",
+  "label": "Danh sách người bị chặn cuộc gọi (chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": false,
+  "fields": []
+ },
+ {
+  "name": "check_username",
+  "no": null,
+  "kind": "svc",
+  "action": "check_username",
+  "group": "zca_profile",
+  "label": "Kiểm tra tên người dùng còn trống, để trống để xin gợi ý (chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "username",
+    "label": "Tên người dùng",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "update_username",
+  "no": null,
+  "kind": "svc",
+  "action": "update_username",
+  "group": "zca_profile",
+  "label": "Đặt tên người dùng (chỉ chế độ Điện thoại)",
+  "thread": "none",
+  "danger": true,
+  "fields": [
+   {
+    "key": "username",
+    "label": "Tên người dùng",
+    "required": true
+   },
+   {
+    "key": "confirm",
+    "label": "Xác nhận",
+    "required": true,
+    "selector": {
+     "boolean": null
+    }
+   }
+  ]
  }
 ]
