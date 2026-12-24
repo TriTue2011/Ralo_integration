@@ -1416,6 +1416,16 @@
     "key": "user_id",
     "label": "UserId của danh thiếp",
     "required": true
+   },
+   {
+    "key": "phone",
+    "label": "Số điện thoại gửi kèm (bỏ trống = không kèm)",
+    "required": false
+   },
+   {
+    "key": "name",
+    "label": "Tên trên danh thiếp (bỏ trống = tên trong danh bạ)",
+    "required": false
    }
   ]
  },
@@ -2770,6 +2780,38 @@
     "selector": {
      "object": null
     }
+   }
+  ]
+ },
+ {
+  "name": "make_bank_qr",
+  "no": null,
+  "kind": "svc",
+  "action": "make_bank_qr",
+  "group": "tin_nhan",
+  "label": "Tạo mã QR nhận tiền từ số tài khoản ngân hàng",
+  "thread": "none",
+  "danger": false,
+  "fields": [
+   {
+    "key": "bin",
+    "label": "Mã ngân hàng (6 số)",
+    "required": true
+   },
+   {
+    "key": "num",
+    "label": "Số tài khoản",
+    "required": true
+   },
+   {
+    "key": "amount",
+    "label": "Số tiền (đồng)",
+    "required": false
+   },
+   {
+    "key": "note",
+    "label": "Nội dung chuyển khoản",
+    "required": false
    }
   ]
  },

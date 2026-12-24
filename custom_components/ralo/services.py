@@ -202,7 +202,7 @@ async def _send_quote(api: RaloApi, ttype: str, tid: str, d: dict) -> Any:
         ts = 0
     body = {"thread_id": tid, "type": ttype, "text": str(d["message"]), "qmsg_owner": str(q["uidFrom"]), "msg_id": str(q["msgId"]),
             "qmsg_cli_id": str(q.get("cliMsgId") or 0), "qmsg_type": int(mtype) if str(mtype).isdigit() else 1, "qmsg_ts": ts,
-            "qmsg": str(content or "")}
+            "qmsg": str(content or ""), **_ralo_auto_delete(d)}
     if d.get("ttl"):
         body["ttl"] = int(float(d["ttl"]))
     return await api.svc("quote_message", body)
@@ -218,8 +218,6 @@ async def _do_chat(hass: HomeAssistant, api: RaloApi, e: dict, d: dict) -> Any:
         ttype = "group"
     if name == "send_message":
         if d.get("quote"):
-            if _ralo_auto_delete(d):
-                raise ServiceValidationError("Tin trả lời kèm trích dẫn (quote) chưa hỗ trợ tự xoá Ralo — bỏ ralo_tu_xoa_sau hoặc bỏ quote")
             return await _send_quote(api, ttype, tid, d)
         return await api.thread_send(ttype, tid, str(d["message"]), d.get("format"),
                                      d.get("auto_emphasis"), d.get("emoji"),
@@ -246,8 +244,11 @@ async def _do_chat(hass: HomeAssistant, api: RaloApi, e: dict, d: dict) -> Any:
     if name == "send_video":
         return await _send_video(hass, api, ttype, tid, d)
     if name == "send_card":
-        raise ServiceValidationError(
-            "send_card chưa hỗ trợ: app Ralo chưa có đường gửi danh thiếp")
+        uid = str(d["user_id"]).strip()
+        friends = ((await api.contacts()).get("friends") or {}).get("rows") or []
+        ban = next((f for f in friends if str(f.get("id")) == uid), {})
+        return await api.thread_sendcontact(ttype, tid, uid, str(d.get("name") or ban.get("name") or ""), str(ban.get("avatar") or ""),
+                                            str(d.get("phone") or "").strip(), _ralo_auto_delete(d))
     if name in ("send_images_to_user", "send_images_to_group"):
         return await _send_images(hass, api, ttype, tid, d)
     # send_file / send_image / send_image_to_* / send_video

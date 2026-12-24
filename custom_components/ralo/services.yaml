@@ -2571,6 +2571,19 @@ send_card:
       selector:
         text: null
       example: '5841349563795164131'
+    phone:
+      name: Số điện thoại gửi kèm
+      description: Bỏ trống là không kèm số.
+      required: false
+      selector:
+        text: null
+      example: '0900000000'
+    name:
+      name: Tên trên danh thiếp
+      description: Bỏ trống thì lấy tên trong danh bạ.
+      required: false
+      selector:
+        text: null
 send_link:
   name: send_link
   description: Gửi một tin nhắn chứa liên kết có preview
@@ -4019,6 +4032,39 @@ renew_message_link:
       required: true
       selector:
         object: null
+make_bank_qr:
+  name: Tạo mã QR nhận tiền
+  description: Tạo mã QR để người khác quét và chuyển tiền cho bạn. Mã được tạo ngay trên máy chủ Ralo, không gửi số tài khoản đi đâu. Kết quả
+    có `qr` (ảnh PNG dạng data URL) và `payload` (chuỗi trong mã).
+  fields:
+    entry_id: *id001
+    bin:
+      name: Mã ngân hàng
+      description: Mã 6 số của ngân hàng (BIN NAPAS).
+      required: true
+      selector:
+        text: null
+      example: '970436'
+    num:
+      name: Số tài khoản
+      required: true
+      selector:
+        text: null
+    amount:
+      name: Số tiền (đồng)
+      description: Bỏ trống thì người chuyển tự nhập.
+      required: false
+      selector:
+        number:
+          min: 1
+          max: 9999999999999
+          mode: box
+    note:
+      name: Nội dung chuyển khoản
+      description: Tối đa 25 ký tự, dấu tiếng Việt sẽ được bỏ.
+      required: false
+      selector:
+        text: null
 send_bank_card:
   name: sendBankCard
   description: sendBankCard — Gửi danh thiếp thông tin tài khoản ngân hàng (Bank Card) vào cuộc trò chuyện.

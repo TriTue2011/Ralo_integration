@@ -173,6 +173,13 @@ class RaloApi:
         return await self._request(
             "POST", "/api/thread/%s/sendlink" % thread_id, json=body)
 
+    async def thread_sendcontact(self, ttype: str, thread_id: str, contact_id: str, name: str = "", avatar: str = "",
+                                 phone: str = "", extra: dict | None = None) -> Any:
+        body: dict[str, Any] = {"type": ttype, "contact_id": contact_id, "name": name, "avatar": avatar, **(extra or {})}
+        if phone:
+            body["phone"] = phone
+        return await self._request("POST", "/api/thread/%s/sendcontact" % thread_id, json=body)
+
     async def _multipart(self, action: str, ttype: str, thread_id: str,
                          filename: str, data: bytes, mime: str,
                          kind: str | None, recall_after: Any = None, fields: dict | None = None,
