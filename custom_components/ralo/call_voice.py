@@ -26,7 +26,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from . import caller_name, video_policy
 from .api import RaloApi, RaloError
-from .bridge_core import candidates, entity_of_label
+from .bridge_core import candidates, entity_of_label, manual_slots
 from .const import CONF_VIDEO_CONSENT
 from .rules import CONNECT_PARTS, SCOPES, get_rules, parse_connect, resolve as resolve_rule
 from .styler import _speech
@@ -802,6 +802,11 @@ async def _connect_outgoing_by_rule(hass: HomeAssistant, rt: Any, call_id: str, 
     if not rule:
         return
     connect = outgoing_devices(rule)
+    manual = manual_slots(payload)             # app (WebUI/APK/EXE) đã tự chọn mục nào cho cuộc gọi đi này: ralo chọn thế nào thì theo thế ấy, HA không nối đè
+    if manual:
+        connect = {k: v for k, v in connect.items() if not any(k in _PART_KEYS[s] for s in manual)}
+        if not any(k in connect for k in _DEVICE_KEYS):
+            return
     if not connect:
         return
     try:
@@ -910,6 +915,9 @@ async def async_push_standby(rt: Any, cid: str, payload: dict[str, Any]) -> None
     if not rule:
         return
     fields = await _standby_fields(rt, rule)
+    manual = manual_slots(payload)             # mục app đã tự chọn: không đẩy thiết bị chờ của HA (đẩy xuống app còn kéo theo mở sẵn camera nhà)
+    if manual:
+        fields = {k: v for k, v in fields.items() if not any(k.startswith((f"standby_{s}", f"standby_loi_{s}")) for s in manual)}
     if not fields:
         return
     voice.standby_sent.add(cid)

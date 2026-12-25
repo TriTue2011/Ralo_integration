@@ -45,6 +45,22 @@ def derive_state(payload: Mapping[str, Any]) -> str | None:
     return _STATUS_STATE.get(status)
 
 
+# Cuộc gọi ĐI từ Ralo (WebUI / APK / EXE): app gửi kèm lựa chọn mic / loa / camera. «auto» (Theo automation) = để HA nối theo quy tắc; mọi giá trị khác
+# (browser, off, ha, url) = chính người gọi đã chọn thiết bị cho mục đó, quy tắc của HA KHÔNG được nối đè.
+CHOICE_SLOTS = ("mic", "speaker", "camera")
+
+
+def manual_slots(payload: Mapping[str, Any] | None) -> frozenset[str]:
+    """Các mục (mic / speaker / camera) mà app đã TỰ chọn cho cuộc gọi đi này. Không phải cuộc gọi đi do app gọi, hoặc app không gửi lựa chọn
+    (gọi từ HA, từ điện thoại, app cũ) thì rỗng: HA làm như trước."""
+    if not payload or str(payload.get("direction") or "") != "out":
+        return frozenset()
+    choice = payload.get("device_choice")
+    if not isinstance(choice, Mapping):
+        return frozenset()
+    return frozenset(s for s in CHOICE_SLOTS if str(choice.get(s) or "auto").strip().lower() != "auto")
+
+
 _ENTITY_RE = re.compile(r"[a-z_]+\.[a-z0-9_]+")
 
 
